@@ -64,6 +64,11 @@ html[data-rta-page] body {margin:0; min-width:0; background:var(--app-canvas); c
   -webkit-mask:url(app-icons/interface.png) var(--app-icon-x,0%) center / 600% 100% no-repeat;
   mask:url(app-icons/interface.png) var(--app-icon-x,0%) center / 600% 100% no-repeat}
 .icon-draft {--app-icon-x:20%}.icon-roster {--app-icon-x:40%}
+.rta-icon.icon-picks {position:relative; width:18px; height:20px; background:transparent; -webkit-mask:none; mask:none}
+.icon-picks::before,.icon-picks::after {content:""; position:absolute; width:11px; height:15px; border:1.8px solid currentColor; border-radius:3px}
+.icon-picks::before {left:0; top:0; transform:rotate(-12deg)}
+.icon-picks::after {left:5px; top:3px; background:var(--app-paper)}
+#rta-app-nav [aria-current=page] .icon-picks::after {background:var(--app-green)}
 .rta-icon.icon-research {background:linear-gradient(currentColor,currentColor) left bottom/4px 8px no-repeat,
   linear-gradient(currentColor,currentColor) center bottom/4px 13px no-repeat,
   linear-gradient(currentColor,currentColor) right bottom/4px 18px no-repeat;
@@ -72,7 +77,7 @@ html[data-rta-page] body {margin:0; min-width:0; background:var(--app-canvas); c
 .icon-library {--app-icon-x:80%}#rta-app-head #opinion-mode::before {--app-icon-x:100%}
 #rta-app-head .rta-icon, #rta-app-head #opinion-mode::before {width:18px;height:18px}
 #rta-app-nav {position:fixed; z-index:15; top:auto; bottom:0; left:0; right:0; height:auto; width:auto; max-width:none; margin:0;
-  display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:2px; border-top:1px solid #d7dcd2; background:#fffef9;
+  display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:2px; border-top:1px solid #d7dcd2; background:#fffef9;
   padding:3px max(7px,env(safe-area-inset-right,0px)) calc(3px + env(safe-area-inset-bottom,0px)) max(7px,env(safe-area-inset-left,0px))}
 #rta-app-nav a, #rta-app-nav #opinion-list-open {position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center;
   margin:0; width:100%; padding:3px 2px; min-width:0; min-height:51px; gap:3px; border:0; border-radius:9px;
@@ -335,7 +340,7 @@ html:is([data-rta-page="first-picks"],[data-rta-page="roster"]) main {
 </style></head><body><div id="rta-app-head">
 <a aria-label="실레나 노트 경기 복기" class="rta-brand" href="index.html#loss-feedback"><img alt="" height="32" src="app-icons/arena-192.png" width="32"/><b>실레나 노트</b></a>
 <div class="rta-actions"><span id="app-mode-slot"></span><button aria-controls="app-library" aria-haspopup="dialog" id="app-library-open" type="button"><i aria-hidden="true" class="rta-icon icon-library"></i><span>자료실</span></button></div>
-</div><nav aria-label="앱 메뉴" id="rta-app-nav"><a data-app-view="main" href="index.html#loss-feedback"><i aria-hidden="true" class="rta-icon icon-review"></i><span>경기 복기</span></a><a data-app-view="first-picks" href="first-picks.html"><i aria-hidden="true" class="rta-icon icon-draft"></i><span>선픽 대응</span></a><a aria-current="page" data-app-view="roster" href="roster.html"><i aria-hidden="true" class="rta-icon icon-roster"></i><span>내 몬스터</span></a><a data-app-view="elemental-research" href="elemental-research.html"><i aria-hidden="true" class="rta-icon icon-research"></i><span>상황별 픽</span></a><span id="app-opinions-slot"></span>
+</div><nav aria-label="앱 메뉴" id="rta-app-nav"><a data-app-view="main" href="index.html#loss-feedback"><i aria-hidden="true" class="rta-icon icon-review"></i><span>경기 복기</span></a><a data-app-view="first-picks" href="first-picks.html"><i aria-hidden="true" class="rta-icon icon-draft"></i><span>선픽 대응</span></a><a aria-current="page" data-app-view="roster" href="roster.html"><i aria-hidden="true" class="rta-icon icon-roster"></i><span>내 몬스터</span></a><a data-app-view="my-picks" href="elemental-research.html#my-picks"><i aria-hidden="true" class="rta-icon icon-picks"></i><span>내 픽</span></a><a data-app-view="elemental-research" href="elemental-research.html#pick-situations"><i aria-hidden="true" class="rta-icon icon-research"></i><span>상황별 픽</span></a><span id="app-opinions-slot"></span>
 <div class="rta-archive-nav"><b>전략 자료</b><a href="spec-dictionary.html">몬스터 스펙 도감</a><a data-archive-topic="top" href="index.html#top">이전 전략</a><a data-archive-topic="counter-index" href="index.html#counter-index">이전 카운터</a><a data-archive-topic="rune-floors" href="index.html#rune-floors">룬·공속</a><a data-archive-topic="account-fit" href="index.html#account-fit">내 기록</a><a data-archive-topic="pool" href="index.html#pool">이전 몬스터 자료</a></div></nav><dialog aria-labelledby="app-library-title" id="app-library">
 <div class="rta-sheet-head"><h2 id="app-library-title">전략 자료실</h2><button aria-label="자료실 닫기" class="rta-close" type="button">닫기</button></div>
 <div class="rta-library-links"><a href="spec-dictionary.html"><span><strong>몬스터 스펙 도감</strong><small>대회·선수별 몬스터 세팅 비교</small></span><i aria-hidden="true" class="rta-chevron"></i></a><a href="index.html#top"><span><strong>이전 전략</strong><small>11월 27일 패치 전 선픽과 후픽</small></span><i aria-hidden="true" class="rta-chevron"></i></a><a href="index.html#counter-index"><span><strong>이전 카운터</strong><small>패치 전 상대 조합별 픽과 밴</small></span><i aria-hidden="true" class="rta-chevron"></i></a><a href="index.html#rune-floors"><span><strong>룬·공속</strong><small>패치 전 준비표와 속도 계산기</small></span><i aria-hidden="true" class="rta-chevron"></i></a><a href="index.html#account-fit"><span><strong>내 기록</strong><small>전적과 밴 통계</small></span><i aria-hidden="true" class="rta-chevron"></i></a><a href="index.html#pool"><span><strong>이전 몬스터 자료</strong><small>24마리의 역할과 투자 기록</small></span><i aria-hidden="true" class="rta-chevron"></i></a></div>
@@ -828,7 +833,16 @@ html:is([data-rta-page="first-picks"],[data-rta-page="roster"]) main {
   window.addEventListener('pagehide',rememberDraft);
   window.addEventListener('pageshow',restoreTabLinks);
   function reflectLocation() {
-    if (document.documentElement.dataset.rtaPage !== 'main') return;
+    if (currentView === 'elemental-research') {
+      const target = byId(location.hash.slice(1));
+      const active = !target || target.closest('#my-picks, #my-replies') ? 'my-picks' : 'elemental-research';
+      for (const link of nav.querySelectorAll('[data-app-view]')) {
+        if (link.dataset.appView === active) link.setAttribute('aria-current','page');
+        else link.removeAttribute('aria-current');
+      }
+      return;
+    }
+    if (currentView !== 'main') return;
     const topic = document.querySelector('#reader-bar .reader-tabs [aria-current=page]');
     const archive = topic && topic.hash !== '#loss-feedback';
     primary.toggleAttribute('data-in-archive', !!archive);
