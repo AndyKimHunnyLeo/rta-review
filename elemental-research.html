@@ -68,6 +68,15 @@
   #elemental-research .research-jumps { gap: 0 .85rem }
   #elemental-research .research-table { font-size: .82rem }
 }
+
+#elemental-research #research-partners { scroll-margin-top: 72px }
+#elemental-research #research-partners > h3 { margin-top: 1.2rem }
+#elemental-research .partner-lists > details, #elemental-research .partner-mixed { border-top: 1px solid var(--research-line) }
+#elemental-research .partner-table :is(th,td):first-child { width: 54% }
+#elemental-research .partner-table tbody small { font-weight: 400 }
+@media (min-width: 1060px) {
+  #elemental-research .partner-lists { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: start; gap: 24px }
+}
 </style><style>#opinion-dock, #opinion-dialog {font: 400 15px/1.55 system-ui,-apple-system,sans-serif; color:#18382f; text-align:left; word-break:keep-all; overflow-wrap:anywhere}
 #opinion-dock {position:fixed; right:max(.65rem,env(safe-area-inset-right)); bottom:max(.65rem,env(safe-area-inset-bottom)); z-index:12; max-width:calc(100vw - 1.3rem)}
 #opinion-dock [role=group] {display:flex; justify-content:flex-end; gap:.3rem}
@@ -245,7 +254,7 @@ html.rta-shell-ready .app-opinion-tip[hidden] {display:none}
 <p class="research-meta">시즌 39 · v9.4.1 · P2·P3 · 2026년 11월 29일</p>
 </header>
 <nav aria-label="새 조합 연구 목차" class="research-jumps">
-<a href="#research-draft">선후픽 운영</a><a href="#light-dark">빛암 검증</a><a href="#research-match">실전 한 판</a><a href="#research-alternatives">다른 조합</a>
+<a href="#research-draft">선후픽 운영</a><a href="#research-partners">같이 쓸 몹</a><a href="#light-dark">빛암 검증</a><a href="#research-match">실전 한 판</a><a href="#research-alternatives">다른 조합</a>
 </nav>
 <div class="research-layout">
 <section class="research-panel" id="research-core">
@@ -287,6 +296,119 @@ html.rta-shell-ready .app-opinion-tip[hidden] {display:none}
 <table class="research-table"><thead><tr><th scope="col">3속성 팀의 밴 결과</th><th scope="col">승/경기</th></tr></thead><tbody>
 <tr><th scope="row">풍사막여왕 밴</th><td>9/13</td></tr><tr><th scope="row">풍요정왕 밴</th><td>2/7</td></tr><tr><th scope="row">물쌍천사 밴</th><td>1/2</td></tr><tr><th scope="row">세 몹 모두 생존</th><td>12/16</td></tr>
 </tbody></table>
+</details>
+</section>
+<section class="research-panel research-wide" id="research-partners">
+<h2>같이 쓸 몹 · 남은 두 자리</h2>
+<p>물쌍천사·풍요정왕·풍사막여왕을 뽑은 판에서 나머지 두 칸을 어떻게 채웠는지 봤어. <strong>먼저 맞춰볼 두 마리는 물데빌메이든과 불뱀파이어야.</strong> 상대가 뭘 보여줬는지에 따라 한 자리씩 바꿔.</p>
+<div class="research-rows research-alt-grid">
+<div><h3>정화기 하나를 빼고 턴을 돌릴 때</h3><p data-opinion-anchor="#research-partner-control" data-opinion-context="새 조합 연구 · 같이 쓸 몹 · 남은 두 자리" data-opinion-key="elemental-research-e1912ba4249a3afb" data-research-advice="" id="research-partner-control">물데빌메이든으로 정화기를 가두고, 불뱀파이어는 잠을 깨워도 되는 표적을 때려 치명타로 아군 게이지를 올려. 둘을 함께 고른 건 3명이 7판 4승. 물데빌이 밴된 3판도 2승이었어.</p></div>
+<div><h3>상대가 먼저 약화 효과를 걸 때</h3><p data-opinion-anchor="#research-partner-cleanse" data-opinion-context="새 조합 연구 · 같이 쓸 몹 · 남은 두 자리" data-opinion-key="elemental-research-035ac453a012c37d" data-research-advice="" id="research-partner-cleanse">불아크가 전체 정화와 면역을 맡고, 라쿠니는 다음에 움직여야 할 아군 게이지를 채워. 둘을 붙인 성적은 4판 3승이지만 모두 같은 선수가 썼어. 상대를 끝낼 딜이 부족하면 두 지원 자리를 다 채우지 마.</p></div>
+<div><h3>풍사막여왕이 밴돼도 딜이 필요할 때</h3><p data-opinion-anchor="#research-partner-damage" data-opinion-context="새 조합 연구 · 같이 쓸 몹 · 남은 두 자리" data-opinion-key="elemental-research-353be15a266d1a3e" data-research-advice="" id="research-partner-damage">단일 딜러로 물오공을 검토해. 세 선수가 물데빌메이든, 불사막전사, 불발키리를 각각 짝으로 붙여 한 판씩 이겼어. 세 판 모두 풍사막여왕이나 풍요정왕이 잘렸어. 상대가 깨어나도 한 명을 잡을 수 있어야 해.</p></div>
+</div>
+<p class="research-links"><a href="https://swarfarm.com/bestiary/28601-water-devil-maiden-irene/">물데빌메이든 스킬</a> · <a href="https://swarfarm.com/bestiary/14702-fire-vampire-verdehile/">불뱀파이어 스킬</a> · <a href="https://swarfarm.com/bestiary/21002-fire-harg-racuni/">라쿠니 스킬</a> · <a href="https://swarfarm.com/bestiary/17002-fire-archangel-velajuel/">불아크 스킬</a></p>
+<h3>3속성 38판에 나온 동료 전부</h3>
+<p>물데빌메이든과 불뱀파이어가 각 14판, 라쿠니가 9판, 불아크가 8판에 나왔어. 25가지 짝 중 21가지는 딱 한 번 나왔어. 아래 성적은 밴 전 다섯 자리를 기준으로 센 팀의 승/경기야. ‘밴’은 상대가 그 동료를 잘랐던 횟수야.</p>
+<div class="partner-lists">
+<details><summary>동료 26종 · 역할과 밴 횟수</summary><table class="research-table partner-table"><thead><tr><th scope="col">동료 몹 · 역할</th><th scope="col">승/경기</th><th scope="col">선수</th><th scope="col">밴</th></tr></thead><tbody>
+<tr><th scope="row">물데빌메이든<small>Irène · 적 한 마리 격리</small></th><td>8/14</td><td>3명</td><td>5</td></tr>
+<tr><th scope="row">불뱀파이어<small>Verdehile · 치명타로 아군 게이지 증가</small></th><td>8/14</td><td>5명</td><td>3</td></tr>
+<tr><th scope="row">라쿠니(불하르그)<small>Racuni · 아군 한 마리 게이지 충전·속업, 정화·회복</small></th><td>6/9</td><td>1명</td><td>1</td></tr>
+<tr><th scope="row">불아크<small>Velajuel · 광역 정화·면역, 방어 약화</small></th><td>5/8</td><td>3명</td><td>2</td></tr>
+<tr><th scope="row">물스트라이커(무어)<small>Moore · 광역 해제·게이지 흡수</small></th><td>2/3</td><td>2명</td><td>0</td></tr>
+<tr><th scope="row">물오공<small>Shi Hou · 단일 딜·강화 해제, 자기 무적</small></th><td>3/3</td><td>3명</td><td>0</td></tr>
+<tr><th scope="row">불테츠야<small>Tetsuya · 아군 피격 시 게이지 증가, 단일 기절</small></th><td>1/3</td><td>1명</td><td>0</td></tr>
+<tr><th scope="row">불선인<small>Chiwu · 광역 해제·게이지 감소</small></th><td>1/2</td><td>2명</td><td>1</td></tr>
+<tr><th scope="row">불쌍천사<small>Karuel and Lanoah · 아군 면역·스킬 쿨 감소</small></th><td>1/2</td><td>1명</td><td>1</td></tr>
+<tr><th scope="row">불발키리<small>Vanessa · 속리더·부활, 단일 방어 약화</small></th><td>1/2</td><td>2명</td><td>0</td></tr>
+<tr><th scope="row">물드루이드<small>Abellio · 아군 저체력 대응·광역 회복</small></th><td>1/1</td><td>1명</td><td>0</td></tr>
+<tr><th scope="row">불사막전사<small>Ashour · 단일 침묵·방어 약화, 정화·회복</small></th><td>1/1</td><td>1명</td><td>0</td></tr>
+<tr><th scope="row">불웨폰마스터<small>Carlos · 처치 후 턴 확보·단일 마무리</small></th><td>0/1</td><td>1명</td><td>0</td></tr>
+<tr><th scope="row">물드래곤나이트<small>Chow · 단일 딜·자체 회복</small></th><td>1/1</td><td>1명</td><td>0</td></tr>
+<tr><th scope="row">불신시아<small>Cynthia · 광역 기절·게이지 흡수</small></th><td>0/1</td><td>1명</td><td>0</td></tr>
+<tr><th scope="row">물화백<small>Haegang · 광역 해제, 상대 해제에 게이지 대응</small></th><td>1/1</td><td>1명</td><td>1</td></tr>
+<tr><th scope="row">불카자마 진<small>Jin Kazama · 피격 시 광역 해제, 감속</small></th><td>1/1</td><td>1명</td><td>0</td></tr>
+<tr><th scope="row">물팔라딘<small>Josephine · 행동불능에 대응, 단일 도발</small></th><td>1/1</td><td>1명</td><td>0</td></tr>
+<tr><th scope="row">불오라클<small>Juno · 자기 정화·아군 회복, 광역 해제</small></th><td>1/1</td><td>1명</td><td>1</td></tr>
+<tr><th scope="row">풍스트라이커<small>Kashmir · 강화 강탈·방어 약화 뒤 단일 딜</small></th><td>1/1</td><td>1명</td><td>0</td></tr>
+<tr><th scope="row">불레골라스<small>Legolas · 자기 공속·공격 강화, 게이지 흡수</small></th><td>1/1</td><td>1명</td><td>0</td></tr>
+<tr><th scope="row">풍드래곤나이트<small>Leo · 속도 제한·단일 압박</small></th><td>0/1</td><td>1명</td><td>1</td></tr>
+<tr><th scope="row">물음양사<small>Shizuka · 전투 중 나온 강화·약화 효과 재부여</small></th><td>1/1</td><td>1명</td><td>0</td></tr>
+<tr><th scope="row">불타르니샤<small>Tarnisha · 망각·강화 강탈·약화 효과 확산</small></th><td>1/1</td><td>1명</td><td>0</td></tr>
+<tr><th scope="row">물선인<small>Woosa · 광역 면역·실드</small></th><td>1/1</td><td>1명</td><td>0</td></tr>
+<tr><th scope="row">풍오공<small>Xing Zhe · 아군 피격 시 반격, 단일 방어 약화</small></th><td>0/1</td><td>1명</td><td>0</td></tr>
+</tbody></table></details>
+<details><summary>두 자리 조합 25가지 · 승패와 사용 인원</summary><table class="research-table partner-table"><thead><tr><th scope="col">두 자리 조합</th><th scope="col">승/경기</th><th scope="col">선수</th></tr></thead><tbody>
+<tr><th scope="row">물데빌메이든 + 불뱀파이어</th><td>4/7</td><td>3명</td></tr>
+<tr><th scope="row">물데빌메이든 + 라쿠니(불하르그)</th><td>2/4</td><td>1명</td></tr>
+<tr><th scope="row">라쿠니(불하르그) + 불아크</th><td>3/4</td><td>1명</td></tr>
+<tr><th scope="row">물스트라이커(무어) + 불뱀파이어</th><td>1/2</td><td>1명</td></tr>
+<tr><th scope="row">물드루이드 + 물데빌메이든</th><td>1/1</td><td>1명</td></tr>
+<tr><th scope="row">불사막전사 + 물오공</th><td>1/1</td><td>1명</td></tr>
+<tr><th scope="row">불웨폰마스터 + 불신시아</th><td>0/1</td><td>1명</td></tr>
+<tr><th scope="row">불선인 + 물음양사</th><td>1/1</td><td>1명</td></tr>
+<tr><th scope="row">불선인 + 불뱀파이어</th><td>0/1</td><td>1명</td></tr>
+<tr><th scope="row">물드래곤나이트 + 물선인</th><td>1/1</td><td>1명</td></tr>
+<tr><th scope="row">물화백 + 물팔라딘</th><td>1/1</td><td>1명</td></tr>
+<tr><th scope="row">물데빌메이든 + 물오공</th><td>1/1</td><td>1명</td></tr>
+<tr><th scope="row">물데빌메이든 + 불테츠야</th><td>0/1</td><td>1명</td></tr>
+<tr><th scope="row">불카자마 진 + 물스트라이커(무어)</th><td>1/1</td><td>1명</td></tr>
+<tr><th scope="row">불오라클 + 불아크</th><td>1/1</td><td>1명</td></tr>
+<tr><th scope="row">불쌍천사 + 불테츠야</th><td>1/1</td><td>1명</td></tr>
+<tr><th scope="row">불쌍천사 + 불발키리</th><td>0/1</td><td>1명</td></tr>
+<tr><th scope="row">풍스트라이커 + 불레골라스</th><td>1/1</td><td>1명</td></tr>
+<tr><th scope="row">풍드래곤나이트 + 불아크</th><td>0/1</td><td>1명</td></tr>
+<tr><th scope="row">라쿠니(불하르그) + 불뱀파이어</th><td>1/1</td><td>1명</td></tr>
+<tr><th scope="row">물오공 + 불발키리</th><td>1/1</td><td>1명</td></tr>
+<tr><th scope="row">불타르니샤 + 불뱀파이어</th><td>1/1</td><td>1명</td></tr>
+<tr><th scope="row">불테츠야 + 불뱀파이어</th><td>0/1</td><td>1명</td></tr>
+<tr><th scope="row">불아크 + 불뱀파이어</th><td>1/1</td><td>1명</td></tr>
+<tr><th scope="row">불아크 + 풍오공</th><td>0/1</td><td>1명</td></tr>
+</tbody></table></details>
+</div>
+<details class="partner-mixed"><summary>같은 세 몹에 빛암까지 쓴 24판 비교</summary>
+<p>남은 두 칸 중 하나 이상에 빛암을 고른 경기만 모았어. 함께 뽑힌 물·불·풍 몹도 여기에 포함돼.</p>
+<div class="partner-lists">
+<details><summary>동료 20종 · 역할과 밴 횟수</summary><table class="research-table partner-table"><thead><tr><th scope="col">동료 몹 · 역할</th><th scope="col">승/경기</th><th scope="col">선수</th><th scope="col">밴</th></tr></thead><tbody>
+<tr><th scope="row">빛용병여왕<small>Berghild · 행동불능 면역·턴 획득 시 게이지 증가</small></th><td>4/8</td><td>1명</td><td>0</td></tr>
+<tr><th scope="row">물스트라이커(무어)<small>Moore · 광역 해제·게이지 흡수</small></th><td>5/8</td><td>2명</td><td>1</td></tr>
+<tr><th scope="row">빛오라클<small>Laima · 광역 정화·무적·면역</small></th><td>1/5</td><td>1명</td><td>0</td></tr>
+<tr><th scope="row">불뱀파이어<small>Verdehile · 치명타로 아군 게이지 증가</small></th><td>1/4</td><td>2명</td><td>1</td></tr>
+<tr><th scope="row">암오라클<small>Giana · 폭탄·광역 해제와 기절</small></th><td>2/3</td><td>2명</td><td>0</td></tr>
+<tr><th scope="row">빛뱀파이어<small>Julianne · 단일 폭딜·기절</small></th><td>2/3</td><td>1명</td><td>1</td></tr>
+<tr><th scope="row">빛쌍천사<small>Miruel and Graciah · 아군 스킬 쿨 감소·공격 강화</small></th><td>1/3</td><td>1명</td><td>1</td></tr>
+<tr><th scope="row">불쌍천사<small>Karuel and Lanoah · 아군 면역·스킬 쿨 감소</small></th><td>1/2</td><td>1명</td><td>0</td></tr>
+<tr><th scope="row">물신수<small>Chandra · 아군 호위·게이지 증가</small></th><td>0/1</td><td>1명</td><td>0</td></tr>
+<tr><th scope="row">암음양사<small>Douman · 단일 저주·회복 불가</small></th><td>0/1</td><td>1명</td><td>1</td></tr>
+<tr><th scope="row">물화백<small>Haegang · 광역 해제, 상대 해제에 게이지 대응</small></th><td>0/1</td><td>1명</td><td>0</td></tr>
+<tr><th scope="row">물데빌메이든<small>Irène · 적 한 마리 격리</small></th><td>0/1</td><td>1명</td><td>0</td></tr>
+<tr><th scope="row">빛사막여왕<small>Isis · 광역 침묵·망각</small></th><td>1/1</td><td>1명</td><td>0</td></tr>
+<tr><th scope="row">암스카이서퍼<small>Jackson · 게이지 감소에 대응</small></th><td>1/1</td><td>1명</td><td>0</td></tr>
+<tr><th scope="row">불카자마 진<small>Jin Kazama · 피격 시 광역 해제, 감속</small></th><td>0/1</td><td>1명</td><td>0</td></tr>
+<tr><th scope="row">물팔라딘<small>Josephine · 행동불능에 대응, 단일 도발</small></th><td>1/1</td><td>1명</td><td>1</td></tr>
+<tr><th scope="row">빛잭오랜턴<small>Misty · 행동불능 면역·단일 다단 공격</small></th><td>0/1</td><td>1명</td><td>0</td></tr>
+<tr><th scope="row">라쿠니(불하르그)<small>Racuni · 아군 한 마리 게이지 충전·속업, 정화·회복</small></th><td>0/1</td><td>1명</td><td>0</td></tr>
+<tr><th scope="row">불타르니샤<small>Tarnisha · 망각·강화 강탈·약화 효과 확산</small></th><td>1/1</td><td>1명</td><td>1</td></tr>
+<tr><th scope="row">불테츠야<small>Tetsuya · 아군 피격 시 게이지 증가, 단일 기절</small></th><td>1/1</td><td>1명</td><td>1</td></tr>
+</tbody></table></details>
+<details><summary>두 자리 조합 15가지 · 승패와 사용 인원</summary><table class="research-table partner-table"><thead><tr><th scope="col">두 자리 조합</th><th scope="col">승/경기</th><th scope="col">선수</th></tr></thead><tbody>
+<tr><th scope="row">빛용병여왕 + 물스트라이커(무어)</th><td>3/5</td><td>1명</td></tr>
+<tr><th scope="row">빛오라클 + 불뱀파이어</th><td>0/3</td><td>1명</td></tr>
+<tr><th scope="row">빛용병여왕 + 빛쌍천사</th><td>1/2</td><td>1명</td></tr>
+<tr><th scope="row">암오라클 + 물스트라이커(무어)</th><td>2/2</td><td>2명</td></tr>
+<tr><th scope="row">빛뱀파이어 + 불쌍천사</th><td>1/2</td><td>1명</td></tr>
+<tr><th scope="row">빛용병여왕 + 물신수</th><td>0/1</td><td>1명</td></tr>
+<tr><th scope="row">암음양사 + 물데빌메이든</th><td>0/1</td><td>1명</td></tr>
+<tr><th scope="row">암오라클 + 불카자마 진</th><td>0/1</td><td>1명</td></tr>
+<tr><th scope="row">물화백 + 빛잭오랜턴</th><td>0/1</td><td>1명</td></tr>
+<tr><th scope="row">빛사막여왕 + 불뱀파이어</th><td>1/1</td><td>1명</td></tr>
+<tr><th scope="row">암스카이서퍼 + 물팔라딘</th><td>1/1</td><td>1명</td></tr>
+<tr><th scope="row">빛뱀파이어 + 불테츠야</th><td>1/1</td><td>1명</td></tr>
+<tr><th scope="row">빛오라클 + 라쿠니(불하르그)</th><td>0/1</td><td>1명</td></tr>
+<tr><th scope="row">빛오라클 + 불타르니샤</th><td>1/1</td><td>1명</td></tr>
+<tr><th scope="row">빛쌍천사 + 물스트라이커(무어)</th><td>0/1</td><td>1명</td></tr>
+</tbody></table></details>
+</div>
 </details>
 </section>
 <section class="research-panel" id="research-match">
