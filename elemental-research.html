@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html data-rta-page="elemental-research" lang="ko"><head><meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>새 조합 연구 · 실레나 노트</title><style>
+#elemental-research {
+  --research-ink: var(--app-ink, #122c26);
+  --research-line: var(--app-line, #d5dbd2);
+  --research-muted: var(--app-muted, #52665b);
+  width: 100%; max-width: 1500px; margin: 0 auto; padding: clamp(16px, 3vw, 46px);
+  color: var(--research-ink); font-family: var(--app-font, sans-serif); line-height: 1.65;
+  word-break: keep-all; overflow-wrap: anywhere; font-variant-numeric: tabular-nums;
+}
+#elemental-research, #elemental-research * { box-sizing: border-box }
+#elemental-research :is(h1,h2,h3,p,figure,dl,dd) { margin: 0 }
+#elemental-research h1 { font-size: clamp(2rem, 4.3vw, 3.8rem); line-height: 1.15; letter-spacing: -.065em }
+#elemental-research h2 { font-size: clamp(1.35rem, 2.3vw, 2rem); line-height: 1.32; letter-spacing: -.045em }
+#elemental-research h3 { font-size: 1.03rem; line-height: 1.45; letter-spacing: -.025em }
+#elemental-research p + p { margin-top: .65em }
+#elemental-research a { color: var(--app-green, #00684e); text-underline-offset: .2em }
+#elemental-research :focus-visible { outline: 2px solid #007157; outline-offset: 3px }
+#elemental-research .research-meta { color: var(--research-muted); font-size: .85rem }
+#elemental-research .research-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; margin-bottom: 1rem }
+#elemental-research .research-jumps { display: flex; flex-wrap: wrap; gap: 0 1.1rem; border-block: 1px solid var(--research-line); margin-bottom: 1rem }
+#elemental-research .research-jumps a { display: inline-flex; align-items: center; min-height: 44px; font-size: .88rem; font-weight: 700; text-decoration: none }
+#elemental-research .research-jumps a:hover { text-decoration: underline }
+#elemental-research .research-panel { padding: clamp(17px, 2.2vw, 30px); background: var(--app-paper, #fffef9); border: 1px solid var(--research-line); border-radius: 16px }
+#elemental-research .research-panel > h2 { margin-bottom: .65em }
+#elemental-research .research-layout { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr) }
+#elemental-research .research-layout > * { min-width: 0 }
+#elemental-research #research-core { background: #153e34; color: #fff; border-color: #153e34 }
+#elemental-research #research-core h2 { color: #fff }
+#elemental-research .research-portraits { display: flex; gap: clamp(8px, 2vw, 24px); margin: 18px 0 }
+#elemental-research .research-portraits figure { flex: 1 1 0; min-width: 0 }
+#elemental-research .research-portraits img { display: block; width: clamp(52px, 7vw, 84px); height: auto; max-width: 100%; border-radius: 11px; border: 1px solid #aac0a7; aspect-ratio: 1 }
+#elemental-research .research-portraits strong, #elemental-research .research-portraits small { display: block }
+#elemental-research .research-portraits strong { font-size: clamp(.84rem, 1.6vw, 1.05rem); margin-top: .45em }
+#elemental-research .research-portraits small { font-size: .75rem; color: #d2e5cc }
+#elemental-research #research-core p { color: #ecf2e8 }
+#elemental-research .research-rows { margin-top: .55em }
+#elemental-research .research-rows > div { border-top: 1px solid var(--research-line); padding-block: .7rem }
+#elemental-research .research-rows > div:last-child { padding-bottom: 0 }
+#elemental-research .research-rows dt, #elemental-research .research-rows h3 { font-weight: 740; color: #255d48; margin: 0 0 .18em }
+#elemental-research .research-rows dd { margin: 0 }
+#elemental-research .research-table { width: 100%; table-layout: fixed; border-collapse: collapse; margin: .75em 0; font-size: .91rem }
+#elemental-research .research-table :is(th,td) { padding: .56em .25em; text-align: right; border-bottom: 1px solid var(--research-line); vertical-align: middle }
+#elemental-research .research-table :is(th,td):first-child { text-align: left; width: 40% }
+#elemental-research .research-table thead th { font-size: .78rem; color: var(--research-muted) }
+#elemental-research .research-table tbody th { font-weight: 650 }
+#elemental-research .research-table small { display: block; color: var(--research-muted); font-size: .83em }
+#elemental-research .research-links { margin-top: .8em; font-size: .86rem; line-height: 1.9 }
+#elemental-research .research-result { display: flex; align-items: baseline; gap: .5rem; margin-bottom: .35rem }
+#elemental-research .research-result b { font-size: clamp(2.15rem, 4vw, 3.1rem); line-height: 1.15; letter-spacing: -.055em; color: #00684e }
+#elemental-research .research-match-list { padding: 0; list-style: none; margin: .8rem 0 }
+#elemental-research .research-match-list li { display: grid; grid-template-columns: 6.25em 1fr; gap: .65em; border-top: 1px solid var(--research-line); padding: .52em 0 }
+#elemental-research .research-match-list span { color: var(--research-muted); font-size: .86rem }
+#elemental-research .research-match-list b { font-weight: 650 }
+#elemental-research .research-panel details { margin-top: .65rem }
+#elemental-research .research-panel summary { display: list-item; cursor: pointer; color: #255d48; font-weight: 720; padding: .55rem 0; min-height: 44px }
+#elemental-research .research-panel summary:focus-visible { outline-offset: 0 }
+@media (min-width: 1060px) {
+  #elemental-research .research-layout { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 18px }
+  #elemental-research .research-wide { grid-column: 1 / -1 }
+  #elemental-research .research-alt-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px }
+}
+@media (max-width: 550px) {
+  #elemental-research { padding: 16px 12px }
+  #elemental-research .research-layout { gap: 12px }
+  #elemental-research .research-jumps { gap: 0 .85rem }
+  #elemental-research .research-table { font-size: .82rem }
+}
+</style><style>#opinion-dock, #opinion-dialog {font: 400 15px/1.55 system-ui,-apple-system,sans-serif; color:#18382f; text-align:left; word-break:keep-all; overflow-wrap:anywhere}
+#opinion-dock {position:fixed; right:max(.65rem,env(safe-area-inset-right)); bottom:max(.65rem,env(safe-area-inset-bottom)); z-index:12; max-width:calc(100vw - 1.3rem)}
+#opinion-dock [role=group] {display:flex; justify-content:flex-end; gap:.3rem}
+#opinion-dock button, #opinion-dialog button, .opinion-inline {appearance:none; margin:0; border:1px solid #688479; border-radius:.45rem; padding:.42rem .72rem; min-height:2.4rem; background:#fff; color:#184b3b; font:600 .88rem/1.3 system-ui,-apple-system,sans-serif; cursor:pointer}
+#opinion-dock button {background:#f8fbf7; box-shadow:0 2px 6px #122d2420}
+#opinion-dock button[aria-pressed=true], #opinion-dialog #opinion-save, #opinion-dialog #opinion-copy {background:#18553e; color:white; border-color:#18553e}
+#opinion-tip {margin-bottom:.3rem; padding:.35rem .65rem; border:1px solid #c1d1c7; border-radius:.4rem; background:#f8fbf7; color:#2f5548; font-size:.8rem}
+.opinion-spacer {display:block; height:calc(3.75rem + env(safe-area-inset-bottom)); pointer-events:none}
+.opinion-inline {display:none!important}
+.opinion-writing .opinion-inline {display:inline-block!important; vertical-align:baseline; min-height:1.7rem; line-height:1.25; padding:.15rem .42rem; margin:.15rem 0 .15rem .35rem; font-size:.76rem; color:#225e48; border-color:#9dbbaa}
+.opinion-writing .opinion-has-note {background:#e5f1e8; border-color:#649278}
+#opinion-dock button:focus-visible, #opinion-dialog :focus-visible, .opinion-inline:focus-visible {outline:3px solid #b07827; outline-offset:2px}
+#opinion-dialog {position:fixed; inset:0; z-index:50; margin:auto; box-sizing:border-box; width:min(34rem,calc(100vw - 1.25rem)); max-width:none; max-height:85vh; max-height:85dvh; overflow:auto; padding:1.15rem; border:1px solid #95ad9f; border-radius:.8rem; background:#fffefa; box-shadow:0 .7rem 3rem #122d2433}
+#opinion-dialog::backdrop {background:#122d2480}
+#opinion-dialog [hidden], #opinion-dock [hidden] {display:none!important}
+#opinion-dialog button:disabled {opacity:.5; cursor:default}
+#opinion-dialog .opinion-head {display:flex; align-items:center; justify-content:space-between; gap:.75rem; margin:0 0 .75rem}
+#opinion-dialog h2 {margin:0; padding:0; border:0; font:700 1.25rem/1.3 system-ui,-apple-system,sans-serif; color:#18382f}
+#opinion-dialog p {font:inherit; margin:.35rem 0}
+#opinion-dialog .opinion-context {font-weight:650; color:#355d4d}
+#opinion-dialog blockquote {margin:.45rem 0 .85rem; padding:.35rem .6rem; border:0; border-left:3px solid #a3bfae; border-radius:0; background:#f1f6ef; color:#29483c; font-size:.92rem}
+#opinion-dialog label {display:block; margin:.4rem 0 .25rem; font-weight:650; color:#18382f}
+#opinion-dialog textarea {display:block; box-sizing:border-box; width:100%; min-width:0; min-height:5rem; padding:.6rem; margin:0; resize:vertical; border:1px solid #92aa9c; border-radius:.4rem; background:white; color:#122d24; font:400 16px/1.5 system-ui,-apple-system,sans-serif}
+#opinion-dialog .opinion-actions {display:flex; flex-wrap:wrap; gap:.5rem; margin:.65rem 0}
+#opinion-dialog #opinion-entries {display:block; list-style:none; padding:0; margin:.5rem 0}
+#opinion-dialog .opinion-entry {display:block; padding:.6rem 0; border-top:1px solid #d7e2da}
+#opinion-dialog .opinion-entry p {white-space:pre-wrap; margin:.25rem 0 .45rem}
+#opinion-dialog .opinion-entry blockquote {margin-bottom:.35rem}
+#opinion-dialog #opinion-storage, #opinion-dialog #opinion-status, #opinion-dialog .opinion-empty {color:#496557; font-size:.85rem}
+#opinion-dialog #opinion-status:empty {display:none}
+@media print {#opinion-dock, #opinion-dialog, .opinion-inline, .opinion-spacer {display:none!important}}
+</style>
+<meta content="#f5f4ef" name="theme-color"/><meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="yes" name="mobile-web-app-capable"/><meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+<meta content="실레나 노트" name="apple-mobile-web-app-title"/>
+<link href="app.webmanifest" rel="manifest"/><link href="app-icons/touch-180.png" rel="apple-touch-icon" sizes="180x180"/>
+<link href="app-icons/arena-192.png" rel="icon" type="image/png"/><style>:root[data-rta-page] {
+  color-scheme:light;
+  --app-canvas:#f5f4ef; --app-paper:#fffef9; --app-ink:#122c26;
+  --app-green:#00684e; --app-lime:#d6f279; --app-line:#d5dbd2; --app-muted:#52665b;
+  --app-rail:184px; --app-bar:54px;
+  --app-font:"Inter",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --app-mono:"SFMono-Regular",Consolas,monospace;
+  background:var(--app-canvas); color:var(--app-ink); -webkit-text-size-adjust:100%;
+  scroll-padding-top:calc(var(--app-bar) + env(safe-area-inset-top,0px) + 12px);
+}
+html[data-rta-page] body {margin:0; min-width:0; background:var(--app-canvas); color:var(--app-ink); font-family:var(--app-font)}
+#rta-app-head, #rta-app-nav, #app-library, #opinion-dialog {box-sizing:border-box; font-family:var(--app-font); line-height:1.4; letter-spacing:normal}
+#rta-app-head *, #rta-app-nav *, #app-library *, #opinion-dialog * {box-sizing:border-box}
+#rta-app-head {position:sticky; z-index:16; top:0; display:flex; align-items:center; justify-content:space-between;
+  gap:6px; padding:env(safe-area-inset-top,0px) max(14px,env(safe-area-inset-right,0px)) 0 max(14px,env(safe-area-inset-left,0px));
+  min-height:calc(var(--app-bar) + env(safe-area-inset-top,0px)); background:var(--app-canvas); border-bottom:1px solid var(--app-line)}
+#rta-app-head a.rta-brand {display:inline-flex; align-items:center; gap:8px; min-height:44px; color:var(--app-ink); text-decoration:none; white-space:nowrap}
+.rta-brand b {font-size:18px; font-weight:820; letter-spacing:-.065em}
+.rta-brand img {width:32px;height:32px;border-radius:9px;flex:none}
+#rta-app-head .rta-actions {display:flex; align-items:center; gap:2px}
+#rta-app-head button, #rta-app-nav button, #app-library button {appearance:none; -webkit-appearance:none;
+  border:0; cursor:pointer; font:650 14px/1.25 var(--app-font); color:var(--app-ink); background:transparent; margin:0}
+#rta-app-head button {display:inline-flex; min-height:44px; min-width:44px; align-items:center; justify-content:center; gap:5px; border-radius:8px; padding:0 9px}
+#rta-app-head #opinion-mode[aria-pressed=true] {background:var(--app-lime);color:#183920}
+#rta-app-head .rta-actions #app-library-open {padding-right:3px}
+.rta-icon, #rta-app-head #opinion-mode::before, #rta-app-nav #opinion-list-open::before {content:""; display:inline-block; width:21px; height:21px; flex:0 0 auto; background:currentColor;
+  -webkit-mask:url(app-icons/interface.png) var(--app-icon-x,0%) center / 600% 100% no-repeat;
+  mask:url(app-icons/interface.png) var(--app-icon-x,0%) center / 600% 100% no-repeat}
+.icon-draft {--app-icon-x:20%}.icon-roster {--app-icon-x:40%}
+.rta-icon.icon-research {background:linear-gradient(currentColor,currentColor) left bottom/4px 8px no-repeat,
+  linear-gradient(currentColor,currentColor) center bottom/4px 13px no-repeat,
+  linear-gradient(currentColor,currentColor) right bottom/4px 18px no-repeat;
+  width:18px;height:18px;-webkit-mask:none;mask:none}
+#rta-app-nav #opinion-list-open::before {--app-icon-x:60%}
+.icon-library {--app-icon-x:80%}#rta-app-head #opinion-mode::before {--app-icon-x:100%}
+#rta-app-head .rta-icon, #rta-app-head #opinion-mode::before {width:18px;height:18px}
+#rta-app-nav {position:fixed; z-index:15; top:auto; bottom:0; left:0; right:0; height:auto; width:auto; max-width:none; margin:0;
+  display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:2px; border-top:1px solid #d7dcd2; background:#fffef9;
+  padding:3px max(7px,env(safe-area-inset-right,0px)) calc(3px + env(safe-area-inset-bottom,0px)) max(7px,env(safe-area-inset-left,0px))}
+#rta-app-nav a, #rta-app-nav #opinion-list-open {position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  margin:0; width:100%; padding:3px 2px; min-width:0; min-height:51px; gap:3px; border:0; border-radius:9px;
+  color:#43574d; background:transparent; text-decoration:none; font:650 11px/1.2 var(--app-font); letter-spacing:-.025em}
+#rta-app-nav a[aria-current=page] {color:#005b43; background:#e7efdf}
+#rta-app-nav #opinion-list-open:not([data-count="0"])::after {content:attr(data-count); position:absolute; top:2px; left:calc(50% + 7px);
+  min-width:15px; padding:1px 3px; border-radius:9px; background:var(--app-ink); color:white; text-align:center; font:700 10px/13px var(--app-font)}
+#app-opinions-slot {display:flex; min-width:0}
+html.rta-shell-ready #opinion-dock,html.rta-shell-ready .opinion-spacer,
+html.rta-shell-ready #reader-bar,html.rta-shell-ready .current-roster-entry {display:none!important}
+html[data-rta-page] body {padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+html[data-rta-page] :where(button,a,input,textarea,select,summary):focus-visible {outline:3px solid #568108;outline-offset:2px}
+html[data-rta-page] :where(textarea,input[type=search],input[type=text],select) {font-size:max(16px,1em)}
+#app-library, html[data-rta-page] #opinion-dialog {box-sizing:border-box; position:fixed; z-index:30; inset:auto 0 var(--app-keyboard,0px); margin:0 auto;
+  width:100%; max-width:540px; max-height:min(88dvh,calc(var(--app-visual-height,100dvh) - 12px)); overflow:auto; overscroll-behavior:contain;
+  border:1px solid var(--app-line); border-bottom:0; border-radius:20px 20px 0 0; padding:18px 19px max(20px,env(safe-area-inset-bottom,0px));
+  background:var(--app-paper); color:var(--app-ink); text-align:left; box-shadow:0 -12px 50px #102c2026}
+#app-library:not([open]), html[data-rta-page] #opinion-dialog:not([open]) {display:none}
+#app-library::backdrop,html[data-rta-page] #opinion-dialog::backdrop {background:rgb(12 32 24 / 52%)}
+#app-library .rta-sheet-head,html[data-rta-page] #opinion-dialog .opinion-head {display:flex; align-items:center; justify-content:space-between; gap:14px; margin:0 0 10px}
+#app-library h2,html[data-rta-page] #opinion-dialog h2 {color:var(--app-ink);margin:0;font:800 23px/1.35 var(--app-font);letter-spacing:-.055em}
+#app-library .rta-close,html[data-rta-page] #opinion-dialog #opinion-close {min-width:44px; min-height:44px; border:0; background:transparent; color:var(--app-green); font-size:14px}
+.rta-library-links {display:grid}
+.rta-library-links a {display:flex;justify-content:space-between;align-items:center;min-height:60px;padding:10px 1px;color:var(--app-ink);border-top:1px solid var(--app-line);text-decoration:none}
+.rta-library-links strong,.rta-library-links small {display:block}
+.rta-library-links small {margin-top:3px;color:var(--app-muted);font-size:13px}
+.rta-chevron {width:9px;height:9px;border-right:2px solid #5e7366;border-top:2px solid #5e7366; transform:rotate(45deg); margin-right:6px}
+.rta-display {display:flex;gap:8px;border-top:1px solid var(--app-line);padding-top:12px;margin-top:3px}
+#app-library .rta-display button {min-height:44px;padding:0 14px;border:1px solid var(--app-line);border-radius:8px}
+#app-library .rta-display button[aria-pressed=true] {background:#e3efd9;color:var(--app-green)}
+html[data-rta-page] #opinion-dialog button:not(#opinion-close), html[data-rta-page] .opinion-inline {min-height:44px}
+html[data-rta-page] #opinion-dialog .opinion-actions {margin:12px 0 5px; gap:8px}
+html[data-rta-page] #opinion-dialog :is(#opinion-save,#opinion-copy) {background:var(--app-green);color:#fff;border:0;border-radius:10px;min-height:46px;padding:0 22px}
+html[data-rta-page] #opinion-dialog blockquote {background:#eff3e8;border-left:3px solid #86ab67;padding:10px 12px;line-height:1.55}
+html[data-rta-page] #opinion-dialog textarea {border-radius:10px;font-size:16px}
+html[data-rta-page] .opinion-writing .opinion-inline,html.opinion-writing[data-rta-page] .opinion-inline {background:#edf5cf;border-color:#bfcd99;min-width:44px;color:#17482d}
+@media(min-width:860px){
+  :root[data-rta-page]{--app-bar:59px}
+  html[data-rta-page] body {padding-inline-start:var(--app-rail);padding-bottom:22px}
+  #rta-app-head {margin-left:calc(0px - var(--app-rail));padding-inline:23px 28px}
+  #rta-app-nav {top:calc(var(--app-bar) + env(safe-area-inset-top,0px));bottom:0;right:auto;width:var(--app-rail);padding:22px 10px;display:flex;flex-direction:column;align-items:stretch;gap:4px;
+    background:var(--app-canvas);border:0;border-right:1px solid var(--app-line)}
+  #rta-app-nav a, #rta-app-nav #opinion-list-open {flex-direction:row;justify-content:flex-start;gap:11px;padding:10px 14px;font-size:15px;min-height:46px;letter-spacing:-.04em}
+  #rta-app-nav a[aria-current=page] {background:var(--app-ink);color:#eeffc7}
+  #rta-app-nav #opinion-list-open:not([data-count="0"])::after {position:static;margin-left:auto}
+  #app-opinions-slot {margin-top:9px;border-top:1px solid var(--app-line);padding-top:11px}
+}
+@media(min-width:700px) and (min-height:500px){
+  #app-library, html[data-rta-page] #opinion-dialog {inset:0;margin:auto;border:1px solid var(--app-line);border-radius:16px;padding:24px;max-height:min(85dvh,780px)}
+}
+@media(max-width:859px) and (orientation:landscape) and (max-height:499px){
+  #rta-app-head {position:relative}
+  #rta-app-nav a,#rta-app-nav #opinion-list-open {flex-direction:row;gap:6px;min-height:44px}
+}
+@media(max-width:859px){
+  html[data-rta-page] body {padding-inline:max(0px,env(safe-area-inset-left,0px)) max(0px,env(safe-area-inset-right,0px))}
+  #rta-app-head {margin-inline:calc(0px - env(safe-area-inset-left,0px)) calc(0px - env(safe-area-inset-right,0px))}
+}
+@media(prefers-reduced-motion:reduce){html[data-rta-page] {scroll-behavior:auto!important}}
+@media print {#rta-app-head,#rta-app-nav,#app-library,.app-opinion-tip {display:none!important}html[data-rta-page] body{padding:0}}
+.rta-archive-nav {display:none}
+@media(min-width:860px){
+  #rta-app-nav {overflow-y:auto}
+  #rta-app-nav .rta-archive-nav {display:block;margin-top:20px;padding:18px 2px;border-top:1px solid var(--app-line)}
+  .rta-archive-nav b {display:block;padding:0 12px 8px;color:#627267;font:650 12px/1.4 var(--app-font)}
+  #rta-app-nav .rta-archive-nav a {padding:9px 12px;min-height:42px;font-size:14px;color:#4a5d51;font-weight:550}
+  #rta-app-nav .rta-archive-nav a[aria-current] {background:#e4eadf;color:var(--app-green);font-weight:750}
+  html[data-rta-page] #opinion-dialog:has(#opinion-editor:not([hidden])) {width:min(840px,80vw);max-width:none}
+  #opinion-dialog #opinion-editor:not([hidden]) {display:grid;grid-template-columns:1fr 1.1fr;grid-template-rows:auto 1fr auto;column-gap:28px}
+  #opinion-editor #opinion-context {grid-column:1;grid-row:1}
+  #opinion-editor #opinion-quote {grid-column:1;grid-row:2;align-self:start}
+  #opinion-editor label {grid-column:2;grid-row:1;align-self:end}
+  #opinion-editor textarea {grid-column:2;grid-row:2;min-height:140px}
+  #opinion-editor .opinion-actions {grid-column:2;grid-row:3}
+  html[data-rta-page] #opinion-dialog:has(#opinion-list:not([hidden])) {width:min(920px,83vw);max-width:none}
+  #opinion-dialog .opinion-entry {display:grid;grid-template-columns:1.1fr 1fr;gap:6px 25px;align-items:start}
+  #opinion-dialog .opinion-entry strong {grid-column:1/-1}
+  #opinion-dialog .opinion-entry blockquote {grid-column:1;grid-row:2/4;margin:0}
+  #opinion-dialog .opinion-entry p {grid-column:2;grid-row:2}
+  #opinion-dialog .opinion-entry button {grid-column:2;justify-self:start}
+  #app-library {max-width:640px}
+  .rta-library-links {grid-template-columns:1fr 1fr;column-gap:26px}
+  @media(hover:hover){#rta-app-nav a:not([aria-current]):hover,#rta-app-nav #opinion-list-open:hover,#rta-app-head button:hover {background:#e8ece2}}
+}
+html.rta-shell-ready .app-opinion-tip {margin:0;padding:8px max(16px,env(safe-area-inset-left,0px));border:0;border-radius:0;font:600 13px/1.4 var(--app-font);color:#345630;background:#edf5cf}
+html.rta-shell-ready .app-opinion-tip[hidden] {display:none}
+#opinion-dialog .opinion-entry-actions {display:flex;gap:12px;align-items:center}
+#opinion-dialog .opinion-entry-actions a {display:inline-flex;align-items:center;min-height:44px;color:var(--app-green);font-size:14px}
+#opinion-dialog .opinion-empty button {display:block;margin:10px 0 0}
+@media(min-width:860px){#opinion-dialog .opinion-entry-actions {grid-column:2;grid-row:3}}
+</style></head><body><div id="rta-app-head">
+<a aria-label="실레나 노트 경기 복기" class="rta-brand" href="index.html#loss-feedback"><img alt="" height="32" src="app-icons/arena-192.png" width="32"/><b>실레나 노트</b></a>
+<div class="rta-actions"><span id="app-mode-slot"></span><button aria-controls="app-library" aria-haspopup="dialog" id="app-library-open" type="button"><i aria-hidden="true" class="rta-icon icon-library"></i><span>자료실</span></button></div>
+</div><nav aria-label="앱 메뉴" id="rta-app-nav"><a data-app-view="main" href="index.html#loss-feedback"><i aria-hidden="true" class="rta-icon icon-review"></i><span>경기 복기</span></a><a data-app-view="first-picks" href="first-picks.html"><i aria-hidden="true" class="rta-icon icon-draft"></i><span>선픽 대응</span></a><a data-app-view="roster" href="roster.html"><i aria-hidden="true" class="rta-icon icon-roster"></i><span>내 몬스터</span></a><a aria-current="page" data-app-view="elemental-research" href="elemental-research.html"><i aria-hidden="true" class="rta-icon icon-research"></i><span>새 조합 연구</span></a><span id="app-opinions-slot"></span>
+<div class="rta-archive-nav"><b>전략 자료</b><a href="spec-dictionary.html">몬스터 스펙 도감</a><a data-archive-topic="top" href="index.html#top">전략 홈</a><a data-archive-topic="counter-index" href="index.html#counter-index">상대 카운터</a><a data-archive-topic="rune-floors" href="index.html#rune-floors">룬·공속</a><a data-archive-topic="account-fit" href="index.html#account-fit">내 기록</a><a data-archive-topic="pool" href="index.html#pool">이전 몬스터 자료</a></div></nav><dialog aria-labelledby="app-library-title" id="app-library">
+<div class="rta-sheet-head"><h2 id="app-library-title">전략 자료실</h2><button aria-label="자료실 닫기" class="rta-close" type="button">닫기</button></div>
+<div class="rta-library-links"><a href="spec-dictionary.html"><span><strong>몬스터 스펙 도감</strong><small>대회·선수별 몬스터 세팅 비교</small></span><i aria-hidden="true" class="rta-chevron"></i></a><a href="index.html#top"><span><strong>전략 홈</strong><small>선픽과 후픽, 다음 딜러</small></span><i aria-hidden="true" class="rta-chevron"></i></a><a href="index.html#counter-index"><span><strong>상대 카운터</strong><small>상대 조합별 픽과 밴</small></span><i aria-hidden="true" class="rta-chevron"></i></a><a href="index.html#rune-floors"><span><strong>룬·공속</strong><small>준비표와 속도 계산기</small></span><i aria-hidden="true" class="rta-chevron"></i></a><a href="index.html#account-fit"><span><strong>내 기록</strong><small>전적과 밴 통계</small></span><i aria-hidden="true" class="rta-chevron"></i></a><a href="index.html#pool"><span><strong>이전 몬스터 자료</strong><small>24마리의 역할과 투자 기록</small></span><i aria-hidden="true" class="rta-chevron"></i></a></div>
+</dialog><main id="elemental-research">
+<header class="research-head">
+<h1>새 조합 연구</h1>
+<p class="research-meta">시즌 39 · v9.4.1 · P2·P3 · 2026년 11월 29일</p>
+</header>
+<nav aria-label="새 조합 연구 목차" class="research-jumps">
+<a href="#research-draft">선후픽 운영</a><a href="#light-dark">빛암 검증</a><a href="#research-match">실전 한 판</a><a href="#research-alternatives">다른 조합</a>
+</nav>
+<div class="research-layout">
+<section class="research-panel" id="research-core">
+<h2>물쌍천사·풍요정왕·풍사막여왕</h2>
+<div class="research-portraits">
+<figure><img alt="" data-research-monster="29111" height="84" src="assets/portraits/f3a4b4a0b8f9c101a6462696e9f201a52b15584d0479ff2f6fc90c51d1b68adf.png" width="84"/><figcaption><strong>물쌍천사</strong><small>속리더 · 게이지 보조</small></figcaption></figure>
+<figure><img alt="" data-research-monster="21113" height="84" src="assets/portraits/2f2552647d32c117c88f7b3c4e551e1ddee2743b0dab2170bab1ab93bc2e8e5d.png" width="84"/><figcaption><strong>풍요정왕</strong><small>스킬 재사용 · 쿨밀</small></figcaption></figure>
+<figure><img alt="" data-research-monster="20513" height="84" src="assets/portraits/ff7d5566669e487d3320070ad4f64525c9f9b6ba4e5a2b75921a08e9518dd3df.png" width="84"/><figcaption><strong>풍사막여왕</strong><small>광역 수면</small></figcaption></figure>
+</div>
+<p data-opinion-anchor="#research-core-advice" data-opinion-context="새 조합 연구 · 물쌍천사·풍요정왕·풍사막여왕" data-opinion-key="elemental-research-1e0b15a68feaf7c1" data-research-advice="" id="research-core-advice">물쌍천사로 첫 턴을 잡을 각을 만들고, 풍사막여왕으로 재운 뒤 한 표적에 공격을 모아. 풍요정왕은 상대 정화기의 쿨을 밀거나 아군 풍사막여왕의 수면기를 다시 준비시켜.</p>
+</section>
+<section class="research-panel" id="research-evidence">
+<h2>세 몹을 함께 고른 성적</h2>
+<div class="research-result"><b>63.2%</b><span>24승 14패 · 7명</span></div>
+<p>아군 5픽이 모두 물·불·풍인 팀에서 나온 결과야. 세 몹 가운데 하나가 밴된 판도 포함해. 한 선수가 38판 중 19판을 썼어.</p>
+<p>Lucksack에서 패치 후 기간 전체로 넓히면 <strong>459판 54.2%</strong>였어. 이쪽은 나머지 두 자리에 빛암도 들어갈 수 있어.</p>
+<p class="research-links"><a href="https://www.swlens.io/webapp/rta-lens?page=battles">SWLens 전 서버 경기</a> · <a href="https://lucksack.gg/ko/monster/ganymede/matchups/trio-with?season=39&amp;rank=103&amp;patch=14">Lucksack 아군 트리오</a></p>
+</section>
+<section class="research-panel" id="research-draft">
+<h2>내 픽 순서에서 고르기</h2>
+<div class="research-rows">
+<div><h3>내가 선공 1픽이면</h3><p data-opinion-anchor="#research-first-advice" data-opinion-context="새 조합 연구 · 내 픽 순서에서 고르기" data-opinion-key="elemental-research-8b56040dc9571ebc" data-research-advice="" id="research-first-advice">첫 장은 물화백으로 열어 후속 선택을 남기는 쪽을 권해. 속성 자유 P2·P3에서 밴을 통과한 선픽은 물화백 51.2%(1,466판), 물쌍천사 47.9%(545판)였어. 물쌍천사부터 잡았다면 상대 2·3픽을 보고 수면 조합에 들어가.</p></div>
+<div><h3>내가 후공 2·3픽이면</h3><p data-opinion-anchor="#research-second-advice" data-opinion-context="새 조합 연구 · 내 픽 순서에서 고르기" data-opinion-key="elemental-research-a291729b4e822520" data-research-advice="" id="research-second-advice">물쌍천사·풍요정왕을 먼저 검토해. 이 두 장으로 연 3속성 팀은 11승/20판이었어. 속성 자유 집계에서도 물쌍천사를 2·3픽에 뽑아 밴을 통과한 팀은 635판에서 53.7%였어. 상대 4·5픽까지 보고 재울 수 있는 딜러가 남으면 6·7픽에 풍사막여왕을 붙여.</p></div>
+<div><h3>남은 두 자리</h3><p data-opinion-anchor="#research-last-advice" data-opinion-context="새 조합 연구 · 내 픽 순서에서 고르기" data-opinion-key="elemental-research-6d568896b61ee331" data-research-advice="" id="research-last-advice">상대 핵심 몹 한 마리를 전장에서 빼고 싶으면 물데빌메이든을, 치명타로 아군 턴을 자주 당기려면 불뱀파이어를 골라. 3속성 38판에서 각각 14번 나왔고 두 장을 함께 쓴 3명은 7판 중 4판을 이겼어.</p></div>
+<div><h3>수면이 막히거나 풍요정왕이 잘릴 때</h3><p data-opinion-anchor="#research-ban-advice" data-opinion-context="새 조합 연구 · 내 픽 순서에서 고르기" data-opinion-key="elemental-research-cdd57bf05f96760c" data-research-advice="" id="research-ban-advice">불오공처럼 행동불능에 면역인 딜러와 정화기가 같이 보이면 수면을 고집하기 어려워. 물데빌메이든으로 적 하나를 전장에서 빼거나, 물오공처럼 직접 한 명을 잡을 딜러를 남겨.</p></div>
+</div>
+<p class="research-links"><a href="https://lucksack.gg/ko/monster/ramael-and-judiah/stats/pickphase?season=39&amp;rank=103&amp;patch=14">물쌍천사 픽 순서별 통계</a> · <a href="https://lucksack.gg/ko/meta-dashboard?season=39&amp;rank=103&amp;patch=14">패치 후 선픽 통계</a></p>
+</section>
+<section class="research-panel" id="light-dark">
+<h2>빛암 없이도 이겼나?</h2>
+<table class="research-table">
+<thead><tr><th scope="col">아군 나머지 두 자리</th><th scope="col">승/경기</th><th scope="col">승률</th><th scope="col">선수</th></tr></thead>
+<tbody><tr><th scope="row">물·불·풍만</th><td>24/38</td><td><b>63.2%</b></td><td>7명</td></tr>
+<tr><th scope="row">빛암을 포함</th><td>11/24</td><td>45.8%</td><td>6명</td></tr></tbody>
+</table>
+<p>아군이 3속성만 고른 38판 중 <strong>상대 빛암이 전투에 남은 28판도 17승(60.7%)</strong>이었어. 상대 빛암이 밴으로 모두 빠진 판은 4승/4판, 양쪽 모두 3속성만 뽑은 판은 3승/6판이야.</p>
+<details><summary>선수별 차이와 밴 결과</summary>
+<p>두 방식 모두 쓴 5명의 성적은 아군 3속성 21승/34판, 아군 빛암 포함 6승/13판이었어. 3속성 팀을 쓴 7명 모두 같은 시간대 다른 경기에서는 빛암을 꺼냈어. 시즌 내내 빛암을 쓰지 않을 때의 승률은 이 기록만으로 알기 어려워.</p>
+<table class="research-table"><thead><tr><th scope="col">3속성 팀의 밴 결과</th><th scope="col">승/경기</th></tr></thead><tbody>
+<tr><th scope="row">풍사막여왕 밴</th><td>9/13</td></tr><tr><th scope="row">풍요정왕 밴</th><td>2/7</td></tr><tr><th scope="row">물쌍천사 밴</th><td>1/2</td></tr><tr><th scope="row">세 몹 모두 생존</th><td>12/16</td></tr>
+</tbody></table>
+</details>
+</section>
+<section class="research-panel" id="research-match">
+<h2>풍사막여왕이 밴된 실제 승리</h2>
+<p class="research-meta">11월 29일 08:20 뉴질랜드 · 3속성 팀 후공</p>
+<ol class="research-match-list">
+<li><span>상대 1픽</span><b>물백호무사</b></li>
+<li><span>아군 2·3픽</span><b>풍요정왕 · 풍사막여왕</b></li>
+<li><span>상대 4·5픽</span><b>지마(불) · 물아라곤</b></li>
+<li><span>아군 6·7픽</span><b>물쌍천사 · 물데빌메이든</b></li>
+<li><span>상대 8·9픽</span><b>빛헬레이디 · 암나이트팽</b></li>
+<li><span>아군 10픽</span><b>물오공</b></li>
+</ol>
+<p>아군은 물백호무사를, 상대는 풍사막여왕을 밴했어. 물쌍천사·풍요정왕·물데빌메이든·물오공이 상대 빛암 두 마리를 상대로 이겼어.</p>
+</section>
+<section class="research-panel" id="research-comparison">
+<h2>3속성 조합 비교</h2>
+<table class="research-table"><thead><tr><th scope="col">함께 뽑은 몹</th><th scope="col">3속성 승률<small>승/경기</small></th><th scope="col">선수</th><th scope="col">패치 전체<small>속성 자유</small></th></tr></thead>
+<tbody><tr><th scope="row">물쌍천사 · 풍요정왕 · 풍사막여왕</th><td>63.2%<small>24/38</small></td><td>7명</td><td>54.2%<small>459판</small></td></tr>
+<tr><th scope="row">물화백 · 물인드라</th><td>60.0%<small>24/40</small></td><td>18명</td><td>52%<small>704판</small></td></tr>
+<tr><th scope="row">물선인 · 풍오공</th><td>58.3%<small>35/60</small></td><td>24명</td><td>51%<small>2,393판</small></td></tr>
+<tr><th scope="row">풍오라클 · 불해왕</th><td>57.1%<small>20/35</small></td><td>23명</td><td>51%<small>1,674판</small></td></tr></tbody></table>
+<p class="research-meta">11월 29일 뉴질랜드 07–11시 SWLens P2·P3 공개 경기 2,521판에서 아군 5픽을 물·불·풍으로 채운 팀은 247명이 852회 사용해 426승(50.0%)을 거뒀어. 패치 전체 승률은 나머지 아군 속성이 자유인 Lucksack 32,008판에서 해당 조합을 고른 팀의 성적이야. 같은 팀이 여러 행에 들어갈 수 있어.</p>
+<p class="research-links"><a href="https://lucksack.gg/ko/monster/parjanya/matchups/solo?season=39&amp;rank=103&amp;patch=14">물인드라 조합</a> · <a href="https://lucksack.gg/ko/monster/woosa/matchups/solo?season=39&amp;rank=103&amp;patch=14">물선인 조합</a> · <a href="https://lucksack.gg/ko/monster/okeanos/matchups/solo?season=39&amp;rank=103&amp;patch=14">불해왕 조합</a></p>
+</section>
+<section class="research-panel research-wide" id="research-alternatives">
+<h2>다른 승리 수단이 필요할 때</h2>
+<div class="research-rows research-alt-grid">
+<div><h3>단일 공격이 먼저 보이면</h3><p data-opinion-anchor="#research-woosa-advice" data-opinion-context="새 조합 연구 · 다른 승리 수단이 필요할 때" data-opinion-key="elemental-research-f3257dfab080d9ff" data-research-advice="" id="research-woosa-advice">상대가 아직 면역 해제를 못 보여줬다면 후공에 물선인·풍오공을 검토해. 둘을 2·3픽으로 함께 낸 팀은 12명이 16승/23판을 기록했어. 후속 딜러는 상대가 보강한 속성을 보고 골라.</p></div>
+<div><h3>면역과 강화효과가 쌓이면</h3><p data-opinion-anchor="#research-haegang-advice" data-opinion-context="새 조합 연구 · 다른 승리 수단이 필요할 때" data-opinion-key="elemental-research-1f7f5750e814acd5" data-research-advice="" id="research-haegang-advice">물화백으로 광역 해제를 건 뒤 물인드라의 뇌신 상태에서 도발을 이어가. 상대가 풍딜을 더하면 마지막 두 칸에 불딜 자리를 열어둬.</p></div>
+<div><h3>정화기부터 묶고 싶으면</h3><p data-opinion-anchor="#research-seara-advice" data-opinion-context="새 조합 연구 · 다른 승리 수단이 필요할 때" data-opinion-key="elemental-research-f3b56d9d7ec66d67" data-research-advice="" id="research-seara-advice">불해왕 2스로 면역을 벗기고 정화기 쿨을 민 다음 풍오라클의 폭탄으로 한 명을 노려. 불해왕이 잘려도 면역을 벗길 아군이 남는지 마지막 두 픽에서 확인해.</p></div>
+</div>
+<details><summary>물신수를 쓸 조건</summary><p>물신수를 고른 3속성 팀은 19승/40판(47.5%)이었어. 물신수·물화백·불아크까지 함께 고른 3속성 팀은 2승/4판이야. 호위로 한 턴을 벌면 상대 한 명을 끊을 딜러가 있을 때 검토해.</p></details>
+</section>
+</div>
+</main><script>(() => {
+  if (document.getElementById('opinion-dock')) return;
+  const prefix = 'rta-report-opinion-v1:';
+  const targets = '[data-opinion-key][data-opinion-context]';
+  const notes = new Map();
+  const inFile = location.protocol === 'file:';
+  let storageAvailable = true;
+  let active = null;
+  let returnToList = false;
+  let editing = false;
+
+  const dock = document.createElement('div');
+  dock.id = 'opinion-dock';
+  dock.innerHTML = '<div id="opinion-tip" hidden>의견을 남길 문장 옆의 ‘의견’ 버튼을 누르세요.</div>' +
+    '<div role="group" aria-label="리포트 의견"><button type="button" id="opinion-mode" aria-pressed="false">의견 달기</button>' +
+    '<button type="button" id="opinion-list-open">내 의견 · 0</button></div>';
+  const dialog = document.createElement('dialog');
+  dialog.id = 'opinion-dialog';
+  dialog.setAttribute('aria-labelledby', 'opinion-title');
+  dialog.innerHTML = '<div class="opinion-head"><h2 id="opinion-title"></h2><button type="button" id="opinion-close">닫기</button></div>' +
+    '<div id="opinion-editor"><p class="opinion-context" id="opinion-context"></p><blockquote id="opinion-quote"></blockquote>' +
+    '<label for="opinion-text">내 의견</label><textarea id="opinion-text" rows="4"></textarea>' +
+    '<div class="opinion-actions"><button type="button" id="opinion-save">저장</button><button type="button" id="opinion-delete">삭제</button></div></div>' +
+    '<div id="opinion-list"><p>문장에 단 의견을 모아 복사한 뒤 채팅에 한 번 붙여넣으세요.</p>' +
+    '<div class="opinion-actions"><button type="button" id="opinion-copy">프롬프트 복사</button></div>' +
+    '<div id="opinion-fallback" hidden><label for="opinion-manual">복사할 프롬프트</label><textarea readonly id="opinion-manual" rows="6"></textarea></div><ol id="opinion-entries"></ol></div>' +
+    '<p id="opinion-status" role="status"></p><p id="opinion-storage"></p>';
+  const spacer = document.createElement('div');
+  spacer.className = 'opinion-spacer';
+  spacer.setAttribute('aria-hidden', 'true');
+  document.body.append(spacer, dock, dialog);
+  const el = id => document.getElementById('opinion-' + id);
+
+  function readNote(value, key) {
+    try {
+      const n = JSON.parse(value);
+      if (n && n.key === key && ['quote', 'context', 'text'].every(k => typeof n[k] === 'string') && n.text.trim()) return n;
+    } catch { /* Invalid stored entries are ignored individually. */ }
+    return null;
+  }
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k || !k.startsWith(prefix)) continue;
+      const key = k.slice(prefix.length);
+      const n = readNote(localStorage.getItem(k), key);
+      if (n) notes.set(key, n);
+    }
+    const probe = prefix + 'storage-test';
+    localStorage.setItem(probe, '1');
+    localStorage.removeItem(probe);
+  } catch { storageAvailable = false; }
+
+  function storageMessage() {
+    el('storage').textContent = !storageAvailable ? '브라우저 저장을 사용할 수 없어요. 이 페이지를 떠나기 전에 프롬프트를 복사하세요.' :
+      inFile ? '이 파일의 의견은 이 브라우저에 자동 저장돼요. 여러 페이지의 의견을 모을 때는 공개 리포트를 이용하세요.' :
+      '입력한 의견은 지금 쓰는 브라우저에 자동 저장돼요.';
+  }
+  function updateCount() {
+    el('list-open').textContent = '내 의견';
+    el('list-open').dataset.count = String(notes.size);
+    el('list-open').setAttribute('aria-label', '내 의견 ' + notes.size + '개');
+    el('copy').disabled = !notes.size;
+  }
+  function writeNote(n) {
+    const keep = Boolean(n.text.trim());
+    const hadNote = notes.has(n.key);
+    if (keep) notes.set(n.key, n);
+    else notes.delete(n.key);
+    try {
+      if (keep) localStorage.setItem(prefix + n.key, JSON.stringify(n));
+      else localStorage.removeItem(prefix + n.key);
+      storageAvailable = true;
+    } catch { storageAvailable = false; }
+    storageMessage();
+    updateCount();
+    if (hadNote !== keep) reflectSaved(n.key);
+    if (active && active.key === n.key) el('delete').disabled = !keep;
+  }
+  function sortedNotes() {
+    return Array.from(notes.values()).sort((a, b) => a.created - b.created || a.key.localeCompare(b.key));
+  }
+  function renderList() {
+    const list = el('entries');
+    list.replaceChildren();
+    if (!notes.size) {
+      const empty = document.createElement('li');
+      empty.className = 'opinion-empty';
+      empty.textContent = '아직 작성한 의견이 없어요.';
+      const begin = document.createElement('button');
+      begin.type = 'button';
+      begin.textContent = '첫 의견 달기';
+      begin.addEventListener('click', () => {
+        dialog.close();
+        if (!editing) el('mode').click();
+      });
+      empty.append(begin);
+      list.append(empty);
+    }
+    for (const n of sortedNotes()) {
+      const item = document.createElement('li');
+      item.className = 'opinion-entry';
+      const context = document.createElement('strong');
+      context.textContent = n.context;
+      const quote = document.createElement('blockquote');
+      quote.textContent = n.quote;
+      const body = document.createElement('p');
+      body.textContent = n.text;
+      const edit = document.createElement('button');
+      edit.type = 'button';
+      edit.className = 'opinion-edit';
+      edit.textContent = '수정';
+      edit.addEventListener('click', () => openEditor(n, true));
+      const actions = document.createElement('div');
+      actions.className = 'opinion-entry-actions';
+      actions.append(edit);
+      if (typeof n.source === 'string' && /^https:\/\/andykimhunnyleo\.github\.io\/rta-review\/(?:index\.html|first-picks\.html|roster\.html|elemental-research\.html)?[?#]/.test(n.source)) {
+        const link = document.createElement('a');
+        link.href = n.source;
+        link.textContent = '원문 보기';
+        link.addEventListener('click', () => dialog.close());
+        actions.append(link);
+      }
+      item.append(context, quote, body, actions);
+      list.append(item);
+    }
+  }
+  function switchPanel(editor) {
+    el('editor').hidden = !editor;
+    el('list').hidden = editor;
+    el('fallback').hidden = true;
+    el('status').textContent = '';
+    if (editor) el('editor').append(el('status'), el('storage'));
+    else el('entries').before(el('status'), el('storage'));
+    el('title').textContent = editor ? '문장에 의견 달기' : '내 의견 모음';
+    storageMessage();
+    if (!dialog.open) dialog.showModal();
+    dialog.scrollTop = 0;
+  }
+  function openList() {
+    active = null;
+    renderList();
+    switchPanel(false);
+    el('close').focus();
+  }
+  function openEditor(n, fromList) {
+    active = { ...n };
+    returnToList = fromList;
+    el('context').textContent = n.context;
+    el('quote').textContent = n.quote;
+    el('text').value = n.text;
+    el('delete').disabled = !notes.has(n.key);
+    switchPanel(true);
+    el('text').focus();
+  }
+  function finish() {
+    if (active && returnToList) openList();
+    else dialog.close();
+  }
+  function noteFor(target) {
+    const key = target.dataset.opinionKey;
+    if (notes.has(key)) return notes.get(key);
+    const copy = target.cloneNode(true);
+    copy.querySelectorAll('.opinion-inline, input, select, textarea, script, style, [hidden]').forEach(node => node.remove());
+    copy.querySelectorAll('div, p, li, br').forEach(node => node.after(' '));
+    const quote = target.dataset.opinionQuote || copy.textContent.replace(/\s+/g, ' ').trim();
+    const page = ['first-picks.html', 'roster.html', 'elemental-research.html'].find(path => location.pathname.endsWith('/' + path)) || '';
+    const anchor = target.dataset.opinionAnchor || '';
+    const source = 'https://andykimhunnyleo.github.io/rta-review/' + page + (/^[?#]/.test(anchor) ? anchor : '');
+    return {key, context: target.dataset.opinionContext, quote, source, text: '', created: Date.now()};
+  }
+  function labelButton(btn, target) {
+    const saved = notes.has(target.dataset.opinionKey);
+    const action = saved ? '의견 수정' : '의견 달기';
+    btn.textContent = saved ? action : '의견';
+    btn.classList.toggle('opinion-has-note', saved);
+    btn.setAttribute('aria-label', target.dataset.opinionContext + '에 ' + action);
+  }
+  function reflectSaved(key) {
+    const matching = key == null ? targets : '[data-opinion-key="' + CSS.escape(key) + '"]';
+    for (const target of document.querySelectorAll(matching)) {
+      const btn = target.querySelector(':scope > .opinion-inline');
+      if (btn) labelButton(btn, target);
+    }
+  }
+  function addButton(target) {
+    if (target.querySelector(':scope > .opinion-inline')) return;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'opinion-inline';
+    labelButton(btn, target);
+    target.append(btn);
+  }
+  function setMode(enabled) {
+    editing = enabled;
+    document.documentElement.classList.toggle('opinion-writing', enabled);
+    el('mode').setAttribute('aria-pressed', String(enabled));
+    el('tip').hidden = !enabled;
+    if (enabled) document.querySelectorAll(targets).forEach(addButton);
+  }
+  // These lookup panels replace their advice after the reader selects a different draft.
+  const observeResults = new MutationObserver(changes => {
+    if (!editing) return;
+    for (const change of changes) {
+      if (change.type === 'attributes' && change.target.matches(targets)) addButton(change.target);
+      for (const node of change.addedNodes) {
+        if (node.nodeType !== Node.ELEMENT_NODE || node.matches('.opinion-inline')) continue;
+        if (node.matches(targets)) addButton(node);
+        node.querySelectorAll(targets).forEach(addButton);
+      }
+    }
+  });
+  document.querySelectorAll('#opening-lookup, #opening-pairs-book').forEach(panel =>
+    observeResults.observe(panel, {childList:true, subtree:true, attributes:true, attributeFilter:['data-opinion-key', 'data-opinion-context']}));
+  document.addEventListener('click', event => {
+    const btn = event.target.closest('.opinion-inline');
+    if (!btn || !editing) return;
+    event.preventDefault();
+    event.stopPropagation();
+    openEditor(noteFor(btn.closest(targets)), false);
+  }, true);
+  el('mode').addEventListener('click', () => setMode(!editing));
+  el('list-open').addEventListener('click', openList);
+  el('close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('close', () => { active = null; });
+  el('text').addEventListener('input', () => {
+    if (active) {
+      active.text = el('text').value;
+      writeNote(active);
+    }
+  });
+  el('save').addEventListener('click', finish);
+  el('delete').addEventListener('click', () => {
+    if (!active || !window.confirm('이 의견을 삭제할까요?')) return;
+    writeNote({...active, text: ''});
+    finish();
+  });
+  function promptText() {
+    const intro = '아래 실레나 리포트 피드백에 단 내 의견을 항목별로 검토해 줘. 각 항목에서 기존 판단을 유지할지 수정할지, 그 이유와 다음에 할 선택을 알려줘.';
+    return [intro, ...sortedNotes().map((n, i) =>
+      (i + 1) + '. ' + n.context + '\n원래 피드백\n' + n.quote + '\n내 의견\n' + n.text.trim() + (n.source ? '\n리포트 ' + n.source : '')
+    )].join('\n\n');
+  }
+  el('copy').addEventListener('click', async () => {
+    if (!notes.size) return;
+    const prompt = promptText();
+    try {
+      await navigator.clipboard.writeText(prompt);
+      el('fallback').hidden = true;
+      el('status').textContent = '프롬프트를 복사했어요. 채팅에 붙여넣으세요.';
+    } catch {
+      el('fallback').hidden = false;
+      const manual = el('manual');
+      manual.value = prompt;
+      manual.focus();
+      manual.select();
+      el('status').textContent = '선택된 글을 직접 복사해서 채팅에 붙여넣으세요.';
+    }
+  });
+  window.addEventListener('storage', event => {
+    if (event.key !== null && !event.key.startsWith(prefix)) return;
+    if (event.key === null) {
+      notes.clear();
+      reflectSaved(null);
+    }
+    else {
+      const key = event.key.slice(prefix.length);
+      const n = readNote(event.newValue, key);
+      if (n) notes.set(key, n);
+      else notes.delete(key);
+      reflectSaved(key);
+    }
+    updateCount();
+    if (dialog.open && !active) {
+      renderList();
+      el('fallback').hidden = true;
+    }
+  });
+  updateCount();
+  storageMessage();
+})();
+</script><script>(() => {
+  const byId = id => document.getElementById(id);
+  const nav = byId('rta-app-nav');
+  const library = byId('app-library');
+  const opener = byId('app-library-open');
+  const mode = byId('opinion-mode');
+  const notes = byId('opinion-list-open');
+  if (!mode || !notes) return;
+  byId('app-mode-slot').append(mode);
+  byId('app-opinions-slot').append(notes);
+  const tip = byId('opinion-tip');
+  byId('rta-app-head').after(tip);
+  tip.classList.add('app-opinion-tip');
+  document.documentElement.classList.add('rta-shell-ready');
+  const topicLinks = [...nav.querySelectorAll('[data-archive-topic]')];
+  const primary = nav.querySelector('[data-app-view=main]');
+  // Returning through an app tab should take the reader back to the draft they left.
+  // Direct links, the library and the browser's back button keep their own destination.
+  const currentView = document.documentElement.dataset.rtaPage;
+  function rememberDraft() {
+    let suffix;
+    if (currentView === 'first-picks') {
+      suffix = '#' + document.getElementById('opener-select').value;
+    } else if (currentView === 'main' && document.querySelector('#loss-feedback.topic-visible')) {
+      const cards = [...document.querySelectorAll('.loss-match[open]')];
+      const card = cards.find(c => c.classList.contains('is-selected')) || cards.reverse().find(c => c.getClientRects().length);
+      if (card) suffix = '?rta=' + encodeURIComponent(card.dataset.matchKey) + '#loss-match-detail';
+      else {
+        const filters = new URLSearchParams();
+        const day = byId('match-date')?.value;
+        const result = document.querySelector('[data-match-result][aria-pressed=true]')?.dataset.matchResult;
+        if (day) filters.set('day', day);
+        if (result && result !== 'all') filters.set('result', result);
+        suffix = (filters.size ? '?' + filters.toString() : '') + '#loss-feedback';
+      }
+    }
+    if (suffix) {
+      try { sessionStorage.setItem('rta-webapp-tab-' + currentView, suffix); } catch {}
+    }
+  }
+  function restoreTabLinks() {
+    try {
+      for (const link of nav.querySelectorAll('a[data-app-view]')) {
+        const view = link.dataset.appView;
+        if (view === currentView) continue;
+        const saved = sessionStorage.getItem('rta-webapp-tab-' + view);
+        if (!saved || !/^(?:#pick-\d+|\?rta=[\w%.:-]+#loss-match-detail|(?:\?day=\d{4}-\d{2}-\d{2}(?:&result=(?:win|loss))?)?#loss-feedback)$/.test(saved)) continue;
+        link.setAttribute('href',link.getAttribute('href').split(/[?#]/)[0] + saved);
+      }
+    } catch {}
+  }
+  restoreTabLinks();
+  nav.addEventListener('click',rememberDraft,true);
+  window.addEventListener('pagehide',rememberDraft);
+  window.addEventListener('pageshow',restoreTabLinks);
+  function reflectLocation() {
+    if (document.documentElement.dataset.rtaPage !== 'main') return;
+    const topic = document.querySelector('#reader-bar .reader-tabs [aria-current=page]');
+    const archive = topic && topic.hash !== '#loss-feedback';
+    primary.toggleAttribute('data-in-archive', !!archive);
+    if (archive) primary.removeAttribute('aria-current');
+    else primary.setAttribute('aria-current','page');
+    for (const link of topicLinks) {
+      if (archive && topic.hash === link.hash) link.setAttribute('aria-current','location');
+      else link.removeAttribute('aria-current');
+    }
+  }
+  addEventListener('hashchange',reflectLocation);
+  reflectLocation();
+
+  const settings = [...library.querySelectorAll('[data-proxy]')];
+  function reflectSettings() {
+    for (const button of settings) {
+      const original = document.querySelector('[data-reader-' + button.dataset.proxy + ']');
+      button.setAttribute('aria-pressed', original.getAttribute('aria-pressed') || 'false');
+      button.textContent = original.textContent;
+    }
+  }
+  opener.addEventListener('click',()=>{reflectSettings();library.showModal();});
+  library.querySelector('.rta-close').addEventListener('click',()=>library.close());
+  library.addEventListener('click', event => {
+    const control = event.target.closest('[data-proxy]');
+    if (control) {
+      document.querySelector('[data-reader-' + control.dataset.proxy + ']').click();
+      reflectSettings(); reflectLocation();
+    }
+    if (event.target.closest('a')) library.close();
+  });
+  try { if (sessionStorage.getItem('rta-opinion-mode') === 'on' && mode.getAttribute('aria-pressed') !== 'true') mode.click(); } catch {}
+  mode.addEventListener('click', () => {
+    try { sessionStorage.setItem('rta-opinion-mode', mode.getAttribute('aria-pressed') === 'true' ? 'on' : 'off'); } catch {}
+  });
+
+  const viewport = window.visualViewport;
+  if (viewport) {
+    function fitSheet() {
+      if (viewport.scale !== 1) return;
+      const gap = Math.max(0, document.documentElement.clientHeight - viewport.height - viewport.offsetTop);
+      document.documentElement.style.setProperty('--app-visual-height', viewport.height + 'px');
+      document.documentElement.style.setProperty('--app-keyboard', gap + 'px');
+    }
+    viewport.addEventListener('resize',fitSheet);
+    viewport.addEventListener('scroll',fitSheet);
+    fitSheet();
+  }
+})();
+</script></body></html>

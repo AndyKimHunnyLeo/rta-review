@@ -18,7 +18,8 @@ body { margin: 0; background: var(--paper); color: var(--ink); word-break: keep-
 nav, .mast-title, .section-head, .list-head, .build-caption, .build-footer {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
 }
-nav { min-height: 48px; border-bottom: 1px solid #ffffff33; font-size: .9rem; }
+nav { min-height: 48px; flex-wrap: wrap; column-gap: 16px; row-gap: 0; border-bottom: 1px solid #ffffff33; font-size: .9rem; }
+nav b { margin-inline-end: auto; }
 nav a { color: #eef4ec; padding: 9px 0; }
 a { color: var(--green); text-underline-offset: .18em; }
 .mast-title { align-items: baseline; flex-wrap: wrap; padding: 22px 0 27px; gap: 5px 18px; }
