@@ -393,6 +393,25 @@ html.rta-shell-ready .app-opinion-tip[hidden] {display:none}
 </section>
 </div>
 </details>
+<script>
+    (() => {
+      const archive = document.getElementById('research-library');
+      function reveal(hash) {
+        const target = document.getElementById(hash.slice(1));
+        if (!target || !archive.contains(target)) return;
+        for (let item = target; item && archive.contains(item); item = item.parentElement) {
+          if (item.tagName === 'DETAILS') item.open = true;
+        }
+        target.scrollIntoView();
+      }
+      document.getElementById('elemental-research').addEventListener('click', event => {
+        const link = event.target.closest('a[href^="#"]');
+        if (link) reveal(link.hash);
+      });
+      window.addEventListener('hashchange', () => reveal(location.hash));
+      reveal(location.hash);
+    })();
+  </script>
 </main><script>(() => {
   if (document.getElementById('opinion-dock')) return;
   const prefix = 'rta-report-opinion-v1:';
