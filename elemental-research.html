@@ -378,6 +378,7 @@ html.rta-shell-ready .app-opinion-tip[hidden] {display:none}
   #elemental-research .opener-choices { grid-template-columns: 1fr; position: sticky; top: 80px; align-self: start; }
 }
 </style><style>#my-replies .reply-intro { color:var(--research-muted); margin:.25rem 0 .9rem }
+#my-replies .reply-previous { margin-top:1.5rem }
 #my-replies .reply-tools { display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px }
 #my-replies [hidden] { display:none!important }
 #my-replies .reply-search { display:flex; align-items:center; gap:11px; flex:1 1 220px; max-width:30rem; background:var(--app-paper,#fffef9); border:1px solid #aab7ab; border-radius:8px; padding:0 12px; height:44px }
@@ -429,19 +430,35 @@ html.rta-shell-ready .app-opinion-tip[hidden] {display:none}
 <div class="rta-library-links"><a href="spec-dictionary.html"><span><strong>몬스터 스펙 도감</strong><small>대회·선수별 몬스터 세팅 비교</small></span><i aria-hidden="true" class="rta-chevron"></i></a><a href="index.html#top"><span><strong>이전 전략</strong><small>11월 27일 패치 전 선픽과 후픽</small></span><i aria-hidden="true" class="rta-chevron"></i></a><a href="index.html#counter-index"><span><strong>이전 카운터</strong><small>패치 전 상대 조합별 픽과 밴</small></span><i aria-hidden="true" class="rta-chevron"></i></a><a href="index.html#rune-floors"><span><strong>룬·공속</strong><small>패치 전 준비표와 속도 계산기</small></span><i aria-hidden="true" class="rta-chevron"></i></a><a href="index.html#account-fit"><span><strong>내 기록</strong><small>전적과 밴 통계</small></span><i aria-hidden="true" class="rta-chevron"></i></a><a href="index.html#pool"><span><strong>이전 몬스터 자료</strong><small>24마리의 역할과 투자 기록</small></span><i aria-hidden="true" class="rta-chevron"></i></a></div>
 </dialog><main id="elemental-research">
 <header class="research-head">
-<div><p class="research-meta">시즌 39 · 밸패 후 G1–G3 · 2026년 11월 29일</p><h1>내 픽</h1></div>
-<div aria-hidden="true" class="draft-faces"><img alt="" data-research-monster="16813" height="40" src="assets/portraits/ba7cf6ea06751971644aab3e0492934cf614c23d9967f8aa4ee0c3cfb836fa50.png" width="40"/><img alt="" data-research-monster="17411" height="40" src="assets/portraits/84c2f83d9dba0b0f862703de6555f7ddeb323153ae78c0f17f566d97246b4f85.png" width="40"/><img alt="" data-research-monster="16811" height="40" src="assets/portraits/96299e32edec6c9d408f1969bd797f6eb08854e298955165c249e9e40159637d.png" width="40"/></div>
+<div><p class="research-meta">시즌 39 · 밸패 후 G1–G3 · 2026년 11월 29일</p><h1>내 픽 · 요사덱</h1></div>
+<div aria-hidden="true" class="draft-faces"><img alt="" data-research-monster="29111" height="40" src="assets/portraits/f3a4b4a0b8f9c101a6462696e9f201a52b15584d0479ff2f6fc90c51d1b68adf.png" width="40"/><img alt="" data-research-monster="21113" height="40" src="assets/portraits/2f2552647d32c117c88f7b3c4e551e1ddee2743b0dab2170bab1ab93bc2e8e5d.png" width="40"/><img alt="" data-research-monster="20513" height="40" src="assets/portraits/ff7d5566669e487d3320070ad4f64525c9f9b6ba4e5a2b75921a08e9518dd3df.png" width="40"/></div>
 </header>
 <nav aria-label="내 픽 보기" class="draft-menu"><a href="#my-picks">내 선픽</a><a href="#my-replies">내 후픽</a><a href="#pick-situations">상황별 픽</a><a href="#research-library">조합 연구</a></nav>
 <section class="my-opening" id="my-picks"><h2>내가 선픽일 때</h2>
 <div class="opener-workspace">
 <nav aria-label="내 선픽 몬스터" class="opener-choices">
-<a aria-controls="my-opening-wind" class="opener-choice" data-opening-choice="" href="#my-opening-wind"><img alt="" data-research-monster="16813" height="48" src="assets/portraits/ba7cf6ea06751971644aab3e0492934cf614c23d9967f8aa4ee0c3cfb836fa50.png" width="48"/><span><strong>풍오공</strong><small>준비된 선픽</small></span></a>
-<a aria-controls="my-opening-water" class="opener-choice" data-opening-choice="" href="#my-opening-water"><img alt="" data-research-monster="17411" height="48" src="assets/portraits/84c2f83d9dba0b0f862703de6555f7ddeb323153ae78c0f17f566d97246b4f85.png" width="48"/><span><strong>물신수</strong><small>새 룬 필요</small></span></a>
+<a aria-controls="my-opening-yosa" class="opener-choice" data-opening-choice="" href="#my-opening-yosa"><img alt="" data-research-monster="29111" height="48" src="assets/portraits/f3a4b4a0b8f9c101a6462696e9f201a52b15584d0479ff2f6fc90c51d1b68adf.png" width="48"/><span><strong>요사덱</strong><small>전환할 기본 덱 · 새 룬</small></span></a>
+<a aria-controls="my-opening-wind" class="opener-choice" data-opening-choice="" href="#my-opening-wind"><img alt="" data-research-monster="16813" height="48" src="assets/portraits/ba7cf6ea06751971644aab3e0492934cf614c23d9967f8aa4ee0c3cfb836fa50.png" width="48"/><span><strong>풍오공</strong><small>이전 준비덱 참고</small></span></a>
+<a aria-controls="my-opening-water" class="opener-choice" data-opening-choice="" href="#my-opening-water"><img alt="" data-research-monster="17411" height="48" src="assets/portraits/84c2f83d9dba0b0f862703de6555f7ddeb323153ae78c0f17f566d97246b4f85.png" width="48"/><span><strong>물신수</strong><small>다른 덱 참고 · 새 룬</small></span></a>
 </nav>
 <div class="opener-plans">
+<div aria-labelledby="my-opening-yosa-title" class="opener-plan" id="my-opening-yosa" role="region"><h3 id="my-opening-yosa-title">요사덱으로 전환</h3>
+<p>풍요정왕·풍사막여왕을 중심으로 수면과 쿨밀을 이어가는 덱이야. 물쌍천사를 먼저 확보하는 순서로 준비해. 세 몹의 현재 룬 완성 여부는 미확인이야.</p>
+<div class="opening-lines">
+<article class="opener-water-route"><h4>내 1픽부터 핵심 두 장 확보까지</h4>
+<span class="pick-row"><span class="pick-role">내 1픽</span><span class="pick-units"><span class="unit-tag"><img alt="" data-research-monster="29111" height="44" src="assets/portraits/f3a4b4a0b8f9c101a6462696e9f201a52b15584d0479ff2f6fc90c51d1b68adf.png" width="44"/>물쌍천사</span></span></span>
+<p>상대 2·3픽을 본 뒤, 풍요정왕과 풍사막여왕이 둘 다 남고 수면을 쓸 수 있으면 바로 같이 잡아.</p>
+<span class="pick-row"><span class="pick-role">내 4·5픽</span><span class="pick-units"><span class="unit-tag"><img alt="" data-research-monster="21113" height="40" src="assets/portraits/2f2552647d32c117c88f7b3c4e551e1ddee2743b0dab2170bab1ab93bc2e8e5d.png" width="40"/>풍요정왕</span><span class="unit-tag"><img alt="" data-research-monster="20513" height="40" src="assets/portraits/ff7d5566669e487d3320070ad4f64525c9f9b6ba4e5a2b75921a08e9518dd3df.png" width="40"/>풍사막여왕</span></span></span>
+<p data-opinion-anchor="#my-yosa-first" data-opinion-context="새 조합 연구 · 내가 선픽일 때" data-opinion-key="elemental-research-79df223d2527a1c4" data-research-advice="" id="my-yosa-first">상대가 풍요정왕이나 풍사막여왕을 먼저 가져가면 그 몹을 내 후속 픽에 넣을 수 없어. 남은 핵심과 해제·단일 딜러로 전환하고, 상대가 잡은 제어기를 밴할지 판단해. <a href="#research-first-advice">관측한 픽 순서와 표본</a></p></article>
+<article class="opener-water-route"><h4>내 8·9픽은 상대 6·7픽을 본 뒤</h4>
+<span class="pick-row"><span class="pick-role">해제·쿨밀</span><span class="pick-units"><span class="unit-tag"><img alt="" data-research-monster="24511" height="38" src="assets/portraits/885a1dc2499a9132c52c84700fb88bb84c883bb1ec5001f0d92eb6682b2fca81.png" width="38"/>물류</span><span class="unit-tag"><img alt="" data-research-monster="19712" height="38" src="assets/portraits/75b46aea37ce23d3b54e731bbe7d1f6500287aba09fa4ca66fc6cc1d5763546f.png" width="38"/>불해왕</span></span></span>
+<p data-opinion-anchor="#my-yosa-follow" data-opinion-context="새 조합 연구 · 내가 선픽일 때" data-opinion-key="elemental-research-8980274fd4bb3c54" data-research-advice="" id="my-yosa-follow">면역을 벗기고 정화기 쿨을 밀어야 하면 물류·불해왕을 붙여. 둘은 수면 전에 광역기를 쓰도록 속도를 맞춰. 상대에게 수면이 통하지 않거나 풍사막여왕 밴 뒤 처치할 딜이 부족하면 남은 자리 하나는 물오공 같은 단일 딜러로 채워.</p>
+<span class="pick-row"><span class="pick-role">단일 딜</span><span class="pick-units"><span class="unit-tag"><img alt="" data-research-monster="16811" height="38" src="assets/portraits/96299e32edec6c9d408f1969bd797f6eb08854e298955165c249e9e40159637d.png" width="38"/>물오공</span></span></span>
+<p data-opinion-anchor="#my-yosa-ban" data-opinion-context="새 조합 연구 · 내가 선픽일 때" data-opinion-key="elemental-research-0df5346dbcd7c88f" data-research-advice="" id="my-yosa-ban">밴 전에는 내 핵심 셋 중 누가 잘려도 남는 네 마리의 해제·제어·처치 수단을 확인해. 상대 다섯 장과 내 마지막 두 자리가 정해진 뒤, 수면을 풀거나 연속 턴을 끊는 몹을 밴 후보로 잡아. <a href="#research-partners">동료 조합과 실제 밴 기록</a></p></article>
+</div>
+<p class="research-meta">패치 후 빨별 공개 표본에서 확인한 요사 조합을 바탕으로 만든 전환안이야. 내 룬으로 이 전개를 썼을 때의 승률과 턴 순서는 미확인이야. <a href="#research-evidence">3속성 성적과 집계 범위</a></p></div>
 <div aria-labelledby="my-opening-wind-title" class="opener-plan" id="my-opening-wind" role="region"><h3 id="my-opening-wind-title">풍오공 선픽</h3>
-<p data-opinion-anchor="#my-opener-call" data-opinion-context="새 조합 연구 · 내가 선픽일 때" data-opinion-key="elemental-research-8c4807c394ca7b11" data-research-advice="" id="my-opener-call">네 준비 몹으로는 풍오공부터 잡아. 24% 속리더를 열어 두고, 상대 두 장을 본 뒤 먼저 끊을지 방깎에 딜을 붙일지 정해.</p>
+<p data-opinion-anchor="#my-opener-call" data-opinion-context="새 조합 연구 · 내가 선픽일 때" data-opinion-key="elemental-research-88dfad1364564fd3" data-research-advice="" id="my-opener-call">이전 준비덱의 풍오공 선픽 대응이야. 요사덱으로 전환할 때는 앞의 요사덱 카드를 골라 물쌍천사부터 잡아.</p>
 <div class="opening-lines"><details class="opening-line" id="my-line-sleep">
 <summary><strong>상대가 물쌍천사·풍요정왕을 바로 잡았을 때</strong><span class="pick-row"><span class="pick-role">상대 2·3픽</span><span class="pick-units"><span class="unit-tag"><img alt="" data-research-monster="29111" height="32" src="assets/portraits/f3a4b4a0b8f9c101a6462696e9f201a52b15584d0479ff2f6fc90c51d1b68adf.png" width="32"/>물쌍천사</span><span class="unit-tag"><img alt="" data-research-monster="21113" height="32" src="assets/portraits/2f2552647d32c117c88f7b3c4e551e1ddee2743b0dab2170bab1ab93bc2e8e5d.png" width="32"/>풍요정왕</span></span></span><span class="pick-row"><span class="pick-role">내 4·5픽</span><span class="pick-units"><span class="unit-tag"><img alt="" data-research-monster="16812" height="32" src="assets/portraits/557b87ea921149e142848747e21b22cce232e4098ad8a9b4fb154af6a327ff53.png" width="32"/>불오공</span><span class="unit-tag"><img alt="" data-research-monster="34712" height="32" src="assets/portraits/2b6dcd2e14bfd95d636e827161c71511fdd488c1bf0c084ac2edbbf385598cd2.png" width="32"/>불레골라스</span></span></span><span class="expand-label">8·9픽과 밴 보기</span></summary>
 <div class="pick-detail"><p data-opinion-anchor="#my-sleep-first" data-opinion-context="새 조합 연구 · 내가 선픽일 때" data-opinion-key="elemental-research-d4d7047b7af4372f" data-research-advice="" id="my-sleep-first">내 4·5픽은 불오공·불레골라스야. 불오공은 패시브가 살아 있으면 수면을 버티고, 불레골라스는 자기 턴에 2스로 공속·공격력을 올린 뒤 1스로 풍요정왕을 집중 공격해.</p>
@@ -480,7 +497,12 @@ html.rta-shell-ready .app-opinion-tip[hidden] {display:none}
 <p data-opinion-anchor="#my-chandra-call" data-opinion-context="새 조합 연구 · 내가 선픽일 때" data-opinion-key="elemental-research-0b1594b29995b470" data-research-advice="" id="my-chandra-call">물신수로 불레골라스를 호위하고 풍요정왕부터 쳐. 상대 10픽에 더 급한 위협이 없으면 풍사막여왕을 잘라. 상대가 물팔라딘을 잘라도 불오공은 수면을 버티지만 게이지 감소·쿨밀은 받으니 풍요정왕을 자유롭게 두면 안 돼.</p></article></div></div>
 </div></div></section>
 <section class="my-replies" id="my-replies"><h2>내가 후픽일 때</h2>
-<p class="reply-intro">상대가 먼저 고른 몹을 눌러 내 2·3픽을 확인해.</p>
+<article class="opener-water-route"><h3>요사덱의 내 2·3픽</h3>
+<span class="pick-row"><span class="pick-role">내 2·3픽</span><span class="pick-units"><span class="unit-tag"><img alt="" data-research-monster="29111" height="40" src="assets/portraits/f3a4b4a0b8f9c101a6462696e9f201a52b15584d0479ff2f6fc90c51d1b68adf.png" width="40"/>물쌍천사</span><span class="unit-tag"><img alt="" data-research-monster="21113" height="40" src="assets/portraits/2f2552647d32c117c88f7b3c4e551e1ddee2743b0dab2170bab1ab93bc2e8e5d.png" width="40"/>풍요정왕</span></span></span>
+<p data-opinion-anchor="#my-yosa-second" data-opinion-context="새 조합 연구 · 내가 후픽일 때" data-opinion-key="elemental-research-87de094603a95292" data-research-advice="" id="my-yosa-second">상대 1픽 뒤 물쌍천사·풍요정왕이 둘 다 남고 수면을 쓸 만하면 두 장을 같이 잡아. 상대 4·5픽 뒤 풍사막여왕이 남으면 내 6·7픽에 붙여. 먼저 가져간 몹이나 수면을 끊는 상대 픽에 따라 후속 선택을 바꿔. <a href="#pick-sleep">후픽 순서와 남은 자리</a></p>
+<p class="research-meta">상대 선픽별 요사덱의 조건부 승률은 미확인이야. <a href="#research-second-advice">현재 확인한 3속성 조합 표본</a></p></article>
+<h3 class="reply-previous">이전 준비몹으로 대응할 때</h3>
+<p class="reply-intro">아래 15개 대응은 11월 26일 준비 목록을 사용한 기존 가이드야. 상대가 먼저 고른 몹을 눌러 확인해.</p>
 <div class="reply-tools" hidden=""><label class="reply-search"><span aria-hidden="true"></span><input aria-label="상대 선픽 이름 또는 별칭" autocomplete="off" placeholder="상대 선픽 이름 또는 별칭" type="search"/></label>
 <div aria-label="상대 선픽 속성" class="reply-elements" role="group"><button aria-pressed="true" data-reply-element="전체" type="button">전체</button><button aria-pressed="false" data-reply-element="물" type="button">물</button><button aria-pressed="false" data-reply-element="불" type="button">불</button><button aria-pressed="false" data-reply-element="풍" type="button">풍</button><button aria-pressed="false" data-reply-element="빛" type="button">빛</button><button aria-pressed="false" data-reply-element="암" type="button">암</button></div></div>
 <p class="reply-count" role="status">상대 선픽 15마리</p>
@@ -563,6 +585,7 @@ html.rta-shell-ready .app-opinion-tip[hidden] {display:none}
 <a href="first-picks.html#guardian-pick-27214">빨별의 실제 후속 픽과 밴 기준 보기</a></div></details></div>
 <p class="research-meta">11월 29일 조회한 v9.4.1 이후 G1~G3 선픽 횟수 순이야. 내 2·3픽은 11월 26일 준비 목록으로 짠 대응안이야. <a href="https://api.lucksack.gg/meta-dashboard/draft-position?season=39&amp;rank=102&amp;min_games=1&amp;patch=14">Lucksack 선픽 원표</a></p></section>
 <div id="pick-situations"><h2>상황별로 고르기</h2>
+<p>요사덱의 선픽·후픽과 후속 선택은 <a href="#pick-sleep">내 수면 조합</a>에서 봐. 나머지 카드는 이전 준비몹으로 대응할 때의 참고야.</p>
 <div class="situation-workspace">
 <nav aria-label="상황 선택" class="situation-choices"><a href="#pick-speed">선턴 필수</a><a href="#pick-second">상대 물쌍천 선픽</a><a href="#pick-damage">딜 보강</a><a href="#pick-protect">선면역</a><a href="#pick-passive">패시브 차단</a><a href="#pick-sleep">내 수면 조합</a></nav>
 <div class="draft-decisions">
@@ -621,7 +644,7 @@ html.rta-shell-ready .app-opinion-tip[hidden] {display:none}
 <div class="research-layout">
 <section class="research-panel" id="research-core">
 <h2>물쌍천사 · 풍요정왕 · 풍사막여왕</h2>
-<p>한 팀이 세 마리를 모두 확보한 경기의 조합이야. 내 선픽으로 이 조합을 준비할 때는 물쌍천사부터 잡아. <a href="#my-line-sleep">풍오공 선픽 뒤 상대가 수면 두 장을 가져간 경우</a>는 별도 대응이 있어.</p>
+<p>전환할 요사덱의 핵심 세 마리야. <a href="#my-opening-yosa">내 선픽 순서와 후속 자리</a>에서 물쌍천사로 여는 흐름을 봐.</p>
 <div class="research-portraits">
 <figure><img alt="" data-research-monster="29111" height="84" src="assets/portraits/f3a4b4a0b8f9c101a6462696e9f201a52b15584d0479ff2f6fc90c51d1b68adf.png" width="84"/><figcaption><strong>물쌍천사</strong><small>속리더 · 턴 확보</small></figcaption></figure>
 <figure><img alt="" data-research-monster="21113" height="84" src="assets/portraits/2f2552647d32c117c88f7b3c4e551e1ddee2743b0dab2170bab1ab93bc2e8e5d.png" width="84"/><figcaption><strong>풍요정왕</strong><small>스킬 재사용 · 쿨밀</small></figcaption></figure>
@@ -733,7 +756,7 @@ html.rta-shell-ready .app-opinion-tip[hidden] {display:none}
           tab.tabIndex = selected ? 0 : -1;
         });
         if (active.contains(situations)) {
-          const decision = decisions.find(item => item.contains(target)) || decisions[0];
+          const decision = decisions.find(item => item.contains(target)) || document.getElementById('pick-sleep');
           choices.forEach((choice, index) => {
             const selected = decisions[index] === decision;
             decisions[index].hidden = !selected;
