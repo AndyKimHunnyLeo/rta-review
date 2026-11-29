@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html data-rta-page="elemental-research" lang="ko"><head><meta charset="utf-8"/>
+<html data-rta-page="elemental-research" data-rta-strategy="existing" lang="ko"><head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <title>내 픽과 상황별 픽 · 실레나 노트</title><style>
 #elemental-research {
@@ -315,6 +315,25 @@ html.rta-shell-ready .app-opinion-tip[hidden] {display:none}
 #opinion-dialog .opinion-entry-actions a {display:inline-flex;align-items:center;min-height:44px;color:var(--app-green);font-size:14px}
 #opinion-dialog .opinion-empty button {display:block;margin:10px 0 0}
 @media(min-width:860px){#opinion-dialog .opinion-entry-actions {grid-column:2;grid-row:3}}
+
+.rta-strategy {display:flex;align-items:center;gap:8px;color:var(--app-muted);font-size:13px;font-weight:650}
+.rta-strategy select {min-height:44px;padding:6px 32px 6px 12px;border:1px solid var(--app-line);border-radius:9px;background:var(--app-paper);color:var(--app-ink);font:650 16px var(--app-font)}
+#rta-app-head > [hidden] {display:none!important}
+@media(max-width:859px){
+  :root[data-rta-page] {--app-bar:104px}
+  #rta-app-head {display:grid;grid-template-columns:1fr auto;padding-bottom:6px;gap:0 6px}
+  #rta-app-head .rta-strategy {grid-column:1/-1;grid-row:2}
+  #rta-app-head .rta-strategy select {flex:1}
+}
+.yosa-empty {padding:clamp(26px,5vw,60px);border:1px solid var(--app-line);border-radius:14px;background:var(--app-paper);margin-top:16px}
+#elemental-research [data-yosa-view][hidden] {display:none!important}
+.yosa-roster {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:16px}
+.yosa-unit {padding:16px;border:1px solid var(--app-line);border-radius:12px;background:var(--app-paper)}
+.yosa-unit img {float:left;width:48px;height:48px;border-radius:9px;margin:0 12px 8px 0}
+.yosa-unit h3 {margin:0}
+.yosa-unit p {clear:both;padding-top:8px}
+#elemental-research [data-yosa-view] > h2 {margin-bottom:12px}
+#elemental-research .draft-menu a[aria-current=page] {background:var(--app-ink);color:var(--app-paper)}
 </style><style>#elemental-research #my-picks {
   padding: 0;
   background: transparent;
@@ -377,52 +396,55 @@ html.rta-shell-ready .app-opinion-tip[hidden] {display:none}
   #elemental-research .opener-workspace { grid-template-columns: minmax(155px, 200px) minmax(0, 1fr); gap: 24px; }
   #elemental-research .opener-choices { grid-template-columns: 1fr; position: sticky; top: 80px; align-self: start; }
 }
-</style><style>#my-replies .reply-intro { color:var(--research-muted); margin:.25rem 0 .9rem }
-#my-replies .reply-previous { margin-top:1.5rem }
-#my-replies .reply-tools { display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px }
-#my-replies [hidden] { display:none!important }
-#my-replies .reply-search { display:flex; align-items:center; gap:11px; flex:1 1 220px; max-width:30rem; background:var(--app-paper,#fffef9); border:1px solid #aab7ab; border-radius:8px; padding:0 12px; height:44px }
-#my-replies .reply-search:focus-within { outline:2px solid #00684e; outline-offset:1px }
-#my-replies .reply-search > span { position:relative; width:13px; height:13px; border:1.7px solid var(--research-muted); border-radius:50%; flex:none }
-#my-replies .reply-search > span::after { content:""; position:absolute; width:6px; height:2px; background:var(--research-muted); transform:rotate(45deg); bottom:-2px; right:-4px }
-#my-replies .reply-search input { min-width:0; width:100%; height:100%; padding:0; background:transparent; font:inherit; font-size:16px; border:0; color:inherit; outline:none }
-#my-replies .reply-elements { display:flex; gap:4px; flex-wrap:wrap }
-#my-replies .reply-elements button, #my-replies .reply-empty button { min-height:44px; min-width:38px; font:inherit; font-size:.85rem; font-weight:660; color:var(--research-ink); background:var(--app-paper,#fffef9); border:1px solid var(--research-line); border-radius:7px; padding:4px 10px; cursor:pointer }
-#my-replies .reply-elements button[aria-pressed="true"] { background:#153e34; color:white; border-color:#153e34 }
-#my-replies .reply-count { margin:.7rem 0 .45rem; font-size:.84rem; color:var(--research-muted); font-weight:650 }
-#my-replies .reply-empty { padding:.7rem 0 }
-#my-replies .reply-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr)); align-items:start; gap:8px }
-#my-replies .reply-card { min-width:0; border:1px solid var(--research-line); background:var(--app-paper,#fffef9); border-radius:12px; overflow:hidden; scroll-margin-top:86px }
-#my-replies .reply-card > summary { display:grid; grid-template-columns:46px minmax(0,1fr) 8px; align-items:center; gap:10px; padding:11px; min-height:70px; cursor:pointer; list-style:none }
-#my-replies .reply-card > summary::-webkit-details-marker { display:none }
-#my-replies .reply-card > summary:hover { background:#f3f7ee }
-#my-replies .reply-card > summary:focus-visible { outline-offset:-3px }
-#my-replies .reply-card > summary::after { content:""; width:6px; height:6px; border:solid #567160; border-width:0 1.5px 1.5px 0; transform:rotate(45deg) }
-#my-replies .reply-card[open] { grid-column:1 / -1; border-color:#82a791 }
-#my-replies .reply-card[open] > summary { background:#edf5e9 }
-#my-replies .reply-card[open] > summary::after { transform:rotate(225deg) }
-#my-replies .reply-card > summary img { border-radius:8px; display:block; object-fit:cover; width:46px; height:46px }
-#my-replies .reply-card > summary :is(small,strong) { display:block; line-height:1.36 }
-#my-replies .reply-card > summary small { font-size:.73rem; color:var(--research-muted); font-weight:600 }
-#my-replies .reply-card > summary strong { font-size:.97rem; letter-spacing:-.035em }
-#my-replies .reply-plan { border-top:1px solid var(--research-line); padding:clamp(12px,2vw,24px); display:grid; gap:.8rem }
-#my-replies .reply-plan dl { display:grid; align-content:start; gap:.2rem }
-#my-replies .reply-plan dt { font-weight:720; color:#255d48 }
-#my-replies .reply-plan dd + dt { margin-top:.55rem }
-#my-replies .reply-plan a { display:inline-flex; align-items:center; min-height:44px; justify-self:start; font-size:.88rem; font-weight:650 }
-#my-replies > .research-meta { margin-top:1rem }
+</style><style>:is(#my-replies,#yosa-first-picks) .reply-intro { color:var(--research-muted); margin:.25rem 0 .9rem }
+:is(#my-replies,#yosa-first-picks) .reply-previous { margin-top:1.5rem }
+:is(#my-replies,#yosa-first-picks) .reply-tools { display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px }
+:is(#my-replies,#yosa-first-picks) [hidden] { display:none!important }
+:is(#my-replies,#yosa-first-picks) .reply-search { display:flex; align-items:center; gap:11px; flex:1 1 220px; max-width:30rem; background:var(--app-paper,#fffef9); border:1px solid #aab7ab; border-radius:8px; padding:0 12px; height:44px }
+:is(#my-replies,#yosa-first-picks) .reply-search:focus-within { outline:2px solid #00684e; outline-offset:1px }
+:is(#my-replies,#yosa-first-picks) .reply-search > span { position:relative; width:13px; height:13px; border:1.7px solid var(--research-muted); border-radius:50%; flex:none }
+:is(#my-replies,#yosa-first-picks) .reply-search > span::after { content:""; position:absolute; width:6px; height:2px; background:var(--research-muted); transform:rotate(45deg); bottom:-2px; right:-4px }
+:is(#my-replies,#yosa-first-picks) .reply-search input { min-width:0; width:100%; height:100%; padding:0; background:transparent; font:inherit; font-size:16px; border:0; color:inherit; outline:none }
+:is(#my-replies,#yosa-first-picks) .reply-elements { display:flex; gap:4px; flex-wrap:wrap }
+:is(#my-replies,#yosa-first-picks) .reply-elements button, :is(#my-replies,#yosa-first-picks) .reply-empty button { min-height:44px; min-width:38px; font:inherit; font-size:.85rem; font-weight:660; color:var(--research-ink); background:var(--app-paper,#fffef9); border:1px solid var(--research-line); border-radius:7px; padding:4px 10px; cursor:pointer }
+:is(#my-replies,#yosa-first-picks) .reply-elements button[aria-pressed="true"] { background:#153e34; color:white; border-color:#153e34 }
+:is(#my-replies,#yosa-first-picks) .reply-count { margin:.7rem 0 .45rem; font-size:.84rem; color:var(--research-muted); font-weight:650 }
+:is(#my-replies,#yosa-first-picks) .reply-empty { padding:.7rem 0 }
+:is(#my-replies,#yosa-first-picks) .reply-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr)); align-items:start; gap:8px }
+:is(#my-replies,#yosa-first-picks) .reply-card { min-width:0; border:1px solid var(--research-line); background:var(--app-paper,#fffef9); border-radius:12px; overflow:hidden; scroll-margin-top:86px }
+:is(#my-replies,#yosa-first-picks) .reply-card > summary { display:grid; grid-template-columns:46px minmax(0,1fr) 8px; align-items:center; gap:10px; padding:11px; min-height:70px; cursor:pointer; list-style:none }
+:is(#my-replies,#yosa-first-picks) .reply-card > summary::-webkit-details-marker { display:none }
+:is(#my-replies,#yosa-first-picks) .reply-card > summary:hover { background:#f3f7ee }
+:is(#my-replies,#yosa-first-picks) .reply-card > summary:focus-visible { outline-offset:-3px }
+:is(#my-replies,#yosa-first-picks) .reply-card > summary::after { content:""; width:6px; height:6px; border:solid #567160; border-width:0 1.5px 1.5px 0; transform:rotate(45deg) }
+:is(#my-replies,#yosa-first-picks) .reply-card[open] { grid-column:1 / -1; border-color:#82a791 }
+:is(#my-replies,#yosa-first-picks) .reply-card[open] > summary { background:#edf5e9 }
+:is(#my-replies,#yosa-first-picks) .reply-card[open] > summary::after { transform:rotate(225deg) }
+:is(#my-replies,#yosa-first-picks) .reply-card > summary img { border-radius:8px; display:block; object-fit:cover; width:46px; height:46px }
+:is(#my-replies,#yosa-first-picks) .reply-card > summary :is(small,strong) { display:block; line-height:1.36 }
+:is(#my-replies,#yosa-first-picks) .reply-card > summary small { font-size:.73rem; color:var(--research-muted); font-weight:600 }
+:is(#my-replies,#yosa-first-picks) .reply-card > summary strong { font-size:.97rem; letter-spacing:-.035em }
+:is(#my-replies,#yosa-first-picks) .reply-plan { border-top:1px solid var(--research-line); padding:clamp(12px,2vw,24px); display:grid; gap:.8rem }
+:is(#my-replies,#yosa-first-picks) .reply-plan dl { display:grid; align-content:start; gap:.2rem }
+:is(#my-replies,#yosa-first-picks) .reply-plan dt { font-weight:720; color:#255d48 }
+:is(#my-replies,#yosa-first-picks) .reply-plan dd + dt { margin-top:.55rem }
+:is(#my-replies,#yosa-first-picks) .reply-plan a { display:inline-flex; align-items:center; min-height:44px; justify-self:start; font-size:.88rem; font-weight:650 }
+:is(#my-replies,#yosa-first-picks) > .research-meta { margin-top:1rem }
 @media (min-width:840px) {
-  #my-replies .reply-plan { grid-template-columns:1fr 1fr; column-gap:2rem; align-items:start }
-  #my-replies .reply-plan dl { grid-column:2; grid-row:1 / span 3; border-left:1px solid var(--research-line); padding-left:1.5rem }
+  :is(#my-replies,#yosa-first-picks) .reply-plan { grid-template-columns:1fr 1fr; column-gap:2rem; align-items:start }
+  :is(#my-replies,#yosa-first-picks) .reply-plan dl { grid-column:2; grid-row:1 / span 3; border-left:1px solid var(--research-line); padding-left:1.5rem }
 }
 @media (min-width:340px) and (max-width:590px) {
-  #my-replies .reply-grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
-  #my-replies .reply-card > summary { grid-template-columns:38px minmax(0,1fr) 6px; gap:6px; padding:8px; min-height:66px }
-  #my-replies .reply-card > summary img { width:38px; height:38px }
-  #my-replies .reply-card > summary strong { font-size:.87rem }
+  :is(#my-replies,#yosa-first-picks) .reply-grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  :is(#my-replies,#yosa-first-picks) .reply-card > summary { grid-template-columns:38px minmax(0,1fr) 6px; gap:6px; padding:8px; min-height:66px }
+  :is(#my-replies,#yosa-first-picks) .reply-card > summary img { width:38px; height:38px }
+  :is(#my-replies,#yosa-first-picks) .reply-card > summary strong { font-size:.87rem }
 }
 </style></head><body><div id="rta-app-head">
 <a aria-label="실레나 노트 경기 복기" class="rta-brand" href="index.html#loss-feedback"><img alt="" height="32" src="app-icons/arena-192.png" width="32"/><b>실레나 노트</b></a>
+<label class="rta-strategy"><span>전략</span><select aria-label="전략 선택" id="strategy-select"><option selected="" value="existing">기존 전략</option><option value="yosa">요사 연구</option></select></label>
+<a hidden="" href="index.html#loss-feedback" id="strategy-existing-home">기존 전략</a>
+<noscript><a href="index.html#loss-feedback">기존 전략</a> · <a href="yosa.html#my-picks">요사 연구</a></noscript>
 <div class="rta-actions"><span id="app-mode-slot"></span><button aria-controls="app-library" aria-haspopup="dialog" id="app-library-open" type="button"><i aria-hidden="true" class="rta-icon icon-library"></i><span>자료실</span></button></div>
 </div><nav aria-label="앱 메뉴" id="rta-app-nav"><a data-app-view="main" href="index.html#loss-feedback"><i aria-hidden="true" class="rta-icon icon-review"></i><span>경기 복기</span></a><a data-app-view="first-picks" href="first-picks.html"><i aria-hidden="true" class="rta-icon icon-draft"></i><span>선픽 대응</span></a><a data-app-view="roster" href="roster.html"><i aria-hidden="true" class="rta-icon icon-roster"></i><span>내 몬스터</span></a><a aria-current="page" data-app-view="my-picks" href="#my-picks"><i aria-hidden="true" class="rta-icon icon-picks"></i><span>내 픽</span></a><a data-app-view="elemental-research" href="#pick-situations"><i aria-hidden="true" class="rta-icon icon-research"></i><span>상황별 픽</span></a><span id="app-opinions-slot"></span>
 <div class="rta-archive-nav"><b>전략 자료</b><a href="spec-dictionary.html">몬스터 스펙 도감</a><a data-archive-topic="top" href="index.html#top">이전 전략</a><a data-archive-topic="counter-index" href="index.html#counter-index">이전 카운터</a><a data-archive-topic="rune-floors" href="index.html#rune-floors">룬·공속</a><a data-archive-topic="account-fit" href="index.html#account-fit">내 기록</a><a data-archive-topic="pool" href="index.html#pool">이전 몬스터 자료</a></div></nav><dialog aria-labelledby="app-library-title" id="app-library">
@@ -430,35 +452,19 @@ html.rta-shell-ready .app-opinion-tip[hidden] {display:none}
 <div class="rta-library-links"><a href="spec-dictionary.html"><span><strong>몬스터 스펙 도감</strong><small>대회·선수별 몬스터 세팅 비교</small></span><i aria-hidden="true" class="rta-chevron"></i></a><a href="index.html#top"><span><strong>이전 전략</strong><small>11월 27일 패치 전 선픽과 후픽</small></span><i aria-hidden="true" class="rta-chevron"></i></a><a href="index.html#counter-index"><span><strong>이전 카운터</strong><small>패치 전 상대 조합별 픽과 밴</small></span><i aria-hidden="true" class="rta-chevron"></i></a><a href="index.html#rune-floors"><span><strong>룬·공속</strong><small>패치 전 준비표와 속도 계산기</small></span><i aria-hidden="true" class="rta-chevron"></i></a><a href="index.html#account-fit"><span><strong>내 기록</strong><small>전적과 밴 통계</small></span><i aria-hidden="true" class="rta-chevron"></i></a><a href="index.html#pool"><span><strong>이전 몬스터 자료</strong><small>24마리의 역할과 투자 기록</small></span><i aria-hidden="true" class="rta-chevron"></i></a></div>
 </dialog><main id="elemental-research">
 <header class="research-head">
-<div><p class="research-meta">시즌 39 · 밸패 후 G1–G3 · 2026년 11월 29일</p><h1>내 픽 · 요사덱</h1></div>
-<div aria-hidden="true" class="draft-faces"><img alt="" data-research-monster="29111" height="40" src="assets/portraits/f3a4b4a0b8f9c101a6462696e9f201a52b15584d0479ff2f6fc90c51d1b68adf.png" width="40"/><img alt="" data-research-monster="21113" height="40" src="assets/portraits/2f2552647d32c117c88f7b3c4e551e1ddee2743b0dab2170bab1ab93bc2e8e5d.png" width="40"/><img alt="" data-research-monster="20513" height="40" src="assets/portraits/ff7d5566669e487d3320070ad4f64525c9f9b6ba4e5a2b75921a08e9518dd3df.png" width="40"/></div>
+<div><p class="research-meta">시즌 39 · 밸패 후 G1–G3 · 2026년 11월 29일</p><h1>내 픽</h1></div>
+<div aria-hidden="true" class="draft-faces"><img alt="" data-research-monster="16813" height="40" src="assets/portraits/ba7cf6ea06751971644aab3e0492934cf614c23d9967f8aa4ee0c3cfb836fa50.png" width="40"/><img alt="" data-research-monster="17411" height="40" src="assets/portraits/84c2f83d9dba0b0f862703de6555f7ddeb323153ae78c0f17f566d97246b4f85.png" width="40"/><img alt="" data-research-monster="16811" height="40" src="assets/portraits/96299e32edec6c9d408f1969bd797f6eb08854e298955165c249e9e40159637d.png" width="40"/></div>
 </header>
 <nav aria-label="내 픽 보기" class="draft-menu"><a href="#my-picks">내 선픽</a><a href="#my-replies">내 후픽</a><a href="#pick-situations">상황별 픽</a><a href="#research-library">조합 연구</a></nav>
 <section class="my-opening" id="my-picks"><h2>내가 선픽일 때</h2>
 <div class="opener-workspace">
 <nav aria-label="내 선픽 몬스터" class="opener-choices">
-<a aria-controls="my-opening-yosa" class="opener-choice" data-opening-choice="" href="#my-opening-yosa"><img alt="" data-research-monster="29111" height="48" src="assets/portraits/f3a4b4a0b8f9c101a6462696e9f201a52b15584d0479ff2f6fc90c51d1b68adf.png" width="48"/><span><strong>요사덱</strong><small>전환할 기본 덱 · 새 룬</small></span></a>
-<a aria-controls="my-opening-wind" class="opener-choice" data-opening-choice="" href="#my-opening-wind"><img alt="" data-research-monster="16813" height="48" src="assets/portraits/ba7cf6ea06751971644aab3e0492934cf614c23d9967f8aa4ee0c3cfb836fa50.png" width="48"/><span><strong>풍오공</strong><small>이전 준비덱 참고</small></span></a>
-<a aria-controls="my-opening-water" class="opener-choice" data-opening-choice="" href="#my-opening-water"><img alt="" data-research-monster="17411" height="48" src="assets/portraits/84c2f83d9dba0b0f862703de6555f7ddeb323153ae78c0f17f566d97246b4f85.png" width="48"/><span><strong>물신수</strong><small>다른 덱 참고 · 새 룬</small></span></a>
+<a aria-controls="my-opening-wind" class="opener-choice" data-opening-choice="" href="#my-opening-wind"><img alt="" data-research-monster="16813" height="48" src="assets/portraits/ba7cf6ea06751971644aab3e0492934cf614c23d9967f8aa4ee0c3cfb836fa50.png" width="48"/><span><strong>풍오공</strong><small>준비된 선픽</small></span></a>
+<a aria-controls="my-opening-water" class="opener-choice" data-opening-choice="" href="#my-opening-water"><img alt="" data-research-monster="17411" height="48" src="assets/portraits/84c2f83d9dba0b0f862703de6555f7ddeb323153ae78c0f17f566d97246b4f85.png" width="48"/><span><strong>물신수</strong><small>새 룬 필요</small></span></a>
 </nav>
 <div class="opener-plans">
-<div aria-labelledby="my-opening-yosa-title" class="opener-plan" id="my-opening-yosa" role="region"><h3 id="my-opening-yosa-title">요사덱으로 전환</h3>
-<p>풍요정왕·풍사막여왕을 중심으로 수면과 쿨밀을 이어가는 덱이야. 물쌍천사를 먼저 확보하는 순서로 준비해. 세 몹의 현재 룬 완성 여부는 미확인이야.</p>
-<div class="opening-lines">
-<article class="opener-water-route"><h4>내 1픽부터 핵심 두 장 확보까지</h4>
-<span class="pick-row"><span class="pick-role">내 1픽</span><span class="pick-units"><span class="unit-tag"><img alt="" data-research-monster="29111" height="44" src="assets/portraits/f3a4b4a0b8f9c101a6462696e9f201a52b15584d0479ff2f6fc90c51d1b68adf.png" width="44"/>물쌍천사</span></span></span>
-<p>상대 2·3픽을 본 뒤, 풍요정왕과 풍사막여왕이 둘 다 남고 수면을 쓸 수 있으면 바로 같이 잡아.</p>
-<span class="pick-row"><span class="pick-role">내 4·5픽</span><span class="pick-units"><span class="unit-tag"><img alt="" data-research-monster="21113" height="40" src="assets/portraits/2f2552647d32c117c88f7b3c4e551e1ddee2743b0dab2170bab1ab93bc2e8e5d.png" width="40"/>풍요정왕</span><span class="unit-tag"><img alt="" data-research-monster="20513" height="40" src="assets/portraits/ff7d5566669e487d3320070ad4f64525c9f9b6ba4e5a2b75921a08e9518dd3df.png" width="40"/>풍사막여왕</span></span></span>
-<p data-opinion-anchor="#my-yosa-first" data-opinion-context="새 조합 연구 · 내가 선픽일 때" data-opinion-key="elemental-research-79df223d2527a1c4" data-research-advice="" id="my-yosa-first">상대가 풍요정왕이나 풍사막여왕을 먼저 가져가면 그 몹을 내 후속 픽에 넣을 수 없어. 남은 핵심과 해제·단일 딜러로 전환하고, 상대가 잡은 제어기를 밴할지 판단해. <a href="#research-first-advice">관측한 픽 순서와 표본</a></p></article>
-<article class="opener-water-route"><h4>내 8·9픽은 상대 6·7픽을 본 뒤</h4>
-<span class="pick-row"><span class="pick-role">해제·쿨밀</span><span class="pick-units"><span class="unit-tag"><img alt="" data-research-monster="24511" height="38" src="assets/portraits/885a1dc2499a9132c52c84700fb88bb84c883bb1ec5001f0d92eb6682b2fca81.png" width="38"/>물류</span><span class="unit-tag"><img alt="" data-research-monster="19712" height="38" src="assets/portraits/75b46aea37ce23d3b54e731bbe7d1f6500287aba09fa4ca66fc6cc1d5763546f.png" width="38"/>불해왕</span></span></span>
-<p data-opinion-anchor="#my-yosa-follow" data-opinion-context="새 조합 연구 · 내가 선픽일 때" data-opinion-key="elemental-research-8980274fd4bb3c54" data-research-advice="" id="my-yosa-follow">면역을 벗기고 정화기 쿨을 밀어야 하면 물류·불해왕을 붙여. 둘은 수면 전에 광역기를 쓰도록 속도를 맞춰. 상대에게 수면이 통하지 않거나 풍사막여왕 밴 뒤 처치할 딜이 부족하면 남은 자리 하나는 물오공 같은 단일 딜러로 채워.</p>
-<span class="pick-row"><span class="pick-role">단일 딜</span><span class="pick-units"><span class="unit-tag"><img alt="" data-research-monster="16811" height="38" src="assets/portraits/96299e32edec6c9d408f1969bd797f6eb08854e298955165c249e9e40159637d.png" width="38"/>물오공</span></span></span>
-<p data-opinion-anchor="#my-yosa-ban" data-opinion-context="새 조합 연구 · 내가 선픽일 때" data-opinion-key="elemental-research-0df5346dbcd7c88f" data-research-advice="" id="my-yosa-ban">밴 전에는 내 핵심 셋 중 누가 잘려도 남는 네 마리의 해제·제어·처치 수단을 확인해. 상대 다섯 장과 내 마지막 두 자리가 정해진 뒤, 수면을 풀거나 연속 턴을 끊는 몹을 밴 후보로 잡아. <a href="#research-partners">동료 조합과 실제 밴 기록</a></p></article>
-</div>
-<p class="research-meta">패치 후 빨별 공개 표본에서 확인한 요사 조합을 바탕으로 만든 전환안이야. 내 룬으로 이 전개를 썼을 때의 승률과 턴 순서는 미확인이야. <a href="#research-evidence">3속성 성적과 집계 범위</a></p></div>
 <div aria-labelledby="my-opening-wind-title" class="opener-plan" id="my-opening-wind" role="region"><h3 id="my-opening-wind-title">풍오공 선픽</h3>
-<p data-opinion-anchor="#my-opener-call" data-opinion-context="새 조합 연구 · 내가 선픽일 때" data-opinion-key="elemental-research-88dfad1364564fd3" data-research-advice="" id="my-opener-call">이전 준비덱의 풍오공 선픽 대응이야. 요사덱으로 전환할 때는 앞의 요사덱 카드를 골라 물쌍천사부터 잡아.</p>
+<p data-opinion-anchor="#my-opener-call" data-opinion-context="새 조합 연구 · 내가 선픽일 때" data-opinion-key="elemental-research-8c4807c394ca7b11" data-research-advice="" id="my-opener-call">네 준비 몹으로는 풍오공부터 잡아. 24% 속리더를 열어 두고, 상대 두 장을 본 뒤 먼저 끊을지 방깎에 딜을 붙일지 정해.</p>
 <div class="opening-lines"><details class="opening-line" id="my-line-sleep">
 <summary><strong>상대가 물쌍천사·풍요정왕을 바로 잡았을 때</strong><span class="pick-row"><span class="pick-role">상대 2·3픽</span><span class="pick-units"><span class="unit-tag"><img alt="" data-research-monster="29111" height="32" src="assets/portraits/f3a4b4a0b8f9c101a6462696e9f201a52b15584d0479ff2f6fc90c51d1b68adf.png" width="32"/>물쌍천사</span><span class="unit-tag"><img alt="" data-research-monster="21113" height="32" src="assets/portraits/2f2552647d32c117c88f7b3c4e551e1ddee2743b0dab2170bab1ab93bc2e8e5d.png" width="32"/>풍요정왕</span></span></span><span class="pick-row"><span class="pick-role">내 4·5픽</span><span class="pick-units"><span class="unit-tag"><img alt="" data-research-monster="16812" height="32" src="assets/portraits/557b87ea921149e142848747e21b22cce232e4098ad8a9b4fb154af6a327ff53.png" width="32"/>불오공</span><span class="unit-tag"><img alt="" data-research-monster="34712" height="32" src="assets/portraits/2b6dcd2e14bfd95d636e827161c71511fdd488c1bf0c084ac2edbbf385598cd2.png" width="32"/>불레골라스</span></span></span><span class="expand-label">8·9픽과 밴 보기</span></summary>
 <div class="pick-detail"><p data-opinion-anchor="#my-sleep-first" data-opinion-context="새 조합 연구 · 내가 선픽일 때" data-opinion-key="elemental-research-d4d7047b7af4372f" data-research-advice="" id="my-sleep-first">내 4·5픽은 불오공·불레골라스야. 불오공은 패시브가 살아 있으면 수면을 버티고, 불레골라스는 자기 턴에 2스로 공속·공격력을 올린 뒤 1스로 풍요정왕을 집중 공격해.</p>
@@ -497,12 +503,7 @@ html.rta-shell-ready .app-opinion-tip[hidden] {display:none}
 <p data-opinion-anchor="#my-chandra-call" data-opinion-context="새 조합 연구 · 내가 선픽일 때" data-opinion-key="elemental-research-0b1594b29995b470" data-research-advice="" id="my-chandra-call">물신수로 불레골라스를 호위하고 풍요정왕부터 쳐. 상대 10픽에 더 급한 위협이 없으면 풍사막여왕을 잘라. 상대가 물팔라딘을 잘라도 불오공은 수면을 버티지만 게이지 감소·쿨밀은 받으니 풍요정왕을 자유롭게 두면 안 돼.</p></article></div></div>
 </div></div></section>
 <section class="my-replies" id="my-replies"><h2>내가 후픽일 때</h2>
-<article class="opener-water-route"><h3>요사덱의 내 2·3픽</h3>
-<span class="pick-row"><span class="pick-role">내 2·3픽</span><span class="pick-units"><span class="unit-tag"><img alt="" data-research-monster="29111" height="40" src="assets/portraits/f3a4b4a0b8f9c101a6462696e9f201a52b15584d0479ff2f6fc90c51d1b68adf.png" width="40"/>물쌍천사</span><span class="unit-tag"><img alt="" data-research-monster="21113" height="40" src="assets/portraits/2f2552647d32c117c88f7b3c4e551e1ddee2743b0dab2170bab1ab93bc2e8e5d.png" width="40"/>풍요정왕</span></span></span>
-<p data-opinion-anchor="#my-yosa-second" data-opinion-context="새 조합 연구 · 내가 후픽일 때" data-opinion-key="elemental-research-87de094603a95292" data-research-advice="" id="my-yosa-second">상대 1픽 뒤 물쌍천사·풍요정왕이 둘 다 남고 수면을 쓸 만하면 두 장을 같이 잡아. 상대 4·5픽 뒤 풍사막여왕이 남으면 내 6·7픽에 붙여. 먼저 가져간 몹이나 수면을 끊는 상대 픽에 따라 후속 선택을 바꿔. <a href="#pick-sleep">후픽 순서와 남은 자리</a></p>
-<p class="research-meta">상대 선픽별 요사덱의 조건부 승률은 미확인이야. <a href="#research-second-advice">현재 확인한 3속성 조합 표본</a></p></article>
-<h3 class="reply-previous">이전 준비몹으로 대응할 때</h3>
-<p class="reply-intro">아래 15개 대응은 11월 26일 준비 목록을 사용한 기존 가이드야. 상대가 먼저 고른 몹을 눌러 확인해.</p>
+<p class="reply-intro">상대가 먼저 고른 몹을 눌러 내 2·3픽을 확인해.</p>
 <div class="reply-tools" hidden=""><label class="reply-search"><span aria-hidden="true"></span><input aria-label="상대 선픽 이름 또는 별칭" autocomplete="off" placeholder="상대 선픽 이름 또는 별칭" type="search"/></label>
 <div aria-label="상대 선픽 속성" class="reply-elements" role="group"><button aria-pressed="true" data-reply-element="전체" type="button">전체</button><button aria-pressed="false" data-reply-element="물" type="button">물</button><button aria-pressed="false" data-reply-element="불" type="button">불</button><button aria-pressed="false" data-reply-element="풍" type="button">풍</button><button aria-pressed="false" data-reply-element="빛" type="button">빛</button><button aria-pressed="false" data-reply-element="암" type="button">암</button></div></div>
 <p class="reply-count" role="status">상대 선픽 15마리</p>
@@ -585,7 +586,6 @@ html.rta-shell-ready .app-opinion-tip[hidden] {display:none}
 <a href="first-picks.html#guardian-pick-27214">빨별의 실제 후속 픽과 밴 기준 보기</a></div></details></div>
 <p class="research-meta">11월 29일 조회한 v9.4.1 이후 G1~G3 선픽 횟수 순이야. 내 2·3픽은 11월 26일 준비 목록으로 짠 대응안이야. <a href="https://api.lucksack.gg/meta-dashboard/draft-position?season=39&amp;rank=102&amp;min_games=1&amp;patch=14">Lucksack 선픽 원표</a></p></section>
 <div id="pick-situations"><h2>상황별로 고르기</h2>
-<p>요사덱의 선픽·후픽과 후속 선택은 <a href="#pick-sleep">내 수면 조합</a>에서 봐. 나머지 카드는 이전 준비몹으로 대응할 때의 참고야.</p>
 <div class="situation-workspace">
 <nav aria-label="상황 선택" class="situation-choices"><a href="#pick-speed">선턴 필수</a><a href="#pick-second">상대 물쌍천 선픽</a><a href="#pick-damage">딜 보강</a><a href="#pick-protect">선면역</a><a href="#pick-passive">패시브 차단</a><a href="#pick-sleep">내 수면 조합</a></nav>
 <div class="draft-decisions">
@@ -644,7 +644,7 @@ html.rta-shell-ready .app-opinion-tip[hidden] {display:none}
 <div class="research-layout">
 <section class="research-panel" id="research-core">
 <h2>물쌍천사 · 풍요정왕 · 풍사막여왕</h2>
-<p>전환할 요사덱의 핵심 세 마리야. <a href="#my-opening-yosa">내 선픽 순서와 후속 자리</a>에서 물쌍천사로 여는 흐름을 봐.</p>
+<p>한 팀이 세 마리를 모두 확보한 경기의 조합이야. 내 선픽으로 이 조합을 준비할 때는 물쌍천사부터 잡아. <a href="#my-line-sleep">풍오공 선픽 뒤 상대가 수면 두 장을 가져간 경우</a>는 별도 대응이 있어.</p>
 <div class="research-portraits">
 <figure><img alt="" data-research-monster="29111" height="84" src="assets/portraits/f3a4b4a0b8f9c101a6462696e9f201a52b15584d0479ff2f6fc90c51d1b68adf.png" width="84"/><figcaption><strong>물쌍천사</strong><small>속리더 · 턴 확보</small></figcaption></figure>
 <figure><img alt="" data-research-monster="21113" height="84" src="assets/portraits/2f2552647d32c117c88f7b3c4e551e1ddee2743b0dab2170bab1ab93bc2e8e5d.png" width="84"/><figcaption><strong>풍요정왕</strong><small>스킬 재사용 · 쿨밀</small></figcaption></figure>
@@ -756,7 +756,7 @@ html.rta-shell-ready .app-opinion-tip[hidden] {display:none}
           tab.tabIndex = selected ? 0 : -1;
         });
         if (active.contains(situations)) {
-          const decision = decisions.find(item => item.contains(target)) || document.getElementById('pick-sleep');
+          const decision = decisions.find(item => item.contains(target)) || decisions[0];
           choices.forEach((choice, index) => {
             const selected = decisions[index] === decision;
             decisions[index].hidden = !selected;
@@ -854,6 +854,7 @@ html.rta-shell-ready .app-opinion-tip[hidden] {display:none}
       const k = localStorage.key(i);
       if (!k || !k.startsWith(prefix)) continue;
       const key = k.slice(prefix.length);
+      if (key.startsWith('yosa-') !== (document.documentElement.dataset.rtaStrategy === 'yosa')) continue;
       const n = readNote(localStorage.getItem(k), key);
       if (n) notes.set(key, n);
     }
@@ -975,7 +976,7 @@ html.rta-shell-ready .app-opinion-tip[hidden] {display:none}
     copy.querySelectorAll('.opinion-inline, input, select, textarea, script, style, [hidden]').forEach(node => node.remove());
     copy.querySelectorAll('div, p, li, br').forEach(node => node.after(' '));
     const quote = target.dataset.opinionQuote || copy.textContent.replace(/\s+/g, ' ').trim();
-    const page = ['first-picks.html', 'first-picks-2026-11-27.html', 'roster.html', 'elemental-research.html'].find(path => location.pathname.endsWith('/' + path)) || '';
+    const page = ['yosa.html', 'first-picks.html', 'first-picks-2026-11-27.html', 'roster.html', 'elemental-research.html'].find(path => location.pathname.endsWith('/' + path)) || '';
     const anchor = target.dataset.opinionAnchor || '';
     const source = 'https://andykimhunnyleo.github.io/rta-review/' + page + (/^[?#]/.test(anchor) ? anchor : '');
     return {key, context: target.dataset.opinionContext, quote, source, text: '', created: Date.now()};
@@ -1076,6 +1077,7 @@ html.rta-shell-ready .app-opinion-tip[hidden] {display:none}
     }
     else {
       const key = event.key.slice(prefix.length);
+      if (key.startsWith('yosa-') !== (document.documentElement.dataset.rtaStrategy === 'yosa')) return;
       const n = readNote(event.newValue, key);
       if (n) notes.set(key, n);
       else notes.delete(key);
@@ -1097,6 +1099,15 @@ html.rta-shell-ready .app-opinion-tip[hidden] {display:none}
   const opener = byId('app-library-open');
   const mode = byId('opinion-mode');
   const notes = byId('opinion-list-open');
+  const strategy = document.documentElement.dataset.rtaStrategy || 'existing';
+  byId('strategy-select')?.addEventListener('change', event => {
+    const view = nav.querySelector('a[aria-current=page]')?.dataset.appView || 'main';
+    const oldPages = {main: byId('strategy-existing-home').href, 'first-picks': 'first-picks.html',
+      roster: 'roster.html', 'my-picks': 'elemental-research.html#my-picks', 'elemental-research': 'elemental-research.html#pick-situations'};
+    const newAnchors = {main: 'loss-feedback', 'first-picks': 'yosa-first-picks', roster: 'yosa-roster',
+      'my-picks': 'my-picks', 'elemental-research': 'pick-situations'};
+    location.href = event.target.value === 'yosa' ? 'yosa.html#' + newAnchors[view] : oldPages[view];
+  });
   if (!mode || !notes) return;
   byId('app-mode-slot').append(mode);
   byId('app-opinions-slot').append(notes);
@@ -1110,6 +1121,7 @@ html.rta-shell-ready .app-opinion-tip[hidden] {display:none}
   // Direct links, the library and the browser's back button keep their own destination.
   const currentView = document.documentElement.dataset.rtaPage;
   function rememberDraft() {
+    if (strategy === 'yosa') return;
     let suffix;
     if (currentView === 'first-picks') {
       suffix = '#' + document.getElementById('opener-select').value;
@@ -1131,6 +1143,7 @@ html.rta-shell-ready .app-opinion-tip[hidden] {display:none}
     }
   }
   function restoreTabLinks() {
+    if (strategy === 'yosa') return;
     try {
       for (const link of nav.querySelectorAll('a[data-app-view]')) {
         const view = link.dataset.appView;
@@ -1146,6 +1159,16 @@ html.rta-shell-ready .app-opinion-tip[hidden] {display:none}
   window.addEventListener('pagehide',rememberDraft);
   window.addEventListener('pageshow',restoreTabLinks);
   function reflectLocation() {
+    if (strategy === 'yosa') {
+      const target = byId(location.hash.slice(1));
+      const panel = target?.closest('[data-yosa-view]');
+      const active = panel?.dataset.yosaView || 'my-picks';
+      for (const link of nav.querySelectorAll('[data-app-view]')) {
+        if (link.dataset.appView === active) link.setAttribute('aria-current','page');
+        else link.removeAttribute('aria-current');
+      }
+      return;
+    }
     if (currentView === 'elemental-research') {
       const target = byId(location.hash.slice(1));
       const active = !target || target.closest('#my-picks, #my-replies') ? 'my-picks' : 'elemental-research';
@@ -1207,7 +1230,7 @@ html.rta-shell-ready .app-opinion-tip[hidden] {display:none}
 })();
 </script><script>(() => {
   const firstPicks = document.getElementById('my-picks');
-  if (!firstPicks) return;
+  if (!firstPicks || document.documentElement.dataset.rtaStrategy === 'yosa') return;
   const choices = [...firstPicks.querySelectorAll('[data-opening-choice]')];
   const plans = choices.map(choice => document.getElementById(choice.getAttribute('aria-controls')));
 
@@ -1246,6 +1269,7 @@ html.rta-shell-ready .app-opinion-tip[hidden] {display:none}
   const panel = document.getElementById('my-replies');
   if (!panel) return;
   const tools = panel.querySelector('.reply-tools');
+  if (!tools) return;
   const search = tools.querySelector('input');
   const buttons = Array.from(tools.querySelectorAll('[data-reply-element]'));
   const cards = Array.from(panel.querySelectorAll('.reply-card'));

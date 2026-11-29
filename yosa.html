@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html data-rta-page="elemental-research" data-rta-strategy="yosa" lang="ko"><head><meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>요사 연구 · 실레나 노트</title><style>
+#elemental-research {
+  --research-ink: var(--app-ink, #122c26);
+  --research-line: var(--app-line, #d5dbd2);
+  --research-muted: var(--app-muted, #52665b);
+  width: 100%; max-width: 1640px; margin: 0 auto; padding: clamp(18px, 3vw, 48px) clamp(14px, 2.25vw, 40px) 40px;
+  color: var(--research-ink); font-family: var(--app-font, sans-serif); line-height: 1.65;
+  word-break: keep-all; overflow-wrap: anywhere; font-variant-numeric: tabular-nums;
+}
+#elemental-research, #elemental-research * { box-sizing: border-box }
+#elemental-research :is(h1,h2,h3,p,figure,dl,dd) { margin: 0 }
+#elemental-research h1 { font-size: clamp(1.85rem, 3.4vw, 3.05rem); line-height: 1.14; letter-spacing: -.065em }
+#elemental-research h2 { font-size: clamp(1.35rem, 2.3vw, 2rem); line-height: 1.32; letter-spacing: -.045em }
+#elemental-research h3 { font-size: 1.03rem; line-height: 1.45; letter-spacing: -.025em }
+#elemental-research p + p { margin-top: .65em }
+#elemental-research a { color: var(--app-green, #00684e); text-underline-offset: .2em }
+#elemental-research :focus-visible { outline: 2px solid #007157; outline-offset: 3px }
+#elemental-research .research-meta { color: var(--research-muted); font-size: .85rem }
+#elemental-research .research-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 15px; margin-bottom: 16px; border-bottom: 1px solid var(--research-line) }
+#elemental-research .research-head .research-meta { font-size: .76rem; font-weight: 660; margin-bottom: .25em }
+#elemental-research .draft-faces { display: flex; flex: none }
+#elemental-research .draft-faces img { width: clamp(34px, 4vw, 40px); height: auto; border: 2px solid var(--app-canvas,#f5f4ef); border-radius: 9px }
+#elemental-research .draft-faces img + img { margin-left: -11px }
+#elemental-research .research-jumps { display: flex; flex-wrap: wrap; gap: 0 1.1rem; border-block: 1px solid var(--research-line); margin-bottom: 1rem }
+#elemental-research .research-jumps a { display: inline-flex; align-items: center; min-height: 44px; font-size: .88rem; font-weight: 700; text-decoration: none }
+#elemental-research .research-jumps a:hover { text-decoration: underline }
+#elemental-research .research-panel { padding: clamp(17px, 2.2vw, 30px); background: var(--app-paper, #fffef9); border: 1px solid var(--research-line); border-radius: 16px }
+#elemental-research .research-panel > h2 { margin-bottom: .65em }
+#elemental-research .research-layout { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr) }
+#elemental-research .research-layout > * { min-width: 0 }
+#elemental-research #research-core { background: #153e34; color: #fff; border-color: #153e34 }
+#elemental-research #research-core h2 { color: #fff }
+#elemental-research .research-portraits { display: flex; gap: clamp(8px, 2vw, 24px); margin: 18px 0 }
+#elemental-research .research-portraits figure { flex: 1 1 0; min-width: 0 }
+#elemental-research .research-portraits img { display: block; width: clamp(52px, 7vw, 84px); height: auto; max-width: 100%; border-radius: 11px; border: 1px solid #aac0a7; aspect-ratio: 1 }
+#elemental-research .research-portraits strong, #elemental-research .research-portraits small { display: block }
+#elemental-research .research-portraits strong { font-size: clamp(.84rem, 1.6vw, 1.05rem); margin-top: .45em }
+#elemental-research .research-portraits small { font-size: .75rem; color: #d2e5cc }
+#elemental-research #research-core p { color: #ecf2e8 }
+#elemental-research .research-rows { margin-top: .55em }
+#elemental-research .research-rows > div { border-top: 1px solid var(--research-line); padding-block: .7rem }
+#elemental-research .research-rows > div:last-child { padding-bottom: 0 }
+#elemental-research .research-rows dt, #elemental-research .research-rows h3 { font-weight: 740; color: #255d48; margin: 0 0 .18em }
+#elemental-research .research-rows dd { margin: 0 }
+#elemental-research .research-table { width: 100%; table-layout: fixed; border-collapse: collapse; margin: .75em 0; font-size: .91rem }
+#elemental-research .research-table :is(th,td) { padding: .56em .25em; text-align: right; border-bottom: 1px solid var(--research-line); vertical-align: middle }
+#elemental-research .research-table :is(th,td):first-child { text-align: left; width: 40% }
+#elemental-research .research-table thead th { font-size: .78rem; color: var(--research-muted) }
+#elemental-research .research-table tbody th { font-weight: 650 }
+#elemental-research .research-table small { display: block; color: var(--research-muted); font-size: .83em }
+#elemental-research .research-links { margin-top: .8em; font-size: .86rem; line-height: 1.9 }
+#elemental-research .research-result { display: flex; align-items: baseline; gap: .5rem; margin-bottom: .35rem }
+#elemental-research .research-result b { font-size: clamp(2.15rem, 4vw, 3.1rem); line-height: 1.15; letter-spacing: -.055em; color: #00684e }
+#elemental-research .research-match-list { padding: 0; list-style: none; margin: .8rem 0 }
+#elemental-research .research-match-list li { display: grid; grid-template-columns: 6.25em 1fr; gap: .65em; border-top: 1px solid var(--research-line); padding: .52em 0 }
+#elemental-research .research-match-list span { color: var(--research-muted); font-size: .86rem }
+#elemental-research .research-match-list b { font-weight: 650 }
+#elemental-research .research-panel details { margin-top: .65rem }
+#elemental-research .research-panel summary { display: list-item; cursor: pointer; color: #255d48; font-weight: 720; padding: .55rem 0; min-height: 44px }
+#elemental-research .research-panel summary:focus-visible { outline-offset: 0 }
+@media (min-width: 1060px) {
+  #elemental-research .research-layout { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 18px }
+  #elemental-research .research-wide { grid-column: 1 / -1 }
+  #elemental-research .research-alt-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px }
+}
+@media (max-width: 550px) {
+  #elemental-research { padding: 16px 12px }
+  #elemental-research .research-layout { gap: 12px }
+  #elemental-research .research-jumps { gap: 0 .85rem }
+  #elemental-research .research-table { font-size: .82rem }
+}
+
+#elemental-research #research-partners { scroll-margin-top: 72px }
+#elemental-research #research-partners > h3 { margin-top: 1.2rem }
+#elemental-research .partner-lists > details, #elemental-research .partner-mixed { border-top: 1px solid var(--research-line) }
+#elemental-research .partner-table :is(th,td):first-child { width: 54% }
+#elemental-research .partner-table tbody small { font-weight: 400 }
+@media (min-width: 1060px) {
+  #elemental-research .partner-lists { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: start; gap: 24px }
+}
+
+#elemental-research .draft-decisions { display: grid; gap: 14px; }
+#elemental-research .draft-decisions section { scroll-margin-top: 80px; min-width: 0; }
+#elemental-research .draft-decisions h2 { font-size: 1.12rem; margin: 0; }
+#elemental-research .decision-pair { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem; margin: .65rem 0 .8rem; font-size: clamp(1.05rem, 2vw, 1.45rem); font-weight: 750; line-height: 1.24; }
+#elemental-research .decision-pair span { display: inline-flex; align-items: center; gap: .4rem; }
+#elemental-research .decision-pair img { display: block; border-radius: 7px; width: 38px; height: 38px; }
+#elemental-research .decision-pair i { opacity: .66; font-style: normal; }
+#elemental-research .opening-pick { display: grid; gap: 1rem; border-top: 4px solid #147454; background: #f0f6ee; }
+#elemental-research .decision-continuation { border-top: 1px solid var(--research-line); padding-top: .75rem; }
+#elemental-research .decision-continuation h3 { margin-bottom: .35em; }
+#elemental-research .opening-pick .pick-note { margin: 0; border-top: 1px solid var(--research-line); }
+#elemental-research .decision-source { margin: .9rem 0 1.4rem; }
+#elemental-research .unit-tag { display: inline-flex; align-items: center; gap: .28em; vertical-align: middle; line-height: 1.35; white-space: nowrap; }
+#elemental-research .unit-tag img { flex: none; border-radius: 5px; object-fit: cover; }
+#elemental-research .draft-menu { display: inline-grid; grid-template-columns: repeat(4, auto); gap: 3px; max-width: 100%; margin-bottom: 16px; padding: 3px; border-radius: 10px; background: #e5e8dd; }
+#elemental-research .draft-menu a { display: grid; place-items: center; min-height: 44px; padding: .4em clamp(8px,2vw,20px); border-radius: 7px; color: var(--research-muted); font-size: .87rem; line-height: 1.25; font-weight: 680; text-decoration: none; text-align: center; }
+#elemental-research .draft-menu a[aria-selected=true] { background: var(--research-ink); color: var(--app-paper,#fffef9); }
+#elemental-research .draft-menu a:focus-visible { outline-offset: -2px; outline-color: #a36700; }
+#elemental-research > [role=tabpanel][hidden] { display: none !important; }
+#elemental-research > [role=tabpanel] { scroll-margin-top: 9rem; }
+#elemental-research :is(#pick-situations,#research-library) > h2 { margin-bottom: .5rem; }
+#elemental-research .situation-choices { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 7px; margin-bottom: 14px; align-content: start; }
+#elemental-research .situation-choices a { display: flex; align-items: center; gap: 9px; min-height: 48px; padding: 7px 10px; font-size: .9rem; font-weight: 690; color: var(--research-ink); text-decoration: none; border: 1px solid var(--research-line); border-radius: 9px; background: var(--app-paper,#fffef9); }
+#elemental-research .situation-choices a[aria-current=true] { border-color: #3e755a; background: #e6efda; box-shadow: inset 3px 0 #39724d; }
+#elemental-research .situation-faces { display: inline-flex; align-items: center; flex: none; }
+#elemental-research .situation-faces img { width: 30px; height: 30px; border-radius: 7px; border: 1px solid var(--app-paper,#fffef9); }
+#elemental-research .situation-faces img + img { margin-left: -8px; }
+#elemental-research .situation-workspace[data-ready] .draft-decisions { display: block; }
+#elemental-research .situation-workspace .draft-decisions > [hidden] { display: none !important; }
+@media (min-width: 1000px) {
+  #elemental-research .situation-workspace[data-ready] { display: grid; grid-template-columns: minmax(185px,22%) minmax(0,1fr); gap: clamp(16px,2vw,32px); align-items: start; }
+  #elemental-research .situation-workspace[data-ready] .situation-choices { grid-template-columns: 1fr; position: sticky; top: 72px; }
+}
+@media (max-width: 550px) {
+  #elemental-research .research-head { margin-bottom: 12px; padding-bottom: 12px; }
+  #elemental-research .draft-menu { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); margin-bottom: 12px; }
+  #elemental-research .situation-choices { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #elemental-research .situation-choices a { gap: 6px; padding: 6px 8px; font-size: .84rem; }
+}
+#elemental-research .opening-lines { display: grid; gap: 12px; margin-top: 1rem; align-items: start; }
+#elemental-research .opening-line { border: 1px solid var(--research-line); background: var(--app-paper,#fffef9); border-radius: 12px; overflow: hidden; min-width: 0; }
+#elemental-research .opening-line summary { display: block; cursor: pointer; padding: 14px; }
+#elemental-research .opening-line summary > strong { display: block; font-size: 1rem; margin-bottom: .7rem; }
+#elemental-research .opening-line summary .pick-row + .pick-row .pick-role { color: #146348; font-weight: 800; }
+#elemental-research .opening-line summary::-webkit-details-marker { display: none; }
+#elemental-research .opening-line summary .expand-label { display: block; color: #235d48; text-decoration: underline; font-size: .82rem; margin-top: .55rem; }
+#elemental-research .opening-line[open] summary .expand-label::after { content: ' ▴'; }
+#elemental-research .opening-line:not([open]) summary .expand-label::after { content: ' ▾'; }
+#elemental-research .pick-row { display: grid; grid-template-columns: 4.8rem minmax(0,1fr); align-items: center; gap: .35rem; }
+#elemental-research .pick-row + .pick-row { margin-top: .5rem; }
+#elemental-research .pick-role { font-size: .78rem; font-weight: 700; color: var(--research-muted); }
+#elemental-research .pick-units { display: flex; flex-wrap: wrap; gap: .35rem .75rem; font-weight: 680; }
+#elemental-research .pick-detail { border-top: 1px solid var(--research-line); padding: 14px; }
+#elemental-research .pick-detail p { margin: .55em 0; }
+#elemental-research .opening-line summary:hover { background: #f4f8f1; }
+@media (min-width: 1000px) {
+  #elemental-research .opening-lines { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media(min-width: 1060px) {
+  #elemental-research .draft-decisions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #elemental-research .opening-pick { grid-column: 1 / -1; grid-template-columns: 1.05fr 1fr; gap: 1rem 2rem; }
+  #elemental-research .decision-continuation { border-top: 0; border-left: 1px solid var(--research-line); padding: 0 0 0 1.5rem; }
+  #elemental-research .opening-pick .pick-note { grid-column: 1 / -1; }
+}
+</style><style>#opinion-dock, #opinion-dialog {font: 400 15px/1.55 system-ui,-apple-system,sans-serif; color:#18382f; text-align:left; word-break:keep-all; overflow-wrap:anywhere}
+#opinion-dock {position:fixed; right:max(.65rem,env(safe-area-inset-right)); bottom:max(.65rem,env(safe-area-inset-bottom)); z-index:12; max-width:calc(100vw - 1.3rem)}
+#opinion-dock [role=group] {display:flex; justify-content:flex-end; gap:.3rem}
+#opinion-dock button, #opinion-dialog button, .opinion-inline {appearance:none; margin:0; border:1px solid #688479; border-radius:.45rem; padding:.42rem .72rem; min-height:2.4rem; background:#fff; color:#184b3b; font:600 .88rem/1.3 system-ui,-apple-system,sans-serif; cursor:pointer}
+#opinion-dock button {background:#f8fbf7; box-shadow:0 2px 6px #122d2420}
+#opinion-dock button[aria-pressed=true], #opinion-dialog #opinion-save, #opinion-dialog #opinion-copy {background:#18553e; color:white; border-color:#18553e}
+#opinion-tip {margin-bottom:.3rem; padding:.35rem .65rem; border:1px solid #c1d1c7; border-radius:.4rem; background:#f8fbf7; color:#2f5548; font-size:.8rem}
+.opinion-spacer {display:block; height:calc(3.75rem + env(safe-area-inset-bottom)); pointer-events:none}
+.opinion-inline {display:none!important}
+.opinion-writing .opinion-inline {display:inline-block!important; vertical-align:baseline; min-height:1.7rem; line-height:1.25; padding:.15rem .42rem; margin:.15rem 0 .15rem .35rem; font-size:.76rem; color:#225e48; border-color:#9dbbaa}
+.opinion-writing .opinion-has-note {background:#e5f1e8; border-color:#649278}
+#opinion-dock button:focus-visible, #opinion-dialog :focus-visible, .opinion-inline:focus-visible {outline:3px solid #b07827; outline-offset:2px}
+#opinion-dialog {position:fixed; inset:0; z-index:50; margin:auto; box-sizing:border-box; width:min(34rem,calc(100vw - 1.25rem)); max-width:none; max-height:85vh; max-height:85dvh; overflow:auto; padding:1.15rem; border:1px solid #95ad9f; border-radius:.8rem; background:#fffefa; box-shadow:0 .7rem 3rem #122d2433}
+#opinion-dialog::backdrop {background:#122d2480}
+#opinion-dialog [hidden], #opinion-dock [hidden] {display:none!important}
+#opinion-dialog button:disabled {opacity:.5; cursor:default}
+#opinion-dialog .opinion-head {display:flex; align-items:center; justify-content:space-between; gap:.75rem; margin:0 0 .75rem}
+#opinion-dialog h2 {margin:0; padding:0; border:0; font:700 1.25rem/1.3 system-ui,-apple-system,sans-serif; color:#18382f}
+#opinion-dialog p {font:inherit; margin:.35rem 0}
+#opinion-dialog .opinion-context {font-weight:650; color:#355d4d}
+#opinion-dialog blockquote {margin:.45rem 0 .85rem; padding:.35rem .6rem; border:0; border-left:3px solid #a3bfae; border-radius:0; background:#f1f6ef; color:#29483c; font-size:.92rem}
+#opinion-dialog label {display:block; margin:.4rem 0 .25rem; font-weight:650; color:#18382f}
+#opinion-dialog textarea {display:block; box-sizing:border-box; width:100%; min-width:0; min-height:5rem; padding:.6rem; margin:0; resize:vertical; border:1px solid #92aa9c; border-radius:.4rem; background:white; color:#122d24; font:400 16px/1.5 system-ui,-apple-system,sans-serif}
+#opinion-dialog .opinion-actions {display:flex; flex-wrap:wrap; gap:.5rem; margin:.65rem 0}
+#opinion-dialog #opinion-entries {display:block; list-style:none; padding:0; margin:.5rem 0}
+#opinion-dialog .opinion-entry {display:block; padding:.6rem 0; border-top:1px solid #d7e2da}
+#opinion-dialog .opinion-entry p {white-space:pre-wrap; margin:.25rem 0 .45rem}
+#opinion-dialog .opinion-entry blockquote {margin-bottom:.35rem}
+#opinion-dialog #opinion-storage, #opinion-dialog #opinion-status, #opinion-dialog .opinion-empty {color:#496557; font-size:.85rem}
+#opinion-dialog #opinion-status:empty {display:none}
+@media print {#opinion-dock, #opinion-dialog, .opinion-inline, .opinion-spacer {display:none!important}}
+</style>
+<meta content="#f5f4ef" name="theme-color"/><meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="yes" name="mobile-web-app-capable"/><meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+<meta content="실레나 노트" name="apple-mobile-web-app-title"/>
+<link href="app.webmanifest" rel="manifest"/><link href="app-icons/touch-180.png" rel="apple-touch-icon" sizes="180x180"/>
+<link href="app-icons/arena-192.png" rel="icon" type="image/png"/><style>:root[data-rta-page] {
+  color-scheme:light;
+  --app-canvas:#f5f4ef; --app-paper:#fffef9; --app-ink:#122c26;
+  --app-green:#00684e; --app-lime:#d6f279; --app-line:#d5dbd2; --app-muted:#52665b;
+  --app-rail:184px; --app-bar:54px;
+  --app-font:"Inter",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --app-mono:"SFMono-Regular",Consolas,monospace;
+  background:var(--app-canvas); color:var(--app-ink); -webkit-text-size-adjust:100%;
+  scroll-padding-top:calc(var(--app-bar) + env(safe-area-inset-top,0px) + 12px);
+}
+html[data-rta-page] body {margin:0; min-width:0; background:var(--app-canvas); color:var(--app-ink); font-family:var(--app-font)}
+#rta-app-head, #rta-app-nav, #app-library, #opinion-dialog {box-sizing:border-box; font-family:var(--app-font); line-height:1.4; letter-spacing:normal}
+#rta-app-head *, #rta-app-nav *, #app-library *, #opinion-dialog * {box-sizing:border-box}
+#rta-app-head {position:sticky; z-index:16; top:0; display:flex; align-items:center; justify-content:space-between;
+  gap:6px; padding:env(safe-area-inset-top,0px) max(14px,env(safe-area-inset-right,0px)) 0 max(14px,env(safe-area-inset-left,0px));
+  min-height:calc(var(--app-bar) + env(safe-area-inset-top,0px)); background:var(--app-canvas); border-bottom:1px solid var(--app-line)}
+#rta-app-head a.rta-brand {display:inline-flex; align-items:center; gap:8px; min-height:44px; color:var(--app-ink); text-decoration:none; white-space:nowrap}
+.rta-brand b {font-size:18px; font-weight:820; letter-spacing:-.065em}
+.rta-brand img {width:32px;height:32px;border-radius:9px;flex:none}
+#rta-app-head .rta-actions {display:flex; align-items:center; gap:2px}
+#rta-app-head button, #rta-app-nav button, #app-library button {appearance:none; -webkit-appearance:none;
+  border:0; cursor:pointer; font:650 14px/1.25 var(--app-font); color:var(--app-ink); background:transparent; margin:0}
+#rta-app-head button {display:inline-flex; min-height:44px; min-width:44px; align-items:center; justify-content:center; gap:5px; border-radius:8px; padding:0 9px}
+#rta-app-head #opinion-mode[aria-pressed=true] {background:var(--app-lime);color:#183920}
+#rta-app-head .rta-actions #app-library-open {padding-right:3px}
+.rta-icon, #rta-app-head #opinion-mode::before, #rta-app-nav #opinion-list-open::before {content:""; display:inline-block; width:21px; height:21px; flex:0 0 auto; background:currentColor;
+  -webkit-mask:url(app-icons/interface.png) var(--app-icon-x,0%) center / 600% 100% no-repeat;
+  mask:url(app-icons/interface.png) var(--app-icon-x,0%) center / 600% 100% no-repeat}
+.icon-draft {--app-icon-x:20%}.icon-roster {--app-icon-x:40%}
+.rta-icon.icon-picks {position:relative; width:18px; height:20px; background:transparent; -webkit-mask:none; mask:none}
+.icon-picks::before,.icon-picks::after {content:""; position:absolute; width:11px; height:15px; border:1.8px solid currentColor; border-radius:3px}
+.icon-picks::before {left:0; top:0; transform:rotate(-12deg)}
+.icon-picks::after {left:5px; top:3px; background:var(--app-paper)}
+#rta-app-nav [aria-current=page] .icon-picks::after {background:var(--app-green)}
+.rta-icon.icon-research {background:linear-gradient(currentColor,currentColor) left bottom/4px 8px no-repeat,
+  linear-gradient(currentColor,currentColor) center bottom/4px 13px no-repeat,
+  linear-gradient(currentColor,currentColor) right bottom/4px 18px no-repeat;
+  width:18px;height:18px;-webkit-mask:none;mask:none}
+#rta-app-nav #opinion-list-open::before {--app-icon-x:60%}
+.icon-library {--app-icon-x:80%}#rta-app-head #opinion-mode::before {--app-icon-x:100%}
+#rta-app-head .rta-icon, #rta-app-head #opinion-mode::before {width:18px;height:18px}
+#rta-app-nav {position:fixed; z-index:15; top:auto; bottom:0; left:0; right:0; height:auto; width:auto; max-width:none; margin:0;
+  display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:2px; border-top:1px solid #d7dcd2; background:#fffef9;
+  padding:3px max(7px,env(safe-area-inset-right,0px)) calc(3px + env(safe-area-inset-bottom,0px)) max(7px,env(safe-area-inset-left,0px))}
+#rta-app-nav a, #rta-app-nav #opinion-list-open {position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  margin:0; width:100%; padding:3px 2px; min-width:0; min-height:51px; gap:3px; border:0; border-radius:9px;
+  color:#43574d; background:transparent; text-decoration:none; font:650 11px/1.2 var(--app-font); letter-spacing:-.025em}
+#rta-app-nav a[aria-current=page] {color:#005b43; background:#e7efdf}
+#rta-app-nav #opinion-list-open:not([data-count="0"])::after {content:attr(data-count); position:absolute; top:2px; left:calc(50% + 7px);
+  min-width:15px; padding:1px 3px; border-radius:9px; background:var(--app-ink); color:white; text-align:center; font:700 10px/13px var(--app-font)}
+#app-opinions-slot {display:flex; min-width:0}
+html.rta-shell-ready #opinion-dock,html.rta-shell-ready .opinion-spacer,
+html.rta-shell-ready #reader-bar,html.rta-shell-ready .current-roster-entry {display:none!important}
+html[data-rta-page] body {padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+html[data-rta-page] :where(button,a,input,textarea,select,summary):focus-visible {outline:3px solid #568108;outline-offset:2px}
+html[data-rta-page] :where(textarea,input[type=search],input[type=text],select) {font-size:max(16px,1em)}
+#app-library, html[data-rta-page] #opinion-dialog {box-sizing:border-box; position:fixed; z-index:30; inset:auto 0 var(--app-keyboard,0px); margin:0 auto;
+  width:100%; max-width:540px; max-height:min(88dvh,calc(var(--app-visual-height,100dvh) - 12px)); overflow:auto; overscroll-behavior:contain;
+  border:1px solid var(--app-line); border-bottom:0; border-radius:20px 20px 0 0; padding:18px 19px max(20px,env(safe-area-inset-bottom,0px));
+  background:var(--app-paper); color:var(--app-ink); text-align:left; box-shadow:0 -12px 50px #102c2026}
+#app-library:not([open]), html[data-rta-page] #opinion-dialog:not([open]) {display:none}
+#app-library::backdrop,html[data-rta-page] #opinion-dialog::backdrop {background:rgb(12 32 24 / 52%)}
+#app-library .rta-sheet-head,html[data-rta-page] #opinion-dialog .opinion-head {display:flex; align-items:center; justify-content:space-between; gap:14px; margin:0 0 10px}
+#app-library h2,html[data-rta-page] #opinion-dialog h2 {color:var(--app-ink);margin:0;font:800 23px/1.35 var(--app-font);letter-spacing:-.055em}
+#app-library .rta-close,html[data-rta-page] #opinion-dialog #opinion-close {min-width:44px; min-height:44px; border:0; background:transparent; color:var(--app-green); font-size:14px}
+.rta-library-links {display:grid}
+.rta-library-links a {display:flex;justify-content:space-between;align-items:center;min-height:60px;padding:10px 1px;color:var(--app-ink);border-top:1px solid var(--app-line);text-decoration:none}
+.rta-library-links strong,.rta-library-links small {display:block}
+.rta-library-links small {margin-top:3px;color:var(--app-muted);font-size:13px}
+.rta-chevron {width:9px;height:9px;border-right:2px solid #5e7366;border-top:2px solid #5e7366; transform:rotate(45deg); margin-right:6px}
+.rta-display {display:flex;gap:8px;border-top:1px solid var(--app-line);padding-top:12px;margin-top:3px}
+#app-library .rta-display button {min-height:44px;padding:0 14px;border:1px solid var(--app-line);border-radius:8px}
+#app-library .rta-display button[aria-pressed=true] {background:#e3efd9;color:var(--app-green)}
+html[data-rta-page] #opinion-dialog button:not(#opinion-close), html[data-rta-page] .opinion-inline {min-height:44px}
+html[data-rta-page] #opinion-dialog .opinion-actions {margin:12px 0 5px; gap:8px}
+html[data-rta-page] #opinion-dialog :is(#opinion-save,#opinion-copy) {background:var(--app-green);color:#fff;border:0;border-radius:10px;min-height:46px;padding:0 22px}
+html[data-rta-page] #opinion-dialog blockquote {background:#eff3e8;border-left:3px solid #86ab67;padding:10px 12px;line-height:1.55}
+html[data-rta-page] #opinion-dialog textarea {border-radius:10px;font-size:16px}
+html[data-rta-page] .opinion-writing .opinion-inline,html.opinion-writing[data-rta-page] .opinion-inline {background:#edf5cf;border-color:#bfcd99;min-width:44px;color:#17482d}
+@media(min-width:860px){
+  :root[data-rta-page]{--app-bar:59px}
+  html[data-rta-page] body {padding-inline-start:var(--app-rail);padding-bottom:22px}
+  #rta-app-head {margin-left:calc(0px - var(--app-rail));padding-inline:23px 28px}
+  #rta-app-nav {top:calc(var(--app-bar) + env(safe-area-inset-top,0px));bottom:0;right:auto;width:var(--app-rail);padding:22px 10px;display:flex;flex-direction:column;align-items:stretch;gap:4px;
+    background:var(--app-canvas);border:0;border-right:1px solid var(--app-line)}
+  #rta-app-nav a, #rta-app-nav #opinion-list-open {flex-direction:row;justify-content:flex-start;gap:11px;padding:10px 14px;font-size:15px;min-height:46px;letter-spacing:-.04em}
+  #rta-app-nav a[aria-current=page] {background:var(--app-ink);color:#eeffc7}
+  #rta-app-nav #opinion-list-open:not([data-count="0"])::after {position:static;margin-left:auto}
+  #app-opinions-slot {margin-top:9px;border-top:1px solid var(--app-line);padding-top:11px}
+}
+@media(min-width:700px) and (min-height:500px){
+  #app-library, html[data-rta-page] #opinion-dialog {inset:0;margin:auto;border:1px solid var(--app-line);border-radius:16px;padding:24px;max-height:min(85dvh,780px)}
+}
+@media(max-width:859px) and (orientation:landscape) and (max-height:499px){
+  #rta-app-head {position:relative}
+  #rta-app-nav a,#rta-app-nav #opinion-list-open {flex-direction:row;gap:6px;min-height:44px}
+}
+@media(max-width:859px){
+  html[data-rta-page] body {padding-inline:max(0px,env(safe-area-inset-left,0px)) max(0px,env(safe-area-inset-right,0px))}
+  #rta-app-head {margin-inline:calc(0px - env(safe-area-inset-left,0px)) calc(0px - env(safe-area-inset-right,0px))}
+}
+@media(prefers-reduced-motion:reduce){html[data-rta-page] {scroll-behavior:auto!important}}
+@media print {#rta-app-head,#rta-app-nav,#app-library,.app-opinion-tip {display:none!important}html[data-rta-page] body{padding:0}}
+.rta-archive-nav {display:none}
+@media(min-width:860px){
+  #rta-app-nav {overflow-y:auto}
+  #rta-app-nav .rta-archive-nav {display:block;margin-top:20px;padding:18px 2px;border-top:1px solid var(--app-line)}
+  .rta-archive-nav b {display:block;padding:0 12px 8px;color:#627267;font:650 12px/1.4 var(--app-font)}
+  #rta-app-nav .rta-archive-nav a {padding:9px 12px;min-height:42px;font-size:14px;color:#4a5d51;font-weight:550}
+  #rta-app-nav .rta-archive-nav a[aria-current] {background:#e4eadf;color:var(--app-green);font-weight:750}
+  html[data-rta-page] #opinion-dialog:has(#opinion-editor:not([hidden])) {width:min(840px,80vw);max-width:none}
+  #opinion-dialog #opinion-editor:not([hidden]) {display:grid;grid-template-columns:1fr 1.1fr;grid-template-rows:auto 1fr auto;column-gap:28px}
+  #opinion-editor #opinion-context {grid-column:1;grid-row:1}
+  #opinion-editor #opinion-quote {grid-column:1;grid-row:2;align-self:start}
+  #opinion-editor label {grid-column:2;grid-row:1;align-self:end}
+  #opinion-editor textarea {grid-column:2;grid-row:2;min-height:140px}
+  #opinion-editor .opinion-actions {grid-column:2;grid-row:3}
+  html[data-rta-page] #opinion-dialog:has(#opinion-list:not([hidden])) {width:min(920px,83vw);max-width:none}
+  #opinion-dialog .opinion-entry {display:grid;grid-template-columns:1.1fr 1fr;gap:6px 25px;align-items:start}
+  #opinion-dialog .opinion-entry strong {grid-column:1/-1}
+  #opinion-dialog .opinion-entry blockquote {grid-column:1;grid-row:2/4;margin:0}
+  #opinion-dialog .opinion-entry p {grid-column:2;grid-row:2}
+  #opinion-dialog .opinion-entry button {grid-column:2;justify-self:start}
+  #app-library {max-width:640px}
+  .rta-library-links {grid-template-columns:1fr 1fr;column-gap:26px}
+  @media(hover:hover){#rta-app-nav a:not([aria-current]):hover,#rta-app-nav #opinion-list-open:hover,#rta-app-head button:hover {background:#e8ece2}}
+}
+html.rta-shell-ready .app-opinion-tip {margin:0;padding:8px max(16px,env(safe-area-inset-left,0px));border:0;border-radius:0;font:600 13px/1.4 var(--app-font);color:#345630;background:#edf5cf}
+html.rta-shell-ready .app-opinion-tip[hidden] {display:none}
+#opinion-dialog .opinion-entry-actions {display:flex;gap:12px;align-items:center}
+#opinion-dialog .opinion-entry-actions a {display:inline-flex;align-items:center;min-height:44px;color:var(--app-green);font-size:14px}
+#opinion-dialog .opinion-empty button {display:block;margin:10px 0 0}
+@media(min-width:860px){#opinion-dialog .opinion-entry-actions {grid-column:2;grid-row:3}}
+
+.rta-strategy {display:flex;align-items:center;gap:8px;color:var(--app-muted);font-size:13px;font-weight:650}
+.rta-strategy select {min-height:44px;padding:6px 32px 6px 12px;border:1px solid var(--app-line);border-radius:9px;background:var(--app-paper);color:var(--app-ink);font:650 16px var(--app-font)}
+#rta-app-head > [hidden] {display:none!important}
+@media(max-width:859px){
+  :root[data-rta-page] {--app-bar:104px}
+  #rta-app-head {display:grid;grid-template-columns:1fr auto;padding-bottom:6px;gap:0 6px}
+  #rta-app-head .rta-strategy {grid-column:1/-1;grid-row:2}
+  #rta-app-head .rta-strategy select {flex:1}
+}
+.yosa-empty {padding:clamp(26px,5vw,60px);border:1px solid var(--app-line);border-radius:14px;background:var(--app-paper);margin-top:16px}
+#elemental-research [data-yosa-view][hidden] {display:none!important}
+.yosa-roster {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:16px}
+.yosa-unit {padding:16px;border:1px solid var(--app-line);border-radius:12px;background:var(--app-paper)}
+.yosa-unit img {float:left;width:48px;height:48px;border-radius:9px;margin:0 12px 8px 0}
+.yosa-unit h3 {margin:0}
+.yosa-unit p {clear:both;padding-top:8px}
+#elemental-research [data-yosa-view] > h2 {margin-bottom:12px}
+#elemental-research .draft-menu a[aria-current=page] {background:var(--app-ink);color:var(--app-paper)}
+</style><style>#elemental-research #my-picks {
+  padding: 0;
+  background: transparent;
+  border: 0;
+}
+#elemental-research .opener-workspace {
+  display: grid;
+  gap: 1.1rem;
+  margin-top: .8rem;
+}
+#elemental-research .opener-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: 8px;
+}
+#elemental-research .opener-choice {
+  display: flex;
+  align-items: center;
+  gap: clamp(6px, 1vw, 12px);
+  min-height: 68px;
+  padding: clamp(7px, 1.2vw, 12px);
+  border: 1px solid var(--research-line);
+  border-radius: 12px;
+  background: var(--app-paper, #fffef9);
+  color: var(--research-ink);
+  text-decoration: none;
+  line-height: 1.35;
+}
+#elemental-research .opener-choice[aria-current="true"] {
+  background: #edf3e5;
+  border-color: #42765d;
+  box-shadow: inset 0 0 0 1px #42765d;
+}
+#elemental-research .opener-choice img {
+  width: clamp(36px, 9vw, 48px);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 8px;
+}
+#elemental-research .opener-choice strong,
+#elemental-research .opener-choice small { display: block; }
+#elemental-research .opener-choice strong { font-size: 1.02rem; }
+#elemental-research .opener-choice small { color: var(--research-muted); font-size: .78rem; }
+#elemental-research .opener-plan { scroll-margin-top: 5rem; }
+#elemental-research .opener-plan + .opener-plan:not([hidden]) { margin-top: 1.2rem; }
+#elemental-research .opener-plan[hidden] + .opener-plan { margin-top: 0; }
+#elemental-research .opener-plan > h3 { font-size: 1.25rem; margin-bottom: .32rem; }
+#elemental-research .opener-plan > .research-meta { margin-top: .8rem; }
+#elemental-research .opener-water-route {
+  grid-column: 1 / -1;
+  border: 1px solid var(--research-line);
+  border-radius: 12px;
+  padding: 14px;
+  background: var(--app-paper, #fffef9);
+}
+#elemental-research .opener-water-route h4 { margin: 0 0 .75rem; }
+#elemental-research .opener-water-route > p { margin-top: .85rem; }
+@media (min-width: 1100px) {
+  #elemental-research .opener-workspace { grid-template-columns: minmax(155px, 200px) minmax(0, 1fr); gap: 24px; }
+  #elemental-research .opener-choices { grid-template-columns: 1fr; position: sticky; top: 80px; align-self: start; }
+}
+</style><style>:is(#my-replies,#yosa-first-picks) .reply-intro { color:var(--research-muted); margin:.25rem 0 .9rem }
+:is(#my-replies,#yosa-first-picks) .reply-previous { margin-top:1.5rem }
+:is(#my-replies,#yosa-first-picks) .reply-tools { display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px }
+:is(#my-replies,#yosa-first-picks) [hidden] { display:none!important }
+:is(#my-replies,#yosa-first-picks) .reply-search { display:flex; align-items:center; gap:11px; flex:1 1 220px; max-width:30rem; background:var(--app-paper,#fffef9); border:1px solid #aab7ab; border-radius:8px; padding:0 12px; height:44px }
+:is(#my-replies,#yosa-first-picks) .reply-search:focus-within { outline:2px solid #00684e; outline-offset:1px }
+:is(#my-replies,#yosa-first-picks) .reply-search > span { position:relative; width:13px; height:13px; border:1.7px solid var(--research-muted); border-radius:50%; flex:none }
+:is(#my-replies,#yosa-first-picks) .reply-search > span::after { content:""; position:absolute; width:6px; height:2px; background:var(--research-muted); transform:rotate(45deg); bottom:-2px; right:-4px }
+:is(#my-replies,#yosa-first-picks) .reply-search input { min-width:0; width:100%; height:100%; padding:0; background:transparent; font:inherit; font-size:16px; border:0; color:inherit; outline:none }
+:is(#my-replies,#yosa-first-picks) .reply-elements { display:flex; gap:4px; flex-wrap:wrap }
+:is(#my-replies,#yosa-first-picks) .reply-elements button, :is(#my-replies,#yosa-first-picks) .reply-empty button { min-height:44px; min-width:38px; font:inherit; font-size:.85rem; font-weight:660; color:var(--research-ink); background:var(--app-paper,#fffef9); border:1px solid var(--research-line); border-radius:7px; padding:4px 10px; cursor:pointer }
+:is(#my-replies,#yosa-first-picks) .reply-elements button[aria-pressed="true"] { background:#153e34; color:white; border-color:#153e34 }
+:is(#my-replies,#yosa-first-picks) .reply-count { margin:.7rem 0 .45rem; font-size:.84rem; color:var(--research-muted); font-weight:650 }
+:is(#my-replies,#yosa-first-picks) .reply-empty { padding:.7rem 0 }
+:is(#my-replies,#yosa-first-picks) .reply-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr)); align-items:start; gap:8px }
+:is(#my-replies,#yosa-first-picks) .reply-card { min-width:0; border:1px solid var(--research-line); background:var(--app-paper,#fffef9); border-radius:12px; overflow:hidden; scroll-margin-top:86px }
+:is(#my-replies,#yosa-first-picks) .reply-card > summary { display:grid; grid-template-columns:46px minmax(0,1fr) 8px; align-items:center; gap:10px; padding:11px; min-height:70px; cursor:pointer; list-style:none }
+:is(#my-replies,#yosa-first-picks) .reply-card > summary::-webkit-details-marker { display:none }
+:is(#my-replies,#yosa-first-picks) .reply-card > summary:hover { background:#f3f7ee }
+:is(#my-replies,#yosa-first-picks) .reply-card > summary:focus-visible { outline-offset:-3px }
+:is(#my-replies,#yosa-first-picks) .reply-card > summary::after { content:""; width:6px; height:6px; border:solid #567160; border-width:0 1.5px 1.5px 0; transform:rotate(45deg) }
+:is(#my-replies,#yosa-first-picks) .reply-card[open] { grid-column:1 / -1; border-color:#82a791 }
+:is(#my-replies,#yosa-first-picks) .reply-card[open] > summary { background:#edf5e9 }
+:is(#my-replies,#yosa-first-picks) .reply-card[open] > summary::after { transform:rotate(225deg) }
+:is(#my-replies,#yosa-first-picks) .reply-card > summary img { border-radius:8px; display:block; object-fit:cover; width:46px; height:46px }
+:is(#my-replies,#yosa-first-picks) .reply-card > summary :is(small,strong) { display:block; line-height:1.36 }
+:is(#my-replies,#yosa-first-picks) .reply-card > summary small { font-size:.73rem; color:var(--research-muted); font-weight:600 }
+:is(#my-replies,#yosa-first-picks) .reply-card > summary strong { font-size:.97rem; letter-spacing:-.035em }
+:is(#my-replies,#yosa-first-picks) .reply-plan { border-top:1px solid var(--research-line); padding:clamp(12px,2vw,24px); display:grid; gap:.8rem }
+:is(#my-replies,#yosa-first-picks) .reply-plan dl { display:grid; align-content:start; gap:.2rem }
+:is(#my-replies,#yosa-first-picks) .reply-plan dt { font-weight:720; color:#255d48 }
+:is(#my-replies,#yosa-first-picks) .reply-plan dd + dt { margin-top:.55rem }
+:is(#my-replies,#yosa-first-picks) .reply-plan a { display:inline-flex; align-items:center; min-height:44px; justify-self:start; font-size:.88rem; font-weight:650 }
+:is(#my-replies,#yosa-first-picks) > .research-meta { margin-top:1rem }
+@media (min-width:840px) {
+  :is(#my-replies,#yosa-first-picks) .reply-plan { grid-template-columns:1fr 1fr; column-gap:2rem; align-items:start }
+  :is(#my-replies,#yosa-first-picks) .reply-plan dl { grid-column:2; grid-row:1 / span 3; border-left:1px solid var(--research-line); padding-left:1.5rem }
+}
+@media (min-width:340px) and (max-width:590px) {
+  :is(#my-replies,#yosa-first-picks) .reply-grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  :is(#my-replies,#yosa-first-picks) .reply-card > summary { grid-template-columns:38px minmax(0,1fr) 6px; gap:6px; padding:8px; min-height:66px }
+  :is(#my-replies,#yosa-first-picks) .reply-card > summary img { width:38px; height:38px }
+  :is(#my-replies,#yosa-first-picks) .reply-card > summary strong { font-size:.87rem }
+}
+</style></head><body><div id="rta-app-head">
+<a aria-label="실레나 노트 경기 복기" class="rta-brand" href="yosa.html#loss-feedback"><img alt="" height="32" src="app-icons/arena-192.png" width="32"/><b>실레나 노트</b></a>
+<label class="rta-strategy"><span>전략</span><select aria-label="전략 선택" id="strategy-select"><option value="existing">기존 전략</option><option selected="" value="yosa">요사 연구</option></select></label>
+<a hidden="" href="index.html#loss-feedback" id="strategy-existing-home">기존 전략</a>
+<noscript><a href="index.html#loss-feedback">기존 전략</a> · <a href="yosa.html#my-picks">요사 연구</a></noscript>
+<div class="rta-actions"><span id="app-mode-slot"></span><button aria-controls="app-library" aria-haspopup="dialog" id="app-library-open" type="button"><i aria-hidden="true" class="rta-icon icon-library"></i><span>자료실</span></button></div>
+</div><nav aria-label="앱 메뉴" id="rta-app-nav"><a data-app-view="main" href="yosa.html#loss-feedback"><i aria-hidden="true" class="rta-icon icon-review"></i><span>경기 복기</span></a><a data-app-view="first-picks" href="yosa.html#yosa-first-picks"><i aria-hidden="true" class="rta-icon icon-draft"></i><span>선픽 대응</span></a><a data-app-view="roster" href="yosa.html#yosa-roster"><i aria-hidden="true" class="rta-icon icon-roster"></i><span>내 몬스터</span></a><a aria-current="page" data-app-view="my-picks" href="yosa.html#my-picks"><i aria-hidden="true" class="rta-icon icon-picks"></i><span>내 픽</span></a><a data-app-view="elemental-research" href="yosa.html#pick-situations"><i aria-hidden="true" class="rta-icon icon-research"></i><span>상황별 픽</span></a><span id="app-opinions-slot"></span>
+<div class="rta-archive-nav"><b>전략 자료</b><a href="yosa.html#research-library">요사 조합 연구</a><a href="spec-dictionary.html?strategy=yosa">몬스터 스펙 도감</a></div></nav><dialog aria-labelledby="app-library-title" id="app-library">
+<div class="rta-sheet-head"><h2 id="app-library-title">전략 자료실</h2><button aria-label="자료실 닫기" class="rta-close" type="button">닫기</button></div>
+<div class="rta-library-links"><a href="yosa.html#research-library"><span><strong>요사 조합 연구</strong><small>빨별 조합·동료·집계 범위</small></span></a><a href="spec-dictionary.html?strategy=yosa"><span><strong>몬스터 스펙 도감</strong></span></a></div>
+</dialog><main id="elemental-research">
+<header class="research-head">
+<div><p class="research-meta">시즌 39 · 밸패 후 G1–G3 · 2026년 11월 29일</p><h1>요사 연구</h1></div>
+<div aria-hidden="true" class="draft-faces"><img alt="" data-research-monster="29111" height="40" src="assets/portraits/f3a4b4a0b8f9c101a6462696e9f201a52b15584d0479ff2f6fc90c51d1b68adf.png" width="40"/><img alt="" data-research-monster="21113" height="40" src="assets/portraits/2f2552647d32c117c88f7b3c4e551e1ddee2743b0dab2170bab1ab93bc2e8e5d.png" width="40"/><img alt="" data-research-monster="20513" height="40" src="assets/portraits/ff7d5566669e487d3320070ad4f64525c9f9b6ba4e5a2b75921a08e9518dd3df.png" width="40"/></div>
+</header><nav aria-label="요사 연구 보기" class="draft-menu"><a href="#my-picks">내 선픽</a><a href="#my-replies">내 후픽</a><a href="#pick-situations">상황별 픽</a><a href="#research-library">조합 연구</a></nav>
+<section class="my-opening" data-yosa-view="my-picks" id="my-picks"><h2>요사덱 · 내가 선픽일 때</h2><div aria-labelledby="my-opening-yosa-title" class="opener-plan" id="my-opening-yosa" role="region"><h3 id="my-opening-yosa-title">요사덱으로 전환</h3>
+<p>풍요정왕·풍사막여왕을 중심으로 수면과 쿨밀을 이어가는 덱이야. 물쌍천사를 먼저 확보하는 순서로 준비해. 세 몹의 현재 룬 완성 여부는 미확인이야.</p>
+<div class="opening-lines">
+<article class="opener-water-route"><h4>내 1픽부터 핵심 두 장 확보까지</h4>
+<span class="pick-row"><span class="pick-role">내 1픽</span><span class="pick-units"><span class="unit-tag"><img alt="" data-research-monster="29111" height="44" src="assets/portraits/f3a4b4a0b8f9c101a6462696e9f201a52b15584d0479ff2f6fc90c51d1b68adf.png" width="44"/>물쌍천사</span></span></span>
+<p>상대 2·3픽을 본 뒤, 풍요정왕과 풍사막여왕이 둘 다 남고 수면을 쓸 수 있으면 바로 같이 잡아.</p>
+<span class="pick-row"><span class="pick-role">내 4·5픽</span><span class="pick-units"><span class="unit-tag"><img alt="" data-research-monster="21113" height="40" src="assets/portraits/2f2552647d32c117c88f7b3c4e551e1ddee2743b0dab2170bab1ab93bc2e8e5d.png" width="40"/>풍요정왕</span><span class="unit-tag"><img alt="" data-research-monster="20513" height="40" src="assets/portraits/ff7d5566669e487d3320070ad4f64525c9f9b6ba4e5a2b75921a08e9518dd3df.png" width="40"/>풍사막여왕</span></span></span>
+<p data-opinion-anchor="#my-yosa-first" data-opinion-context="요사 연구 · 새 조합 연구 · 요사덱 · 내가 선픽일 때" data-opinion-key="yosa-elemental-research-100660638e32d70a" data-research-advice="" id="my-yosa-first">상대가 풍요정왕이나 풍사막여왕을 먼저 가져가면 그 몹을 내 후속 픽에 넣을 수 없어. 남은 핵심과 해제·단일 딜러로 전환하고, 상대가 잡은 제어기를 밴할지 판단해. <a href="#research-first-advice">관측한 픽 순서와 표본</a></p></article>
+<article class="opener-water-route"><h4>내 8·9픽은 상대 6·7픽을 본 뒤</h4>
+<span class="pick-row"><span class="pick-role">해제·쿨밀</span><span class="pick-units"><span class="unit-tag"><img alt="" data-research-monster="24511" height="38" src="assets/portraits/885a1dc2499a9132c52c84700fb88bb84c883bb1ec5001f0d92eb6682b2fca81.png" width="38"/>물류</span><span class="unit-tag"><img alt="" data-research-monster="19712" height="38" src="assets/portraits/75b46aea37ce23d3b54e731bbe7d1f6500287aba09fa4ca66fc6cc1d5763546f.png" width="38"/>불해왕</span></span></span>
+<p data-opinion-anchor="#my-yosa-follow" data-opinion-context="요사 연구 · 새 조합 연구 · 요사덱 · 내가 선픽일 때" data-opinion-key="yosa-elemental-research-3b0c3a27766d778c" data-research-advice="" id="my-yosa-follow">면역을 벗기고 정화기 쿨을 밀어야 하면 물류·불해왕을 붙여. 둘은 수면 전에 광역기를 쓰도록 속도를 맞춰. 상대에게 수면이 통하지 않거나 풍사막여왕 밴 뒤 처치할 딜이 부족하면 남은 자리 하나는 물오공 같은 단일 딜러로 채워.</p>
+<span class="pick-row"><span class="pick-role">단일 딜</span><span class="pick-units"><span class="unit-tag"><img alt="" data-research-monster="16811" height="38" src="assets/portraits/96299e32edec6c9d408f1969bd797f6eb08854e298955165c249e9e40159637d.png" width="38"/>물오공</span></span></span>
+<p data-opinion-anchor="#my-yosa-ban" data-opinion-context="요사 연구 · 새 조합 연구 · 요사덱 · 내가 선픽일 때" data-opinion-key="yosa-elemental-research-42f5d2af7b95d024" data-research-advice="" id="my-yosa-ban">밴 전에는 내 핵심 셋 중 누가 잘려도 남는 네 마리의 해제·제어·처치 수단을 확인해. 상대 다섯 장과 내 마지막 두 자리가 정해진 뒤, 수면을 풀거나 연속 턴을 끊는 몹을 밴 후보로 잡아. <a href="#research-partners">동료 조합과 실제 밴 기록</a></p></article>
+</div>
+<p class="research-meta">패치 후 빨별 공개 표본에서 확인한 요사 조합을 바탕으로 만든 전환안이야. 내 룬으로 이 전개를 썼을 때의 승률과 턴 순서는 미확인이야. <a href="#research-evidence">3속성 성적과 집계 범위</a></p></div></section>
+<section class="my-replies" data-yosa-view="my-picks" id="my-replies"><h2>요사덱 · 내가 후픽일 때</h2><article class="opener-water-route"><h3>요사덱의 내 2·3픽</h3>
+<span class="pick-row"><span class="pick-role">내 2·3픽</span><span class="pick-units"><span class="unit-tag"><img alt="" data-research-monster="29111" height="40" src="assets/portraits/f3a4b4a0b8f9c101a6462696e9f201a52b15584d0479ff2f6fc90c51d1b68adf.png" width="40"/>물쌍천사</span><span class="unit-tag"><img alt="" data-research-monster="21113" height="40" src="assets/portraits/2f2552647d32c117c88f7b3c4e551e1ddee2743b0dab2170bab1ab93bc2e8e5d.png" width="40"/>풍요정왕</span></span></span>
+<p data-opinion-anchor="#my-yosa-second" data-opinion-context="요사 연구 · 새 조합 연구 · 요사덱 · 내가 후픽일 때" data-opinion-key="yosa-elemental-research-a3508b4e06e44e45" data-research-advice="" id="my-yosa-second">상대 1픽 뒤 물쌍천사·풍요정왕이 둘 다 남고 수면을 쓸 만하면 두 장을 같이 잡아. 상대 4·5픽 뒤 풍사막여왕이 남으면 내 6·7픽에 붙여. 먼저 가져간 몹이나 수면을 끊는 상대 픽에 따라 후속 선택을 바꿔. <a href="#pick-sleep">후픽 순서와 남은 자리</a></p>
+<p class="research-meta">상대 선픽별 요사덱의 조건부 승률은 미확인이야. <a href="#research-second-advice">현재 확인한 3속성 조합 표본</a></p></article></section>
+<div data-yosa-view="elemental-research" id="pick-situations"><h2>상황별로 고르기</h2>
+<div class="situation-workspace">
+<nav aria-label="상황 선택" class="situation-choices"><a href="#pick-sleep">내 수면 조합</a></nav>
+<div class="draft-decisions">
+<section class="research-panel decision-card research-wide" id="pick-sleep">
+<h2>물쌍천사 수면 조합을 쓸 때</h2>
+<p>세 몹 모두 11월 26일 준비 목록 밖이라 새 룬이 필요해.</p>
+<p><b>내가 선픽이면 물쌍천사 1픽.</b> 상대 2·3픽 뒤 풍요정왕과 풍사막여왕이 둘 다 남고 수면을 쓸 만하면 내 4·5픽에 함께 잡아. <a href="#research-first-advice">빨별에서 본 순서</a></p>
+<p><b>내가 후픽이면 아래 두 장을 2·3픽에 함께 잡아.</b></p>
+<div class="decision-pair"><span><img alt="" data-research-monster="29111" height="40" src="assets/portraits/f3a4b4a0b8f9c101a6462696e9f201a52b15584d0479ff2f6fc90c51d1b68adf.png" width="40"/>물쌍천사</span><i aria-hidden="true">+</i><span><img alt="" data-research-monster="21113" height="40" src="assets/portraits/2f2552647d32c117c88f7b3c4e551e1ddee2743b0dab2170bab1ab93bc2e8e5d.png" width="40"/>풍요정왕</span></div>
+<p data-opinion-anchor="#pick-sleep-call" data-opinion-context="요사 연구 · 새 조합 연구 · 물쌍천사 수면 조합을 쓸 때" data-opinion-key="yosa-elemental-research-baa86e2b90e8f0c8" data-research-advice="" id="pick-sleep-call">상대 1픽 뒤에 물쌍천사와 풍요정왕이 둘 다 비어 있을 때 골라. 상대 4·5픽을 본 뒤에도 <span class="unit-tag"><img alt="" data-research-monster="20513" height="25" src="assets/portraits/ff7d5566669e487d3320070ad4f64525c9f9b6ba4e5a2b75921a08e9518dd3df.png" width="25"/>풍사막여왕</span>이 남고 정화기를 묶을 수 있으면 내 6·7픽에 붙여. 상대가 풍사막여왕을 먼저 가져가면 단일 딜러 <span class="unit-tag"><img alt="" data-research-monster="16811" height="25" src="assets/portraits/96299e32edec6c9d408f1969bd797f6eb08854e298955165c249e9e40159637d.png" width="25"/>물오공</span>이 남았는지 봐.</p>
+<p><b>밴 기준</b> 풍사막여왕이 잘려도 한 명을 잡을 공격수가 남아야 해. 면역 해제가 필요하면 <span class="unit-tag"><img alt="" data-research-monster="24511" height="25" src="assets/portraits/885a1dc2499a9132c52c84700fb88bb84c883bb1ec5001f0d92eb6682b2fca81.png" width="25"/>물류</span>, 정화기 쿨을 밀어야 하면 <span class="unit-tag"><img alt="" data-research-monster="19712" height="25" src="assets/portraits/75b46aea37ce23d3b54e731bbe7d1f6500287aba09fa4ca66fc6cc1d5763546f.png" width="25"/>불해왕</span>을 골라. 광역 공격은 수면 전에 쓰도록 턴을 맞춰. <a href="#research-partners">같이 쓴 몹과 조합별 성적</a></p>
+</section>
+</div>
+</div>
+<p class="research-meta decision-source">요사 연구의 픽과 룬 준비안. 핵심 세 몹의 룬 완성 여부와 내 실전 성적은 미확인.</p>
+</div>
+<div class="research-library" data-yosa-view="elemental-research" id="research-library"><h2>빨별 조합 연구</h2>
+<nav aria-label="조합 연구 바로가기" class="research-jumps"><a href="#research-comparison">물신수·풍오공 비교</a><a href="#research-partners">수면 조합 동료</a><a href="#light-dark">3속성 승률</a><a href="#research-match">실제 밴픽</a></nav>
+<div class="research-layout">
+<section class="research-panel" id="research-core">
+<h2>물쌍천사 · 풍요정왕 · 풍사막여왕</h2>
+<p>물쌍천사·풍요정왕·풍사막여왕을 확보하는 전환안이야. <a href="#my-picks">내 선픽 순서</a>와 <a href="#my-replies">내 후픽 순서</a>를 봐.</p>
+<div class="research-portraits">
+<figure><img alt="" data-research-monster="29111" height="84" src="assets/portraits/f3a4b4a0b8f9c101a6462696e9f201a52b15584d0479ff2f6fc90c51d1b68adf.png" width="84"/><figcaption><strong>물쌍천사</strong><small>속리더 · 턴 확보</small></figcaption></figure>
+<figure><img alt="" data-research-monster="21113" height="84" src="assets/portraits/2f2552647d32c117c88f7b3c4e551e1ddee2743b0dab2170bab1ab93bc2e8e5d.png" width="84"/><figcaption><strong>풍요정왕</strong><small>스킬 재사용 · 쿨밀</small></figcaption></figure>
+<figure><img alt="" data-research-monster="20513" height="84" src="assets/portraits/ff7d5566669e487d3320070ad4f64525c9f9b6ba4e5a2b75921a08e9518dd3df.png" width="84"/><figcaption><strong>풍사막여왕</strong><small>광역 수면</small></figcaption></figure>
+</div>
+<p data-opinion-anchor="#research-core-advice" data-opinion-context="요사 연구 · 새 조합 연구 · 물쌍천사 · 풍요정왕 · 풍사막여왕" data-opinion-key="yosa-elemental-research-c29c7335383f5754" data-research-advice="" id="research-core-advice">상대 딜러를 재울 수 있고 정화기를 묶을 수 있을 때 써. 풍요정왕은 정화기 쿨을 밀거나 아군 수면기를 다시 준비하고, 딜은 깨어 있는 표적 하나에 모아. 상대가 수면에 강한 몹을 둘 보여주면 풍사막여왕 자리를 딜러로 돌려.</p>
+</section>
+<section class="research-panel" id="research-evidence">
+<h2>빨별에서 이 세 장을 뽑으면</h2>
+<div class="research-result"><b>52.8%</b><span>동시 픽 525회 · 아군 속성 자유</span></div>
+<p>Lucksack의 패치 후 Guardian (All) 집계야. 이 수치에는 4·5번째 자리에 빛암을 넣은 팀도 들어가. 아군 5픽을 모두 물·불·풍으로 채운 팀은 양쪽 등급을 직접 확인한 리플레이에서 <strong>67승/133판(50.4%)</strong>였어.</p>
+<p>수면 조합은 빛암 없이도 이길 수 있어. 다만 핵심 셋이 밴되거나 수면이 풀려도 쓸 수 있는 딜러·제어기를 남겨야 해.</p>
+<p class="research-links"><a href="https://lucksack.gg/ko/monster/ganymede/matchups/trio-with?season=39&amp;rank=102&amp;patch=14">Lucksack 아군 트리오</a> · <a href="#light-dark">5픽 속성과 상대 빛암 확인</a></p>
+</section>
+<section class="research-panel" id="research-draft">
+<h2>선후픽에서 들어갈 타이밍</h2>
+<div class="research-rows">
+<div><h3>내 1픽이 물쌍천사일 때</h3><p data-opinion-anchor="#research-first-advice" data-opinion-context="요사 연구 · 새 조합 연구 · 선후픽에서 들어갈 타이밍" data-opinion-key="yosa-elemental-research-23839555ba15ec87" data-research-advice="" id="research-first-advice">상대 2·3픽 후 풍요정왕·풍사막여왕이 둘 다 남고 수면이 통하면 내 4·5픽에 같이 잡아. 상대가 하나를 선점했다면 세 마리 조합은 접어. SWLens 양쪽 빨별 790경기 중 물쌍천사 선픽은 21판, 선픽팀이 풍요정왕·풍사막여왕을 4·5픽으로 고른 건 11판이야. <a href="#research-method">집계 기간·출처</a></p></div>
+<div><h3>내 2·3픽이 물쌍천사·풍요정왕일 때</h3><p data-opinion-anchor="#research-second-advice" data-opinion-context="요사 연구 · 새 조합 연구 · 선후픽에서 들어갈 타이밍" data-opinion-key="yosa-elemental-research-1da91de0f6069bfa" data-research-advice="" id="research-second-advice">상대 1픽이 두 몹을 모두 열어줬을 때 잡아. 풍사막여왕은 상대 4·5픽을 지나야 내 6·7픽에 고를 수 있어. 11월 28일 RTA Analytics 양쪽 빨별 표본에서 이 둘로 열고 풍사막여왕까지 확보한 팀 중 밴 전 5픽이 모두 물·불·풍이었던 팀은 27승/51판이었어. <a href="#research-method">집계 범위·원표</a></p></div>
+<div><h3>불뱀을 낼 타이밍</h3><p data-opinion-anchor="#research-last-advice" data-opinion-context="요사 연구 · 새 조합 연구 · 선후픽에서 들어갈 타이밍" data-opinion-key="yosa-elemental-research-dec0d61632e2b210" data-research-advice="" id="research-last-advice">상대 광역기가 불뱀을 직접 때리고, 불뱀이 움직였을 때 치명타를 낼 표적이 남을 때 후반에 검토해. 맞기 전에 제어되거나 상대가 다른 몹만 치면 반격을 전제로 한 턴 계획은 무너져. 3속성 수면 코어에서 불뱀을 고른 37판 중 27판이 자기 팀 마지막 픽이었어.</p></div>
+</div>
+<p class="research-links"><a href="https://lucksack.gg/ko/monster/verdehile/stats/pickphase?season=39&amp;rank=102&amp;patch=14">불뱀 픽 단계</a> · <a href="first-picks.html">상대 선픽 대응표</a></p>
+</section>
+<section class="research-panel research-wide" id="research-partners">
+<h2>같이 쓸 몹 · 남은 두 자리</h2>
+<div class="research-rows research-alt-grid">
+<div><h3>준비 목록에서 먼저 시험할 두 장</h3><p data-opinion-anchor="#research-partner-control" data-opinion-context="요사 연구 · 새 조합 연구 · 같이 쓸 몹 · 남은 두 자리" data-opinion-key="yosa-elemental-research-0a87634583f78be5" data-research-advice="" id="research-partner-control">물스트라이커(물류)·불해왕을 먼저 봐. 둘 다 11월 26일 준비 목록에 있고, 빨별에서 이 수면 코어와 함께 6승/13판을 기록했어. 기존 룬으로 수면 전에 움직일 때 시험할 수 있는 짝이야. 물류로 해제하고 불해왕으로 정화기 쿨을 민 뒤 재워. 광역 공격을 수면 뒤에 쓰면 상대를 깨워.</p></div>
+<div><h3>정화기 하나를 격리할 때</h3><p data-opinion-anchor="#research-partner-cleanse" data-opinion-context="요사 연구 · 새 조합 연구 · 같이 쓸 몹 · 남은 두 자리" data-opinion-key="yosa-elemental-research-b79289d67e8ca12f" data-research-advice="" id="research-partner-cleanse">물데빌메이든은 적 하나를 전장에서 빼서 턴을 벌어. 불아크를 붙이면 아군 전체 정화·면역을 남기고, 불뱀을 붙이면 상대 공격 패턴에 따라 게이지를 얻을 수 있어. 두 조합의 실제 픽·밴 횟수는 아래 표에서 확인해.</p></div>
+<div><h3>단일 딜러가 필요할 때</h3><p data-opinion-anchor="#research-partner-damage" data-opinion-context="요사 연구 · 새 조합 연구 · 같이 쓸 몹 · 남은 두 자리" data-opinion-key="yosa-elemental-research-15f9ae677db34840" data-research-advice="" id="research-partner-damage">이 코어의 3속성 팀은 불뱀 포함 19승/37판, 미포함 48승/96판이었어. 상대와 선수가 다른 경기들이야. 수면이 밴돼도 한 명을 잡을 딜이 모자라면 준비한 물오공처럼 단일 딜을 주는 몹을 마지막에 검토해.</p></div>
+</div>
+<p>불뱀이 밴을 통과해 실제로 출전한 팀의 성적은 14승/28판이었어.</p>
+<div class="partner-lists"><p>아군 밴 전 5픽 기준. 개별 표에는 경기마다 동료 두 마리가 각각 한 번씩 들어가. 선수는 그 몹이나 조합을 쓴 서로 다른 선수 수야. 조합의 밴은 상대가 두 동료 중 하나를 자른 경기 수야.</p><details><summary>불·물·풍만 · 개별 동료 29종</summary><table class="research-table partner-table"><thead><tr><th scope="col">개별 동료</th><th scope="col">승/판</th><th scope="col">선수</th><th scope="col">밴</th></tr></thead><tbody><tr><th scope="row">불아크 엔젤<small>Velajuel · 광역 정화·면역</small></th><td>27/46</td><td>10</td><td>4</td></tr><tr><th scope="row">물데빌 메이든<small>Irène · 적 한 마리 격리</small></th><td>22/44</td><td>12</td><td>5</td></tr><tr><th scope="row">불뱀파이어(불뱀)<small>Verdehile · 치명타로 아군 게이지 증가</small></th><td>19/37</td><td>8</td><td>9</td></tr><tr><th scope="row">물스트라이커<small>Moore / RYU · 광역 해제·게이지 흡수</small></th><td>11/25</td><td>9</td><td>2</td></tr><tr><th scope="row">불해왕<small>Okeanos · 단일 쿨밀·광역 기절</small></th><td>7/17</td><td>5</td><td>0</td></tr><tr><th scope="row">물팔라딘<small>Josephine · 아군 행동불능에 대응·도발</small></th><td>5/9</td><td>8</td><td>2</td></tr><tr><th scope="row">라쿠니(불하그)<small>Racuni · 아군 게이지 충전·정화</small></th><td>6/9</td><td>5</td><td>1</td></tr><tr><th scope="row">물화백<small>Haegang · 광역 해제·상대 해제에 대응</small></th><td>5/9</td><td>5</td><td>4</td></tr><tr><th scope="row">물선인<small>Woosa · 광역 면역·실드</small></th><td>4/7</td><td>5</td><td>1</td></tr><tr><th scope="row">불테츠야<small>Tetsuya / Megumi Fushiguro · 아군 피격 시 게이지 증가·단일 기절</small></th><td>2/6</td><td>4</td><td>1</td></tr><tr><th scope="row">물드루이드<small>Abellio · 아군 저체력 대응·광역 회복</small></th><td>4/6</td><td>4</td><td>0</td></tr><tr><th scope="row">풍드래곤나이트<small>Leo · 속도 제한·단일 압박</small></th><td>3/6</td><td>5</td><td>4</td></tr><tr><th scope="row">불카이<small>Kai / Jin Kazama · 피격 시 광역 해제·광역 감속</small></th><td>3/5</td><td>4</td><td>1</td></tr><tr><th scope="row">불오라클<small>Juno · 광역 해제·자기 정화</small></th><td>0/5</td><td>2</td><td>0</td></tr><tr><th scope="row">풍배틀엔젤<small>Sonia · 방어 조건부 단일 방어 무시</small></th><td>2/4</td><td>3</td><td>3</td></tr><tr><th scope="row">물드래곤나이트<small>Chow · 단일 딜·자체 회복</small></th><td>3/4</td><td>3</td><td>1</td></tr><tr><th scope="row">불발키리<small>Vanessa · 속리더·부활</small></th><td>1/4</td><td>3</td><td>0</td></tr><tr><th scope="row">불선인<small>Chiwu · 광역 해제·게이지 감소</small></th><td>0/3</td><td>1</td><td>0</td></tr><tr><th scope="row">불검투사<small>Federica / Kassandra · 단일 방어 무시·자기 무적</small></th><td>1/3</td><td>2</td><td>1</td></tr><tr><th scope="row">물오공<small>Shi Hou · 단일 딜·강화 해제</small></th><td>1/3</td><td>3</td><td>0</td></tr><tr><th scope="row">불쌍둥이 천사<small>Karuel and Lanoah</small></th><td>1/3</td><td>1</td><td>0</td></tr><tr><th scope="row">물음양사<small>Shizuka · 강화·약화 효과 재부여</small></th><td>0/2</td><td>2</td><td>0</td></tr><tr><th scope="row">불요정왕<small>Daphnis · 단일 해제·방어 약화 후 공격</small></th><td>1/2</td><td>1</td><td>1</td></tr><tr><th scope="row">불드래곤나이트<small>Laika · 단일 딜·피격 반격</small></th><td>2/2</td><td>1</td><td>1</td></tr><tr><th scope="row">불사막여왕<small>Sekhmet · 강화 강탈·단일 쿨밀</small></th><td>1/1</td><td>1</td><td>0</td></tr><tr><th scope="row">풍슈타르크<small>Stark</small></th><td>1/1</td><td>1</td><td>1</td></tr><tr><th scope="row">불엘더혼<small>Elder Horn / Legolas</small></th><td>1/1</td><td>1</td><td>0</td></tr><tr><th scope="row">불인형술사<small>Zima</small></th><td>1/1</td><td>1</td><td>0</td></tr><tr><th scope="row">풍아야<small>Aya / Nobara Kugisaki</small></th><td>0/1</td><td>1</td><td>0</td></tr></tbody></table></details><details><summary>불·물·풍만 · 두 자리 조합 58종</summary><table class="research-table partner-table"><thead><tr><th scope="col">두 자리 조합</th><th scope="col">승/판</th><th scope="col">선수</th><th scope="col">밴</th></tr></thead><tbody><tr><th scope="row">불뱀파이어(불뱀)<small>Verdehile</small> + 물데빌 메이든<small>Irène</small></th><td>11/17</td><td>6</td><td>5</td></tr><tr><th scope="row">불해왕<small>Okeanos</small> + 물스트라이커<small>Moore / RYU</small></th><td>6/13</td><td>3</td><td>2</td></tr><tr><th scope="row">불아크 엔젤<small>Velajuel</small> + 물데빌 메이든<small>Irène</small></th><td>5/11</td><td>5</td><td>4</td></tr><tr><th scope="row">불뱀파이어(불뱀)<small>Verdehile</small> + 불아크 엔젤<small>Velajuel</small></th><td>5/11</td><td>4</td><td>6</td></tr><tr><th scope="row">불아크 엔젤<small>Velajuel</small> + 물화백<small>Haegang</small></th><td>4/6</td><td>4</td><td>3</td></tr><tr><th scope="row">물드래곤나이트<small>Chow</small> + 불아크 엔젤<small>Velajuel</small></th><td>3/4</td><td>3</td><td>1</td></tr><tr><th scope="row">라쿠니(불하그)<small>Racuni</small> + 물데빌 메이든<small>Irène</small></th><td>2/4</td><td>2</td><td>1</td></tr><tr><th scope="row">물스트라이커<small>Moore / RYU</small> + 풍배틀엔젤<small>Sonia</small></th><td>1/3</td><td>2</td><td>2</td></tr><tr><th scope="row">불뱀파이어(불뱀)<small>Verdehile</small> + 불카이<small>Kai / Jin Kazama</small></th><td>1/3</td><td>2</td><td>1</td></tr><tr><th scope="row">불아크 엔젤<small>Velajuel</small> + 라쿠니(불하그)<small>Racuni</small></th><td>2/3</td><td>2</td><td>0</td></tr><tr><th scope="row">불뱀파이어(불뱀)<small>Verdehile</small> + 불오라클<small>Juno</small></th><td>0/3</td><td>1</td><td>0</td></tr><tr><th scope="row">풍드래곤나이트<small>Leo</small> + 물스트라이커<small>Moore / RYU</small></th><td>0/2</td><td>2</td><td>1</td></tr><tr><th scope="row">불드래곤나이트<small>Laika</small> + 불아크 엔젤<small>Velajuel</small></th><td>2/2</td><td>1</td><td>1</td></tr><tr><th scope="row">불아크 엔젤<small>Velajuel</small> + 물드루이드<small>Abellio</small></th><td>1/2</td><td>2</td><td>0</td></tr><tr><th scope="row">불아크 엔젤<small>Velajuel</small> + 물팔라딘<small>Josephine</small></th><td>2/2</td><td>2</td><td>1</td></tr><tr><th scope="row">물선인<small>Woosa</small> + 물데빌 메이든<small>Irène</small></th><td>1/2</td><td>1</td><td>2</td></tr><tr><th scope="row">풍드래곤나이트<small>Leo</small> + 불아크 엔젤<small>Velajuel</small></th><td>2/2</td><td>2</td><td>1</td></tr><tr><th scope="row">물화백<small>Haegang</small> + 물스트라이커<small>Moore / RYU</small></th><td>1/2</td><td>2</td><td>1</td></tr><tr><th scope="row">물데빌 메이든<small>Irène</small> + 불쌍둥이 천사<small>Karuel and Lanoah</small></th><td>0/2</td><td>1</td><td>0</td></tr><tr><th scope="row">물선인<small>Woosa</small> + 불선인<small>Chiwu</small></th><td>0/1</td><td>1</td><td>0</td></tr><tr><th scope="row">불선인<small>Chiwu</small> + 불테츠야<small>Tetsuya / Megumi Fushiguro</small></th><td>0/1</td><td>1</td><td>0</td></tr><tr><th scope="row">불선인<small>Chiwu</small> + 물음양사<small>Shizuka</small></th><td>0/1</td><td>1</td><td>0</td></tr><tr><th scope="row">물드루이드<small>Abellio</small> + 불테츠야<small>Tetsuya / Megumi Fushiguro</small></th><td>1/1</td><td>1</td><td>0</td></tr><tr><th scope="row">물선인<small>Woosa</small> + 불검투사<small>Federica / Kassandra</small></th><td>0/1</td><td>1</td><td>0</td></tr><tr><th scope="row">불요정왕<small>Daphnis</small> + 물드루이드<small>Abellio</small></th><td>1/1</td><td>1</td><td>1</td></tr><tr><th scope="row">불요정왕<small>Daphnis</small> + 불검투사<small>Federica / Kassandra</small></th><td>0/1</td><td>1</td><td>1</td></tr><tr><th scope="row">불아크 엔젤<small>Velajuel</small> + 물스트라이커<small>Moore / RYU</small></th><td>1/1</td><td>1</td><td>0</td></tr><tr><th scope="row">불해왕<small>Okeanos</small> + 불테츠야<small>Tetsuya / Megumi Fushiguro</small></th><td>1/1</td><td>1</td><td>0</td></tr><tr><th scope="row">물선인<small>Woosa</small> + 불사막여왕<small>Sekhmet</small></th><td>1/1</td><td>1</td><td>0</td></tr><tr><th scope="row">불해왕<small>Okeanos</small> + 물데빌 메이든<small>Irène</small></th><td>0/1</td><td>1</td><td>0</td></tr><tr><th scope="row">물스트라이커<small>Moore / RYU</small> + 물데빌 메이든<small>Irène</small></th><td>1/1</td><td>1</td><td>0</td></tr><tr><th scope="row">물팔라딘<small>Josephine</small> + 불테츠야<small>Tetsuya / Megumi Fushiguro</small></th><td>0/1</td><td>1</td><td>0</td></tr><tr><th scope="row">불뱀파이어(불뱀)<small>Verdehile</small> + 불검투사<small>Federica / Kassandra</small></th><td>1/1</td><td>1</td><td>0</td></tr><tr><th scope="row">물오공<small>Shi Hou</small> + 물스트라이커<small>Moore / RYU</small></th><td>0/1</td><td>1</td><td>0</td></tr><tr><th scope="row">물오공<small>Shi Hou</small> + 불아크 엔젤<small>Velajuel</small></th><td>0/1</td><td>1</td><td>0</td></tr><tr><th scope="row">물선인<small>Woosa</small> + 물팔라딘<small>Josephine</small></th><td>1/1</td><td>1</td><td>0</td></tr><tr><th scope="row">물선인<small>Woosa</small> + 라쿠니(불하그)<small>Racuni</small></th><td>1/1</td><td>1</td><td>0</td></tr><tr><th scope="row">불뱀파이어(불뱀)<small>Verdehile</small> + 물화백<small>Haegang</small></th><td>0/1</td><td>1</td><td>1</td></tr><tr><th scope="row">불해왕<small>Okeanos</small> + 물드루이드<small>Abellio</small></th><td>0/1</td><td>1</td><td>0</td></tr><tr><th scope="row">불발키리<small>Vanessa</small> + 물팔라딘<small>Josephine</small></th><td>0/1</td><td>1</td><td>1</td></tr><tr><th scope="row">물드루이드<small>Abellio</small> + 물데빌 메이든<small>Irène</small></th><td>1/1</td><td>1</td><td>0</td></tr><tr><th scope="row">불아크 엔젤<small>Velajuel</small> + 불테츠야<small>Tetsuya / Megumi Fushiguro</small></th><td>0/1</td><td>1</td><td>1</td></tr><tr><th scope="row">불오라클<small>Juno</small> + 물데빌 메이든<small>Irène</small></th><td>0/1</td><td>1</td><td>0</td></tr><tr><th scope="row">풍드래곤나이트<small>Leo</small> + 불해왕<small>Okeanos</small></th><td>0/1</td><td>1</td><td>1</td></tr><tr><th scope="row">물팔라딘<small>Josephine</small> + 불카이<small>Kai / Jin Kazama</small></th><td>1/1</td><td>1</td><td>1</td></tr><tr><th scope="row">불발키리<small>Vanessa</small> + 풍슈타르크<small>Stark</small></th><td>1/1</td><td>1</td><td>1</td></tr><tr><th scope="row">물데빌 메이든<small>Irène</small> + 불테츠야<small>Tetsuya / Megumi Fushiguro</small></th><td>0/1</td><td>1</td><td>0</td></tr><tr><th scope="row">라쿠니(불하그)<small>Racuni</small> + 물팔라딘<small>Josephine</small></th><td>1/1</td><td>1</td><td>0</td></tr><tr><th scope="row">불발키리<small>Vanessa</small> + 물음양사<small>Shizuka</small></th><td>0/1</td><td>1</td><td>0</td></tr><tr><th scope="row">물오공<small>Shi Hou</small> + 불엘더혼<small>Elder Horn / Legolas</small></th><td>1/1</td><td>1</td><td>0</td></tr><tr><th scope="row">불인형술사<small>Zima</small> + 불쌍둥이 천사<small>Karuel and Lanoah</small></th><td>1/1</td><td>1</td><td>0</td></tr><tr><th scope="row">물팔라딘<small>Josephine</small> + 물스트라이커<small>Moore / RYU</small></th><td>0/1</td><td>1</td><td>0</td></tr><tr><th scope="row">불오라클<small>Juno</small> + 풍아야<small>Aya / Nobara Kugisaki</small></th><td>0/1</td><td>1</td><td>0</td></tr><tr><th scope="row">물스트라이커<small>Moore / RYU</small> + 불카이<small>Kai / Jin Kazama</small></th><td>1/1</td><td>1</td><td>0</td></tr><tr><th scope="row">불발키리<small>Vanessa</small> + 물데빌 메이든<small>Irène</small></th><td>0/1</td><td>1</td><td>0</td></tr><tr><th scope="row">풍배틀엔젤<small>Sonia</small> + 물데빌 메이든<small>Irène</small></th><td>1/1</td><td>1</td><td>1</td></tr><tr><th scope="row">불뱀파이어(불뱀)<small>Verdehile</small> + 풍드래곤나이트<small>Leo</small></th><td>1/1</td><td>1</td><td>1</td></tr><tr><th scope="row">물팔라딘<small>Josephine</small> + 물데빌 메이든<small>Irène</small></th><td>0/1</td><td>1</td><td>0</td></tr></tbody></table></details><details><summary>빛암 포함 · 개별 동료 17종</summary><table class="research-table partner-table"><thead><tr><th scope="col">개별 동료</th><th scope="col">승/판</th><th scope="col">선수</th><th scope="col">밴</th></tr></thead><tbody><tr><th scope="row">물스트라이커<small>Moore / RYU · 광역 해제·게이지 흡수</small></th><td>4/4</td><td>1</td><td>0</td></tr><tr><th scope="row">암인형술사<small>Zenisek · 아군 행동불능 해제·폭탄</small></th><td>4/4</td><td>1</td><td>2</td></tr><tr><th scope="row">암오라클<small>Giana</small></th><td>2/4</td><td>3</td><td>0</td></tr><tr><th scope="row">빛오라클<small>Laima · 광역 정화·무적·면역</small></th><td>1/2</td><td>2</td><td>0</td></tr><tr><th scope="row">물팔라딘<small>Josephine · 아군 행동불능에 대응·도발</small></th><td>2/2</td><td>2</td><td>1</td></tr><tr><th scope="row">불테츠야<small>Tetsuya / Megumi Fushiguro · 아군 피격 시 게이지 증가·단일 기절</small></th><td>1/1</td><td>1</td><td>0</td></tr><tr><th scope="row">암드루이드<small>Pater · 광역 정화·면역</small></th><td>1/1</td><td>1</td><td>0</td></tr><tr><th scope="row">물드래곤나이트<small>Chow · 단일 딜·자체 회복</small></th><td>0/1</td><td>1</td><td>1</td></tr><tr><th scope="row">불요정왕<small>Daphnis · 단일 해제·방어 약화 후 공격</small></th><td>0/1</td><td>1</td><td>0</td></tr><tr><th scope="row">빛늑대인간 2각<small>Eshir 2A · 아군 게이지·공속 증가</small></th><td>0/1</td><td>1</td><td>0</td></tr><tr><th scope="row">불뱀파이어(불뱀)<small>Verdehile · 치명타로 아군 게이지 증가</small></th><td>0/1</td><td>1</td><td>0</td></tr><tr><th scope="row">암요정왕<small>Nyx</small></th><td>0/1</td><td>1</td><td>0</td></tr><tr><th scope="row">불엘더혼<small>Elder Horn / Legolas</small></th><td>0/1</td><td>1</td><td>0</td></tr><tr><th scope="row">빛오컬트<small>Lora</small></th><td>0/1</td><td>1</td><td>0</td></tr><tr><th scope="row">암닌자<small>Han</small></th><td>0/1</td><td>1</td><td>1</td></tr><tr><th scope="row">물데빌 메이든<small>Irène · 적 한 마리 격리</small></th><td>1/1</td><td>1</td><td>0</td></tr><tr><th scope="row">불해왕<small>Okeanos · 단일 쿨밀·광역 기절</small></th><td>0/1</td><td>1</td><td>0</td></tr></tbody></table></details><details><summary>빛암 포함 · 두 자리 조합 11종</summary><table class="research-table partner-table"><thead><tr><th scope="col">두 자리 조합</th><th scope="col">승/판</th><th scope="col">선수</th><th scope="col">밴</th></tr></thead><tbody><tr><th scope="row">물스트라이커<small>Moore / RYU</small> + 암인형술사<small>Zenisek</small></th><td>4/4</td><td>1</td><td>2</td></tr><tr><th scope="row">암드루이드<small>Pater</small> + 불테츠야<small>Tetsuya / Megumi Fushiguro</small></th><td>1/1</td><td>1</td><td>0</td></tr><tr><th scope="row">빛오라클<small>Laima</small> + 물팔라딘<small>Josephine</small></th><td>1/1</td><td>1</td><td>1</td></tr><tr><th scope="row">빛오라클<small>Laima</small> + 물드래곤나이트<small>Chow</small></th><td>0/1</td><td>1</td><td>1</td></tr><tr><th scope="row">빛늑대인간 2각<small>Eshir 2A</small> + 불요정왕<small>Daphnis</small></th><td>0/1</td><td>1</td><td>0</td></tr><tr><th scope="row">암오라클<small>Giana</small> + 물팔라딘<small>Josephine</small></th><td>1/1</td><td>1</td><td>0</td></tr><tr><th scope="row">불뱀파이어(불뱀)<small>Verdehile</small> + 암요정왕<small>Nyx</small></th><td>0/1</td><td>1</td><td>0</td></tr><tr><th scope="row">빛오컬트<small>Lora</small> + 불엘더혼<small>Elder Horn / Legolas</small></th><td>0/1</td><td>1</td><td>0</td></tr><tr><th scope="row">암닌자<small>Han</small> + 암오라클<small>Giana</small></th><td>0/1</td><td>1</td><td>1</td></tr><tr><th scope="row">암오라클<small>Giana</small> + 물데빌 메이든<small>Irène</small></th><td>1/1</td><td>1</td><td>0</td></tr><tr><th scope="row">암오라클<small>Giana</small> + 불해왕<small>Okeanos</small></th><td>0/1</td><td>1</td><td>0</td></tr></tbody></table></details></div>
+</section>
+<section class="research-panel" id="light-dark">
+<h2>빛암 없이 이긴 경기가 있나?</h2>
+<table class="research-table"><thead><tr><th scope="col">수면 코어를 고른 아군</th><th scope="col">승/경기</th><th scope="col">승률</th><th scope="col">선수</th></tr></thead><tbody><tr><th scope="row">3속성만 픽</th><td>67/133</td><td>50.4%</td><td>21명</td></tr><tr><th scope="row">빛암도 픽</th><td>8/14</td><td>57.1%</td><td>10명</td></tr></tbody></table>
+<p>아군 5픽이 전부 3속성이고 <strong>상대 빛암이 밴을 통과한 경우는 54승/107판(50.5%)</strong>였어. 이때도 이긴 사례가 있어. 한 선수가 3속성 133판 중 20판을 썼어.</p>
+<details><summary>상대 빛암과 아군 밴별 성적</summary><table class="research-table"><thead><tr><th scope="col">아군 3속성</th><th scope="col">승/경기</th></tr></thead><tbody><tr><th scope="row">상대 빛암 출전</th><td>54승/107판</td></tr><tr><th scope="row">상대 빛암 전부 밴</th><td>1승/3판</td></tr><tr><th scope="row">상대도 3속성만 픽</th><td>12승/23판</td></tr><tr><th scope="row">물쌍천사 밴</th><td>10승/19판</td></tr><tr><th scope="row">풍요정왕 밴</th><td>9승/24판</td></tr><tr><th scope="row">풍사막여왕 밴</th><td>25승/48판</td></tr><tr><th scope="row">코어 셋 모두 생존</th><td>23승/42판</td></tr></tbody></table></details>
+</section>
+<section class="research-panel" id="research-match">
+<h2>빨별 3속성 팀의 실제 밴픽</h2>
+<p class="research-meta">2026-11-28 10:24 사이트 표시 · 아군 G1 / 상대 G1</p><ol class="research-match-list"><li><span>상대 1픽</span><b>풍오라클</b></li><li><span>아군 2·3픽</span><b>물쌍천사 · 불아크</b></li><li><span>상대 4·5픽</span><b>라쿠니(불하르그) · 암하프술사</b></li><li><span>아군 6·7픽</span><b>풍사막여왕 · 풍요정왕</b></li><li><span>상대 8·9픽</span><b>불원숭이 · 풍푸딩 공주</b></li><li><span>아군 10픽</span><b>불뱀</b></li></ol>
+<p>아군이 자른 몹은 라쿠니(불하르그), 상대가 자른 몹은 풍사막여왕. 결과는 아군 승리야. 리플레이 목록에서 실제 반격 발동이나 전투 중 행동 순서는 확인할 수 없어.</p>
+</section>
+<section class="research-panel research-wide" id="research-comparison">
+<h2>물신수와 풍오공 중 누구부터?</h2>
+<p data-opinion-anchor="#research-woosa-advice" data-opinion-context="요사 연구 · 새 조합 연구 · 물신수와 풍오공 중 누구부터?" data-opinion-key="yosa-elemental-research-387b1ed3b3c86db2" data-research-advice="" id="research-woosa-advice">물신수는 호위할 딜러와 함께 쓰는 쪽을 먼저 시험해. 빨별 전체에서 물신수와 풍오공의 승률 차이는 0.2%p야. 둘을 비교하면 선픽 성적은 물신수가, 2·3픽 성적은 풍오공이 높았어. 이 차이가 상대와 룬 조건까지 같을 때의 우위를 보장하진 않아. 둘을 같이 고른 팀은 아래 790판에서 한 번도 없었어.</p>
+<table class="research-table"><thead><tr><th scope="col">패치 후 Guardian (All)</th><th scope="col">전체 승률<small>픽 수 · 밴율</small></th><th scope="col">선픽 승률<small>밴 통과</small></th><th scope="col">2·3픽 승률<small>밴 통과</small></th></tr></thead><tbody>
+<tr><th scope="row">물신수 · 찬드라</th><td>50.4%<small>1,570 · 9.9%</small></td><td>50.9%<small>582판</small></td><td>51.2%<small>527판</small></td></tr>
+<tr><th scope="row">풍오공 · 손행자</th><td>50.2%<small>3,525 · 10.5%</small></td><td>48.8%<small>764판</small></td><td>52.5%<small>1,176판</small></td></tr>
+</tbody></table>
+<p class="research-links"><a href="https://lucksack.gg/ko/monster/chandra/stats/pickphase?season=39&amp;rank=102&amp;patch=14">물신수 픽 단계</a> · <a href="https://lucksack.gg/ko/monster/xing-zhe/stats/pickphase?season=39&amp;rank=102&amp;patch=14">풍오공 픽 단계</a></p>
+<h3 id="research-alternatives">아군 다섯 장이 모두 물·불·풍이면</h3>
+<table class="research-table"><thead><tr><th scope="col">함께 뽑은 몹</th><th scope="col">승/경기</th><th scope="col">승률</th><th scope="col">선수</th></tr></thead><tbody><tr><th scope="row">물신수</th><td>15/25</td><td>60.0%</td><td>3명</td></tr><tr><th scope="row">물신수 · 풍슬레이어</th><td>14/24</td><td>58.3%</td><td>2명</td></tr><tr><th scope="row">풍오공</th><td>25/51</td><td>49.0%</td><td>21명</td></tr><tr><th scope="row">풍오공 · 물선인</th><td>8/16</td><td>50.0%</td><td>9명</td></tr><tr><th scope="row">물쌍천사 · 풍요정왕 · 풍사막여왕</th><td>6/13</td><td>46.2%</td><td>4명</td></tr><tr><th scope="row">풍오라클 · 불해왕</th><td>9/12</td><td>75.0%</td><td>7명</td></tr><tr><th scope="row">물화백 · 물인드라</th><td>2/2</td><td>100.0%</td><td>2명</td></tr></tbody></table>
+<p data-opinion-anchor="#research-ban-advice" data-opinion-context="요사 연구 · 새 조합 연구 · 물신수와 풍오공 중 누구부터?" data-opinion-key="yosa-elemental-research-0086d0fc31ff41bb" data-research-advice="" id="research-ban-advice">물신수 25판 중 24판은 풍슬레이어(사가르)와 함께였고 그 24판을 쓴 선수는 2명이야. 호위와 쿨밀 뒤에도 상대를 잡을 딜러를 남겨. 풍오공을 쓸 때는 물선인과의 동반 성적도 보고, 해제와 단일 딜을 한꺼번에 상대에게 열어주지 마.</p>
+<p data-opinion-anchor="#research-haegang-advice" data-opinion-context="요사 연구 · 새 조합 연구 · 물신수와 풍오공 중 누구부터?" data-opinion-key="yosa-elemental-research-d046aefc29f076a9" data-research-advice="" id="research-haegang-advice">물화백·물인드라는 해제와 도발을 이어갈 때 검토해. 이 3속성 표본에서는 단 두 판이라 승률로 우선순위를 정하기 어려워.</p>
+<p data-opinion-anchor="#research-seara-advice" data-opinion-context="요사 연구 · 새 조합 연구 · 물신수와 풍오공 중 누구부터?" data-opinion-key="yosa-elemental-research-d021ebed85d37bb7" data-research-advice="" id="research-seara-advice">속도와 해제 룬이 있다면 풍오라클·불해왕도 공격적인 후보야. 이 조합은 3속성 팀에서 9승/12판, 7명이 썼어. 네 룬으로 정화 전에 폭탄을 연결할 수 있는지 먼저 확인해.</p>
+<p class="research-meta">SWLens 전 서버 시즌 39 공개 리플레이 · 뉴질랜드 11월 29일 07:00–12:00(종료 시각 제외). 양쪽 G1–G3인 790경기, 선수 243명. 1,580개 팀 중 5픽 전부 3속성이었던 팀은 282회, 68명, 132승(46.8%). 같은 팀이 여러 조합에 해당할 수 있어.</p>
+</section>
+<section class="research-panel" id="research-verde">
+<h2>불뱀은 왜 반격을 안 하지?</h2>
+<p data-opinion-anchor="#research-verde-advice" data-opinion-context="요사 연구 · 새 조합 연구 · 불뱀은 왜 반격을 안 하지?" data-opinion-key="yosa-elemental-research-63ea727f630dd9c8" data-research-advice="" id="research-verde-advice"><strong>불뱀(베르데하일)의 패시브는 치명타 한 번에 아군 전체 게이지 20% 증가야.</strong> 반격은 룬에서 와. 반격 룬 2개가 한 세트고, 반격 가능한 공격에 직접 맞았을 때 1세트 15%, 2세트 30%, 3세트 45%야. 3반격이어도 한 번 맞고 그대로 있을 확률이 55%야.</p>
+<p>첫 스킬은 두 번 때려. 반격이 나가도 두 타격이 모두 치명타여야 게이지가 40% 차. 네가 그 판에서 착용한 룬과 피격 상황은 확인되지 않았어.</p>
+<p>빨별 불뱀은 패치 후 1,317픽, 승률 52.2%, 밴율 23.9%였어. 룬 표에서 3반격의 <strong>채용률 58.4%</strong>는 그 세팅을 고른 비중이야. 2반격·의지는 18.8%였어.</p>
+<p class="research-links"><a href="https://sw.com2us.com/ko/skyarena/game">컴투스 룬 가이드</a> · <a href="https://swarfarm.com/bestiary/14702-fire-vampire-verdehile/">불뱀 스킬</a> · <a href="https://lucksack.gg/ko/monster/verdehile/stats/runes?season=39&amp;rank=102&amp;patch=14">빨별 룬 표</a></p>
+</section>
+<section class="research-panel research-wide" id="research-method"><h2>집계 범위</h2>
+<p>룬 비중·선픽 단계·트리오 동반픽은 Lucksack의 시즌 39 ‘Guardian (All) · 밸패 후’ 집계를 썼어. G3가 이미 들어 있어. ‘픽 단계’는 해당 몹이 밴을 통과한 경기, ‘반격 룬 채용률’은 사이트의 룬 표 기준이야.</p>
+<p>3속성 수면 코어와 동료는 RTA Analytics의 사이트 표시일 11월 28일, 세 몹 동시 선택으로 조회해 경기 카드에도 11월 28일이 찍힌 190경기(연속 19쪽 · 사이트 표시 00:05–13:27) 중 양쪽 등급이 G1–G3인 147경기야. 다른 조합과 비교한 SWLens 790판도 양쪽 등급과 10개 픽·양측 밴·승패를 확인했어. 두 사이트의 경기 수는 따로 집계했어.</p>
+<p class="research-links"><a href="https://rta.taild40694.ts.net/replays?monster_id=29111&amp;monster_id=21113&amp;monster_id=20513&amp;season=39&amp;rank=4001&amp;rank=4002&amp;rank=4003&amp;start_date=2026-11-28&amp;end_date=2026-11-28">RTA Analytics 수면 코어 리플레이</a> · <a href="https://www.swlens.io/webapp/rta-lens?page=battles">SWLens 전 서버 리플레이</a> · <a href="https://lucksack.gg/ko/meta-dashboard?season=39&amp;rank=102&amp;patch=14">Lucksack 빨별 대시보드</a></p>
+</section>
+</div>
+</div>
+<section data-yosa-view="main" id="loss-feedback"><h2>경기 복기</h2><div class="yosa-empty"><h3>아직 요사덱 경기 기록이 없어</h3><p>경기 데이터가 생기면 여기에 복기를 모을게.</p></div></section><section data-yosa-view="roster" id="yosa-roster"><h2>요사덱 준비 몬스터</h2><p>요사덱에 룬을 줄 준비 목록이야. 현재 룬 완성 여부는 미확인.</p><div class="yosa-roster"><article class="yosa-unit"><img alt="" data-research-monster="29111" height="48" src="assets/portraits/f3a4b4a0b8f9c101a6462696e9f201a52b15584d0479ff2f6fc90c51d1b68adf.png" width="48"/><h3>물쌍천사</h3><small>핵심 · 새 룬 준비</small><p>선픽 시작과 속리더. 후픽에서는 풍요정왕과 함께 확보.</p></article><article class="yosa-unit"><img alt="" data-research-monster="21113" height="48" src="assets/portraits/2f2552647d32c117c88f7b3c4e551e1ddee2743b0dab2170bab1ab93bc2e8e5d.png" width="48"/><h3>풍요정왕</h3><small>핵심 · 새 룬 준비</small><p>정화기 쿨밀과 아군 스킬 재사용.</p></article><article class="yosa-unit"><img alt="" data-research-monster="20513" height="48" src="assets/portraits/ff7d5566669e487d3320070ad4f64525c9f9b6ba4e5a2b75921a08e9518dd3df.png" width="48"/><h3>풍사막여왕</h3><small>핵심 · 새 룬 준비</small><p>광역 수면과 제어. 상대 정화·면역과 선점 여부를 확인.</p></article><article class="yosa-unit"><img alt="" data-research-monster="24511" height="48" src="assets/portraits/885a1dc2499a9132c52c84700fb88bb84c883bb1ec5001f0d92eb6682b2fca81.png" width="48"/><h3>물류</h3><small>후속 · 기존 격노 세팅</small><p>수면 전에 광역 해제. 턴 순서를 맞출 수 있는지 확인.</p></article><article class="yosa-unit"><img alt="" data-research-monster="19712" height="48" src="assets/portraits/75b46aea37ce23d3b54e731bbe7d1f6500287aba09fa4ca66fc6cc1d5763546f.png" width="48"/><h3>불해왕</h3><small>후속 · 룬 확인</small><p>정화기 쿨밀과 제어. 수면 전에 광역 공격.</p></article><article class="yosa-unit"><img alt="" data-research-monster="16811" height="48" src="assets/portraits/96299e32edec6c9d408f1969bd797f6eb08854e298955165c249e9e40159637d.png" width="48"/><h3>물오공</h3><small>후속 · 룬 확인</small><p>수면 밴 뒤에도 표적 하나를 잡을 단일 딜.</p></article><article class="yosa-unit"><img alt="" data-research-monster="14712" height="48" src="assets/portraits/a1c435ee90e89139c41b15c72cb5eaa2e89501ede687afbfd04295d49f450db9.png" width="48"/><h3>불뱀</h3><small>상대별 · 룬 확인</small><p>치명타로 아군 게이지 증가. 반격 여부는 룬과 피격 조건을 확인.</p></article></div></section><section data-yosa-view="first-picks" id="yosa-first-picks"><h2>상대 선픽 대응 · 요사 연구</h2><p>11월 29일 패치 후 빨별 선픽 TOP 15의 핵심 선점 여부를 확인해. 상대별 요사덱 완성 조합과 조건부 승률은 미확인이야.</p><div class="reply-grid"><details class="reply-card" id="yosa-enemy-15713"><summary><img alt="" data-research-monster="15713" height="46" src="assets/portraits/5a131ef6a13eae42eb3fc60c5e0b56bd1c44c5b3ceac1287d25a69302e070672.png" width="46"/><span><small>상대 선픽 1위</small><strong>풍오라클</strong></span></summary><div class="reply-plan"><p data-opinion-anchor="#yosa-enemy-15713-call" data-opinion-context="요사 연구 · 새 조합 연구 · 상대 선픽 대응 · 요사 연구" data-opinion-key="yosa-elemental-research-95b302bc13a4ec4a" data-research-advice="" id="yosa-enemy-15713-call">물쌍천사·풍요정왕이 모두 남아 있어. 상대 수면 대응과 내 룬을 확인한 뒤 내 2·3픽으로 함께 확보하는 흐름을 봐.</p><a href="#my-replies">내 후픽 기본 흐름</a><a href="#research-partners">동료 조합과 밴 기록</a></div></details><details class="reply-card" id="yosa-enemy-13812"><summary><img alt="" data-research-monster="13812" height="46" src="assets/portraits/c14b54e3506110f4b957f5b0cbfe476a1038812e728fdc10564030e055cf9acd.png" width="46"/><span><small>상대 선픽 2위</small><strong>불발키리</strong></span></summary><div class="reply-plan"><p data-opinion-anchor="#yosa-enemy-13812-call" data-opinion-context="요사 연구 · 새 조합 연구 · 상대 선픽 대응 · 요사 연구" data-opinion-key="yosa-elemental-research-b795de95e54b1c69" data-research-advice="" id="yosa-enemy-13812-call">물쌍천사·풍요정왕이 모두 남아 있어. 상대 수면 대응과 내 룬을 확인한 뒤 내 2·3픽으로 함께 확보하는 흐름을 봐.</p><a href="#my-replies">내 후픽 기본 흐름</a><a href="#research-partners">동료 조합과 밴 기록</a></div></details><details class="reply-card" id="yosa-enemy-30713"><summary><img alt="" data-research-monster="30713" height="46" src="assets/portraits/1212f95ec5f607abc9ec67dbfc1608ca4fbfcbcb39e061bc5ddb434bb341bd30.png" width="46"/><span><small>상대 선픽 3위</small><strong>풍드라칸 전사</strong></span></summary><div class="reply-plan"><p data-opinion-anchor="#yosa-enemy-30713-call" data-opinion-context="요사 연구 · 새 조합 연구 · 상대 선픽 대응 · 요사 연구" data-opinion-key="yosa-elemental-research-f624f8d88164829c" data-research-advice="" id="yosa-enemy-30713-call">물쌍천사·풍요정왕이 모두 남아 있어. 상대 수면 대응과 내 룬을 확인한 뒤 내 2·3픽으로 함께 확보하는 흐름을 봐.</p><a href="#my-replies">내 후픽 기본 흐름</a><a href="#research-partners">동료 조합과 밴 기록</a></div></details><details class="reply-card" id="yosa-enemy-25313"><summary><img alt="" data-research-monster="25313" height="46" src="assets/portraits/323631ef8ebb95206bed6e61ac2d6aee86b85cde327e243e06828facba741f87.png" width="46"/><span><small>상대 선픽 4위</small><strong>풍스카이서퍼</strong></span></summary><div class="reply-plan"><p data-opinion-anchor="#yosa-enemy-25313-call" data-opinion-context="요사 연구 · 새 조합 연구 · 상대 선픽 대응 · 요사 연구" data-opinion-key="yosa-elemental-research-7cf977f6395816fd" data-research-advice="" id="yosa-enemy-25313-call">물쌍천사·풍요정왕이 모두 남아 있어. 상대 수면 대응과 내 룬을 확인한 뒤 내 2·3픽으로 함께 확보하는 흐름을 봐.</p><a href="#my-replies">내 후픽 기본 흐름</a><a href="#research-partners">동료 조합과 밴 기록</a></div></details><details class="reply-card" id="yosa-enemy-21415"><summary><img alt="" data-research-monster="21415" height="46" src="assets/portraits/6f66e777cee5fff390b6148a2b2423f935a2fcd4ca34b4d065d65ad6e172b3d8.png" width="46"/><span><small>상대 선픽 5위</small><strong>암하프술사</strong></span></summary><div class="reply-plan"><p data-opinion-anchor="#yosa-enemy-21415-call" data-opinion-context="요사 연구 · 새 조합 연구 · 상대 선픽 대응 · 요사 연구" data-opinion-key="yosa-elemental-research-266df95c59ff598d" data-research-advice="" id="yosa-enemy-21415-call">물쌍천사·풍요정왕이 모두 남아 있어. 상대 수면 대응과 내 룬을 확인한 뒤 내 2·3픽으로 함께 확보하는 흐름을 봐.</p><a href="#my-replies">내 후픽 기본 흐름</a><a href="#research-partners">동료 조합과 밴 기록</a></div></details><details class="reply-card" id="yosa-enemy-16813"><summary><img alt="" data-research-monster="16813" height="46" src="assets/portraits/ba7cf6ea06751971644aab3e0492934cf614c23d9967f8aa4ee0c3cfb836fa50.png" width="46"/><span><small>상대 선픽 6위</small><strong>풍오공</strong></span></summary><div class="reply-plan"><p data-opinion-anchor="#yosa-enemy-16813-call" data-opinion-context="요사 연구 · 새 조합 연구 · 상대 선픽 대응 · 요사 연구" data-opinion-key="yosa-elemental-research-3824da330ec23f45" data-research-advice="" id="yosa-enemy-16813-call">물쌍천사·풍요정왕이 모두 남아 있어. 상대 수면 대응과 내 룬을 확인한 뒤 내 2·3픽으로 함께 확보하는 흐름을 봐.</p><a href="#my-replies">내 후픽 기본 흐름</a><a href="#research-partners">동료 조합과 밴 기록</a></div></details><details class="reply-card" id="yosa-enemy-23711"><summary><img alt="" data-research-monster="23711" height="46" src="assets/portraits/9e37feaa08d4c7fdbe9453ee1f8d1e08f97edbff0bbefbde299f21123aec2094.png" width="46"/><span><small>상대 선픽 7위</small><strong>물화백</strong></span></summary><div class="reply-plan"><p data-opinion-anchor="#yosa-enemy-23711-call" data-opinion-context="요사 연구 · 새 조합 연구 · 상대 선픽 대응 · 요사 연구" data-opinion-key="yosa-elemental-research-572ac011f65f45df" data-research-advice="" id="yosa-enemy-23711-call">물쌍천사·풍요정왕이 모두 남아 있어. 상대 수면 대응과 내 룬을 확인한 뒤 내 2·3픽으로 함께 확보하는 흐름을 봐.</p><a href="#my-replies">내 후픽 기본 흐름</a><a href="#research-partners">동료 조합과 밴 기록</a></div></details><details class="reply-card" id="yosa-enemy-31315"><summary><img alt="" data-research-monster="31315" height="46" src="assets/portraits/3c21486af9b17c5b4fe716c9435240d0fe39d6c9e46387d4592c1b759cc7bb59.png" width="46"/><span><small>상대 선픽 8위</small><strong>암사령 공주</strong></span></summary><div class="reply-plan"><p data-opinion-anchor="#yosa-enemy-31315-call" data-opinion-context="요사 연구 · 새 조합 연구 · 상대 선픽 대응 · 요사 연구" data-opinion-key="yosa-elemental-research-5e78cc1350593fce" data-research-advice="" id="yosa-enemy-31315-call">물쌍천사·풍요정왕이 모두 남아 있어. 상대 수면 대응과 내 룬을 확인한 뒤 내 2·3픽으로 함께 확보하는 흐름을 봐.</p><a href="#my-replies">내 후픽 기본 흐름</a><a href="#research-partners">동료 조합과 밴 기록</a></div></details><details class="reply-card" id="yosa-enemy-17411"><summary><img alt="" data-research-monster="17411" height="46" src="assets/portraits/84c2f83d9dba0b0f862703de6555f7ddeb323153ae78c0f17f566d97246b4f85.png" width="46"/><span><small>상대 선픽 9위</small><strong>물신수승</strong></span></summary><div class="reply-plan"><p data-opinion-anchor="#yosa-enemy-17411-call" data-opinion-context="요사 연구 · 새 조합 연구 · 상대 선픽 대응 · 요사 연구" data-opinion-key="yosa-elemental-research-3e8a2cce47b4bce1" data-research-advice="" id="yosa-enemy-17411-call">물쌍천사·풍요정왕이 모두 남아 있어. 상대 수면 대응과 내 룬을 확인한 뒤 내 2·3픽으로 함께 확보하는 흐름을 봐.</p><a href="#my-replies">내 후픽 기본 흐름</a><a href="#research-partners">동료 조합과 밴 기록</a></div></details><details class="reply-card" id="yosa-enemy-29111"><summary><img alt="" data-research-monster="29111" height="46" src="assets/portraits/f3a4b4a0b8f9c101a6462696e9f201a52b15584d0479ff2f6fc90c51d1b68adf.png" width="46"/><span><small>상대 선픽 10위</small><strong>물쌍둥이 천사</strong></span></summary><div class="reply-plan"><p data-opinion-anchor="#yosa-enemy-29111-call" data-opinion-context="요사 연구 · 새 조합 연구 · 상대 선픽 대응 · 요사 연구" data-opinion-key="yosa-elemental-research-b0306dba8877d2a6" data-research-advice="" id="yosa-enemy-29111-call">상대가 물쌍둥이 천사을 먼저 확보했어. 이 몹을 내 조합에 넣을 수 없어. 남은 핵심과 해제·단일 딜로 전환하는 구체 대응은 추가 검증이 필요해.</p><a href="#my-replies">내 후픽 기본 흐름</a><a href="#research-partners">동료 조합과 밴 기록</a></div></details><details class="reply-card" id="yosa-enemy-18611"><summary><img alt="" data-research-monster="18611" height="46" src="assets/portraits/04d7c1cdc411349dfd0a54c0053380bef9ff3a9f5c4db38308c319cb8f82c25c.png" width="46"/><span><small>상대 선픽 11위</small><strong>물선인</strong></span></summary><div class="reply-plan"><p data-opinion-anchor="#yosa-enemy-18611-call" data-opinion-context="요사 연구 · 새 조합 연구 · 상대 선픽 대응 · 요사 연구" data-opinion-key="yosa-elemental-research-f6c50e18fd258331" data-research-advice="" id="yosa-enemy-18611-call">물쌍천사·풍요정왕이 모두 남아 있어. 상대 수면 대응과 내 룬을 확인한 뒤 내 2·3픽으로 함께 확보하는 흐름을 봐.</p><a href="#my-replies">내 후픽 기본 흐름</a><a href="#research-partners">동료 조합과 밴 기록</a></div></details><details class="reply-card" id="yosa-enemy-15714"><summary><img alt="" data-research-monster="15714" height="46" src="assets/portraits/9867f5f8a8ea6958a28b37ef1b2f0a912edcba6f804af80648d595da322dbe6f.png" width="46"/><span><small>상대 선픽 12위</small><strong>빛오라클</strong></span></summary><div class="reply-plan"><p data-opinion-anchor="#yosa-enemy-15714-call" data-opinion-context="요사 연구 · 새 조합 연구 · 상대 선픽 대응 · 요사 연구" data-opinion-key="yosa-elemental-research-25c77603ac59e637" data-research-advice="" id="yosa-enemy-15714-call">물쌍천사·풍요정왕이 모두 남아 있어. 상대 수면 대응과 내 룬을 확인한 뒤 내 2·3픽으로 함께 확보하는 흐름을 봐.</p><a href="#my-replies">내 후픽 기본 흐름</a><a href="#research-partners">동료 조합과 밴 기록</a></div></details><details class="reply-card" id="yosa-enemy-21115"><summary><img alt="" data-research-monster="21115" height="46" src="assets/portraits/3aec324bb4cba7294b43732047a421bbd102f0c02768953d1be6cb22cbf138c2.png" width="46"/><span><small>상대 선픽 13위</small><strong>암요정왕</strong></span></summary><div class="reply-plan"><p data-opinion-anchor="#yosa-enemy-21115-call" data-opinion-context="요사 연구 · 새 조합 연구 · 상대 선픽 대응 · 요사 연구" data-opinion-key="yosa-elemental-research-a2f36fb61e3d39fa" data-research-advice="" id="yosa-enemy-21115-call">물쌍천사·풍요정왕이 모두 남아 있어. 상대 수면 대응과 내 룬을 확인한 뒤 내 2·3픽으로 함께 확보하는 흐름을 봐.</p><a href="#my-replies">내 후픽 기본 흐름</a><a href="#research-partners">동료 조합과 밴 기록</a></div></details><details class="reply-card" id="yosa-enemy-24214"><summary><img alt="" data-research-monster="24714" height="46" src="assets/portraits/9d4762a213c4d551e8ee687444b4ec66deb10dfa2dc6d56e01d7f2ff9bfc9236.png" width="46"/><span><small>상대 선픽 14위</small><strong>빛바이슨</strong></span></summary><div class="reply-plan"><p data-opinion-anchor="#yosa-enemy-24214-call" data-opinion-context="요사 연구 · 새 조합 연구 · 상대 선픽 대응 · 요사 연구" data-opinion-key="yosa-elemental-research-6275827f271d0964" data-research-advice="" id="yosa-enemy-24214-call">물쌍천사·풍요정왕이 모두 남아 있어. 상대 수면 대응과 내 룬을 확인한 뒤 내 2·3픽으로 함께 확보하는 흐름을 봐.</p><a href="#my-replies">내 후픽 기본 흐름</a><a href="#research-partners">동료 조합과 밴 기록</a></div></details><details class="reply-card" id="yosa-enemy-27214"><summary><img alt="" data-research-monster="27214" height="46" src="assets/portraits/0ddc875b44d9ee39955e7c7c429392b7c3616ca6165a56057cd08ab71ecde0a0.png" width="46"/><span><small>상대 선픽 15위</small><strong>빛인형술사</strong></span></summary><div class="reply-plan"><p data-opinion-anchor="#yosa-enemy-27214-call" data-opinion-context="요사 연구 · 새 조합 연구 · 상대 선픽 대응 · 요사 연구" data-opinion-key="yosa-elemental-research-59f62c38c201726a" data-research-advice="" id="yosa-enemy-27214-call">물쌍천사·풍요정왕이 모두 남아 있어. 상대 수면 대응과 내 룬을 확인한 뒤 내 2·3픽으로 함께 확보하는 흐름을 봐.</p><a href="#my-replies">내 후픽 기본 흐름</a><a href="#research-partners">동료 조합과 밴 기록</a></div></details></div><p class="research-meta">순위 출처는 <a href="https://api.lucksack.gg/meta-dashboard/draft-position?season=39&amp;rank=102&amp;min_games=1&amp;patch=14">Lucksack 시즌 39 · 패치 후 Guardian (All) 선픽 횟수</a>야.</p></section><script>(() => {
+  const guide = document.getElementById('elemental-research');
+  const panels = [...guide.querySelectorAll(':scope > [data-yosa-view]')];
+  const tabs = [...guide.querySelectorAll('.draft-menu a')];
+  function reveal() {
+    const target = document.getElementById(location.hash.slice(1));
+    const active = panels.find(panel => panel.contains(target)) || document.getElementById('my-picks');
+    for (const panel of panels) panel.hidden = panel !== active;
+    for (const tab of tabs) {
+      if (tab.hash === '#' + active.id) tab.setAttribute('aria-current', 'page');
+      else tab.removeAttribute('aria-current');
+    }
+    if (!target || target === active) { guide.scrollIntoView({block:'start'}); return; }
+    for (let node = target; node && node !== active; node = node.parentElement) {
+      if (node.tagName === 'DETAILS') node.open = true;
+    }
+    target.scrollIntoView({block:'start'});
+  }
+  window.addEventListener('hashchange', reveal);
+  reveal();
+})();
+</script></main><script>(() => {
+  if (document.getElementById('opinion-dock')) return;
+  const prefix = 'rta-report-opinion-v1:';
+  const targets = '[data-opinion-key][data-opinion-context]';
+  const notes = new Map();
+  const inFile = location.protocol === 'file:';
+  let storageAvailable = true;
+  let active = null;
+  let returnToList = false;
+  let editing = false;
+
+  const dock = document.createElement('div');
+  dock.id = 'opinion-dock';
+  dock.innerHTML = '<div id="opinion-tip" hidden>의견을 남길 문장 옆의 ‘의견’ 버튼을 누르세요.</div>' +
+    '<div role="group" aria-label="리포트 의견"><button type="button" id="opinion-mode" aria-pressed="false">의견 달기</button>' +
+    '<button type="button" id="opinion-list-open">내 의견 · 0</button></div>';
+  const dialog = document.createElement('dialog');
+  dialog.id = 'opinion-dialog';
+  dialog.setAttribute('aria-labelledby', 'opinion-title');
+  dialog.innerHTML = '<div class="opinion-head"><h2 id="opinion-title"></h2><button type="button" id="opinion-close">닫기</button></div>' +
+    '<div id="opinion-editor"><p class="opinion-context" id="opinion-context"></p><blockquote id="opinion-quote"></blockquote>' +
+    '<label for="opinion-text">내 의견</label><textarea id="opinion-text" rows="4"></textarea>' +
+    '<div class="opinion-actions"><button type="button" id="opinion-save">저장</button><button type="button" id="opinion-delete">삭제</button></div></div>' +
+    '<div id="opinion-list"><p>문장에 단 의견을 모아 복사한 뒤 채팅에 한 번 붙여넣으세요.</p>' +
+    '<div class="opinion-actions"><button type="button" id="opinion-copy">프롬프트 복사</button></div>' +
+    '<div id="opinion-fallback" hidden><label for="opinion-manual">복사할 프롬프트</label><textarea readonly id="opinion-manual" rows="6"></textarea></div><ol id="opinion-entries"></ol></div>' +
+    '<p id="opinion-status" role="status"></p><p id="opinion-storage"></p>';
+  const spacer = document.createElement('div');
+  spacer.className = 'opinion-spacer';
+  spacer.setAttribute('aria-hidden', 'true');
+  document.body.append(spacer, dock, dialog);
+  const el = id => document.getElementById('opinion-' + id);
+
+  function readNote(value, key) {
+    try {
+      const n = JSON.parse(value);
+      if (n && n.key === key && ['quote', 'context', 'text'].every(k => typeof n[k] === 'string') && n.text.trim()) {
+        if (typeof n.source === 'string') n.source = n.source.replace('/first-picks.html#pick-', '/first-picks-2026-11-27.html#pick-');
+        return n;
+      }
+    } catch { /* Invalid stored entries are ignored individually. */ }
+    return null;
+  }
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k || !k.startsWith(prefix)) continue;
+      const key = k.slice(prefix.length);
+      if (key.startsWith('yosa-') !== (document.documentElement.dataset.rtaStrategy === 'yosa')) continue;
+      const n = readNote(localStorage.getItem(k), key);
+      if (n) notes.set(key, n);
+    }
+    const probe = prefix + 'storage-test';
+    localStorage.setItem(probe, '1');
+    localStorage.removeItem(probe);
+  } catch { storageAvailable = false; }
+
+  function storageMessage() {
+    el('storage').textContent = !storageAvailable ? '브라우저 저장을 사용할 수 없어요. 이 페이지를 떠나기 전에 프롬프트를 복사하세요.' :
+      inFile ? '이 파일의 의견은 이 브라우저에 자동 저장돼요. 여러 페이지의 의견을 모을 때는 공개 리포트를 이용하세요.' :
+      '입력한 의견은 지금 쓰는 브라우저에 자동 저장돼요.';
+  }
+  function updateCount() {
+    el('list-open').textContent = '내 의견';
+    el('list-open').dataset.count = String(notes.size);
+    el('list-open').setAttribute('aria-label', '내 의견 ' + notes.size + '개');
+    el('copy').disabled = !notes.size;
+  }
+  function writeNote(n) {
+    const keep = Boolean(n.text.trim());
+    const hadNote = notes.has(n.key);
+    if (keep) notes.set(n.key, n);
+    else notes.delete(n.key);
+    try {
+      if (keep) localStorage.setItem(prefix + n.key, JSON.stringify(n));
+      else localStorage.removeItem(prefix + n.key);
+      storageAvailable = true;
+    } catch { storageAvailable = false; }
+    storageMessage();
+    updateCount();
+    if (hadNote !== keep) reflectSaved(n.key);
+    if (active && active.key === n.key) el('delete').disabled = !keep;
+  }
+  function sortedNotes() {
+    return Array.from(notes.values()).sort((a, b) => a.created - b.created || a.key.localeCompare(b.key));
+  }
+  function renderList() {
+    const list = el('entries');
+    list.replaceChildren();
+    if (!notes.size) {
+      const empty = document.createElement('li');
+      empty.className = 'opinion-empty';
+      empty.textContent = '아직 작성한 의견이 없어요.';
+      const begin = document.createElement('button');
+      begin.type = 'button';
+      begin.textContent = '첫 의견 달기';
+      begin.addEventListener('click', () => {
+        dialog.close();
+        if (!editing) el('mode').click();
+      });
+      empty.append(begin);
+      list.append(empty);
+    }
+    for (const n of sortedNotes()) {
+      const item = document.createElement('li');
+      item.className = 'opinion-entry';
+      const context = document.createElement('strong');
+      context.textContent = n.context;
+      const quote = document.createElement('blockquote');
+      quote.textContent = n.quote;
+      const body = document.createElement('p');
+      body.textContent = n.text;
+      const edit = document.createElement('button');
+      edit.type = 'button';
+      edit.className = 'opinion-edit';
+      edit.textContent = '수정';
+      edit.addEventListener('click', () => openEditor(n, true));
+      const actions = document.createElement('div');
+      actions.className = 'opinion-entry-actions';
+      actions.append(edit);
+      if (typeof n.source === 'string' && /^https:\/\/andykimhunnyleo\.github\.io\/rta-review\/(?:index\.html|first-picks(?:-2026-11-27)?\.html|roster\.html|elemental-research\.html)?[?#]/.test(n.source)) {
+        const link = document.createElement('a');
+        link.href = n.source;
+        link.textContent = '원문 보기';
+        link.addEventListener('click', () => dialog.close());
+        actions.append(link);
+      }
+      item.append(context, quote, body, actions);
+      list.append(item);
+    }
+  }
+  function switchPanel(editor) {
+    el('editor').hidden = !editor;
+    el('list').hidden = editor;
+    el('fallback').hidden = true;
+    el('status').textContent = '';
+    if (editor) el('editor').append(el('status'), el('storage'));
+    else el('entries').before(el('status'), el('storage'));
+    el('title').textContent = editor ? '문장에 의견 달기' : '내 의견 모음';
+    storageMessage();
+    if (!dialog.open) dialog.showModal();
+    dialog.scrollTop = 0;
+  }
+  function openList() {
+    active = null;
+    renderList();
+    switchPanel(false);
+    el('close').focus();
+  }
+  function openEditor(n, fromList) {
+    active = { ...n };
+    returnToList = fromList;
+    el('context').textContent = n.context;
+    el('quote').textContent = n.quote;
+    el('text').value = n.text;
+    el('delete').disabled = !notes.has(n.key);
+    switchPanel(true);
+    el('text').focus();
+  }
+  function finish() {
+    if (active && returnToList) openList();
+    else dialog.close();
+  }
+  function noteFor(target) {
+    const key = target.dataset.opinionKey;
+    if (notes.has(key)) return notes.get(key);
+    const copy = target.cloneNode(true);
+    copy.querySelectorAll('.opinion-inline, input, select, textarea, script, style, [hidden]').forEach(node => node.remove());
+    copy.querySelectorAll('div, p, li, br').forEach(node => node.after(' '));
+    const quote = target.dataset.opinionQuote || copy.textContent.replace(/\s+/g, ' ').trim();
+    const page = ['yosa.html', 'first-picks.html', 'first-picks-2026-11-27.html', 'roster.html', 'elemental-research.html'].find(path => location.pathname.endsWith('/' + path)) || '';
+    const anchor = target.dataset.opinionAnchor || '';
+    const source = 'https://andykimhunnyleo.github.io/rta-review/' + page + (/^[?#]/.test(anchor) ? anchor : '');
+    return {key, context: target.dataset.opinionContext, quote, source, text: '', created: Date.now()};
+  }
+  function labelButton(btn, target) {
+    const saved = notes.has(target.dataset.opinionKey);
+    const action = saved ? '의견 수정' : '의견 달기';
+    btn.textContent = saved ? action : '의견';
+    btn.classList.toggle('opinion-has-note', saved);
+    btn.setAttribute('aria-label', target.dataset.opinionContext + '에 ' + action);
+  }
+  function reflectSaved(key) {
+    const matching = key == null ? targets : '[data-opinion-key="' + CSS.escape(key) + '"]';
+    for (const target of document.querySelectorAll(matching)) {
+      const btn = target.querySelector(':scope > .opinion-inline');
+      if (btn) labelButton(btn, target);
+    }
+  }
+  function addButton(target) {
+    if (target.querySelector(':scope > .opinion-inline')) return;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'opinion-inline';
+    labelButton(btn, target);
+    target.append(btn);
+  }
+  function setMode(enabled) {
+    editing = enabled;
+    document.documentElement.classList.toggle('opinion-writing', enabled);
+    el('mode').setAttribute('aria-pressed', String(enabled));
+    el('tip').hidden = !enabled;
+    if (enabled) document.querySelectorAll(targets).forEach(addButton);
+  }
+  // These lookup panels replace their advice after the reader selects a different draft.
+  const observeResults = new MutationObserver(changes => {
+    if (!editing) return;
+    for (const change of changes) {
+      if (change.type === 'attributes' && change.target.matches(targets)) addButton(change.target);
+      for (const node of change.addedNodes) {
+        if (node.nodeType !== Node.ELEMENT_NODE || node.matches('.opinion-inline')) continue;
+        if (node.matches(targets)) addButton(node);
+        node.querySelectorAll(targets).forEach(addButton);
+      }
+    }
+  });
+  document.querySelectorAll('#opening-lookup, #opening-pairs-book').forEach(panel =>
+    observeResults.observe(panel, {childList:true, subtree:true, attributes:true, attributeFilter:['data-opinion-key', 'data-opinion-context']}));
+  document.addEventListener('click', event => {
+    const btn = event.target.closest('.opinion-inline');
+    if (!btn || !editing) return;
+    event.preventDefault();
+    event.stopPropagation();
+    openEditor(noteFor(btn.closest(targets)), false);
+  }, true);
+  el('mode').addEventListener('click', () => setMode(!editing));
+  el('list-open').addEventListener('click', openList);
+  el('close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('close', () => { active = null; });
+  el('text').addEventListener('input', () => {
+    if (active) {
+      active.text = el('text').value;
+      writeNote(active);
+    }
+  });
+  el('save').addEventListener('click', finish);
+  el('delete').addEventListener('click', () => {
+    if (!active || !window.confirm('이 의견을 삭제할까요?')) return;
+    writeNote({...active, text: ''});
+    finish();
+  });
+  function promptText() {
+    const intro = '아래 실레나 리포트 피드백에 단 내 의견을 항목별로 검토해 줘. 각 항목에서 기존 판단을 유지할지 수정할지, 그 이유와 다음에 할 선택을 알려줘.';
+    return [intro, ...sortedNotes().map((n, i) =>
+      (i + 1) + '. ' + n.context + '\n원래 피드백\n' + n.quote + '\n내 의견\n' + n.text.trim() + (n.source ? '\n리포트 ' + n.source : '')
+    )].join('\n\n');
+  }
+  el('copy').addEventListener('click', async () => {
+    if (!notes.size) return;
+    const prompt = promptText();
+    try {
+      await navigator.clipboard.writeText(prompt);
+      el('fallback').hidden = true;
+      el('status').textContent = '프롬프트를 복사했어요. 채팅에 붙여넣으세요.';
+    } catch {
+      el('fallback').hidden = false;
+      const manual = el('manual');
+      manual.value = prompt;
+      manual.focus();
+      manual.select();
+      el('status').textContent = '선택된 글을 직접 복사해서 채팅에 붙여넣으세요.';
+    }
+  });
+  window.addEventListener('storage', event => {
+    if (event.key !== null && !event.key.startsWith(prefix)) return;
+    if (event.key === null) {
+      notes.clear();
+      reflectSaved(null);
+    }
+    else {
+      const key = event.key.slice(prefix.length);
+      if (key.startsWith('yosa-') !== (document.documentElement.dataset.rtaStrategy === 'yosa')) return;
+      const n = readNote(event.newValue, key);
+      if (n) notes.set(key, n);
+      else notes.delete(key);
+      reflectSaved(key);
+    }
+    updateCount();
+    if (dialog.open && !active) {
+      renderList();
+      el('fallback').hidden = true;
+    }
+  });
+  updateCount();
+  storageMessage();
+})();
+</script><script>(() => {
+  const byId = id => document.getElementById(id);
+  const nav = byId('rta-app-nav');
+  const library = byId('app-library');
+  const opener = byId('app-library-open');
+  const mode = byId('opinion-mode');
+  const notes = byId('opinion-list-open');
+  const strategy = document.documentElement.dataset.rtaStrategy || 'existing';
+  byId('strategy-select')?.addEventListener('change', event => {
+    const view = nav.querySelector('a[aria-current=page]')?.dataset.appView || 'main';
+    const oldPages = {main: byId('strategy-existing-home').href, 'first-picks': 'first-picks.html',
+      roster: 'roster.html', 'my-picks': 'elemental-research.html#my-picks', 'elemental-research': 'elemental-research.html#pick-situations'};
+    const newAnchors = {main: 'loss-feedback', 'first-picks': 'yosa-first-picks', roster: 'yosa-roster',
+      'my-picks': 'my-picks', 'elemental-research': 'pick-situations'};
+    location.href = event.target.value === 'yosa' ? 'yosa.html#' + newAnchors[view] : oldPages[view];
+  });
+  if (!mode || !notes) return;
+  byId('app-mode-slot').append(mode);
+  byId('app-opinions-slot').append(notes);
+  const tip = byId('opinion-tip');
+  byId('rta-app-head').after(tip);
+  tip.classList.add('app-opinion-tip');
+  document.documentElement.classList.add('rta-shell-ready');
+  const topicLinks = [...nav.querySelectorAll('[data-archive-topic]')];
+  const primary = nav.querySelector('[data-app-view=main]');
+  // Returning through an app tab should take the reader back to the draft they left.
+  // Direct links, the library and the browser's back button keep their own destination.
+  const currentView = document.documentElement.dataset.rtaPage;
+  function rememberDraft() {
+    if (strategy === 'yosa') return;
+    let suffix;
+    if (currentView === 'first-picks') {
+      suffix = '#' + document.getElementById('opener-select').value;
+    } else if (currentView === 'main' && document.querySelector('#loss-feedback.topic-visible')) {
+      const cards = [...document.querySelectorAll('.loss-match[open]')];
+      const card = cards.find(c => c.classList.contains('is-selected')) || cards.reverse().find(c => c.getClientRects().length);
+      if (card) suffix = '?rta=' + encodeURIComponent(card.dataset.matchKey) + '#loss-match-detail';
+      else {
+        const filters = new URLSearchParams();
+        const day = byId('match-date')?.value;
+        const result = document.querySelector('[data-match-result][aria-pressed=true]')?.dataset.matchResult;
+        if (day) filters.set('day', day);
+        if (result && result !== 'all') filters.set('result', result);
+        suffix = (filters.size ? '?' + filters.toString() : '') + '#loss-feedback';
+      }
+    }
+    if (suffix) {
+      try { sessionStorage.setItem('rta-webapp-tab-' + currentView, suffix); } catch {}
+    }
+  }
+  function restoreTabLinks() {
+    if (strategy === 'yosa') return;
+    try {
+      for (const link of nav.querySelectorAll('a[data-app-view]')) {
+        const view = link.dataset.appView;
+        if (view === currentView) continue;
+        const saved = sessionStorage.getItem('rta-webapp-tab-' + view);
+        if (!saved || !/^(?:#pick-\d+|\?rta=[\w%.:-]+#loss-match-detail|(?:\?day=\d{4}-\d{2}-\d{2}(?:&result=(?:win|loss))?)?#loss-feedback)$/.test(saved)) continue;
+        link.setAttribute('href',link.getAttribute('href').split(/[?#]/)[0] + saved);
+      }
+    } catch {}
+  }
+  restoreTabLinks();
+  nav.addEventListener('click',rememberDraft,true);
+  window.addEventListener('pagehide',rememberDraft);
+  window.addEventListener('pageshow',restoreTabLinks);
+  function reflectLocation() {
+    if (strategy === 'yosa') {
+      const target = byId(location.hash.slice(1));
+      const panel = target?.closest('[data-yosa-view]');
+      const active = panel?.dataset.yosaView || 'my-picks';
+      for (const link of nav.querySelectorAll('[data-app-view]')) {
+        if (link.dataset.appView === active) link.setAttribute('aria-current','page');
+        else link.removeAttribute('aria-current');
+      }
+      return;
+    }
+    if (currentView === 'elemental-research') {
+      const target = byId(location.hash.slice(1));
+      const active = !target || target.closest('#my-picks, #my-replies') ? 'my-picks' : 'elemental-research';
+      for (const link of nav.querySelectorAll('[data-app-view]')) {
+        if (link.dataset.appView === active) link.setAttribute('aria-current','page');
+        else link.removeAttribute('aria-current');
+      }
+      return;
+    }
+    if (currentView !== 'main') return;
+    const topic = document.querySelector('#reader-bar .reader-tabs [aria-current=page]');
+    const archive = topic && topic.hash !== '#loss-feedback';
+    primary.toggleAttribute('data-in-archive', !!archive);
+    if (archive) primary.removeAttribute('aria-current');
+    else primary.setAttribute('aria-current','page');
+    for (const link of topicLinks) {
+      if (archive && topic.hash === link.hash) link.setAttribute('aria-current','location');
+      else link.removeAttribute('aria-current');
+    }
+  }
+  addEventListener('hashchange',reflectLocation);
+  reflectLocation();
+
+  const settings = [...library.querySelectorAll('[data-proxy]')];
+  function reflectSettings() {
+    for (const button of settings) {
+      const original = document.querySelector('[data-reader-' + button.dataset.proxy + ']');
+      button.setAttribute('aria-pressed', original.getAttribute('aria-pressed') || 'false');
+      button.textContent = original.textContent;
+    }
+  }
+  opener.addEventListener('click',()=>{reflectSettings();library.showModal();});
+  library.querySelector('.rta-close').addEventListener('click',()=>library.close());
+  library.addEventListener('click', event => {
+    const control = event.target.closest('[data-proxy]');
+    if (control) {
+      document.querySelector('[data-reader-' + control.dataset.proxy + ']').click();
+      reflectSettings(); reflectLocation();
+    }
+    if (event.target.closest('a')) library.close();
+  });
+  try { if (sessionStorage.getItem('rta-opinion-mode') === 'on' && mode.getAttribute('aria-pressed') !== 'true') mode.click(); } catch {}
+  mode.addEventListener('click', () => {
+    try { sessionStorage.setItem('rta-opinion-mode', mode.getAttribute('aria-pressed') === 'true' ? 'on' : 'off'); } catch {}
+  });
+
+  const viewport = window.visualViewport;
+  if (viewport) {
+    function fitSheet() {
+      if (viewport.scale !== 1) return;
+      const gap = Math.max(0, document.documentElement.clientHeight - viewport.height - viewport.offsetTop);
+      document.documentElement.style.setProperty('--app-visual-height', viewport.height + 'px');
+      document.documentElement.style.setProperty('--app-keyboard', gap + 'px');
+    }
+    viewport.addEventListener('resize',fitSheet);
+    viewport.addEventListener('scroll',fitSheet);
+    fitSheet();
+  }
+})();
+</script><script>(() => {
+  const firstPicks = document.getElementById('my-picks');
+  if (!firstPicks || document.documentElement.dataset.rtaStrategy === 'yosa') return;
+  const choices = [...firstPicks.querySelectorAll('[data-opening-choice]')];
+  const plans = choices.map(choice => document.getElementById(choice.getAttribute('aria-controls')));
+
+  function select(plan) {
+    for (const [index, item] of plans.entries()) {
+      item.hidden = item !== plan;
+      if (item === plan) choices[index].setAttribute('aria-current', 'true');
+      else choices[index].removeAttribute('aria-current');
+    }
+  }
+
+  function reveal(target) {
+    if (target === firstPicks) select(plans[0]);
+    const plan = target?.closest('.opener-plan');
+    if (plan) select(plan);
+  }
+
+  function revealLocation() {
+    reveal(location.hash ? document.getElementById(location.hash.slice(1)) : firstPicks);
+  }
+
+  select(plans[0]);
+  revealLocation();
+  firstPicks.addEventListener('rta-pick-reveal', event => reveal(event.target));
+  window.addEventListener('hashchange', revealLocation);
+  firstPicks.querySelector('.opener-choices').addEventListener('click', event => {
+    const choice = event.target.closest('[data-opening-choice]');
+    if (!choice || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    select(document.getElementById(choice.getAttribute('aria-controls')));
+    // Keep both portraits in reach while switching on a phone.
+    if (location.hash !== choice.hash) history.pushState(history.state, '', choice.hash);
+  });
+})();
+</script><script>(() => {
+  const panel = document.getElementById('my-replies');
+  if (!panel) return;
+  const tools = panel.querySelector('.reply-tools');
+  if (!tools) return;
+  const search = tools.querySelector('input');
+  const buttons = Array.from(tools.querySelectorAll('[data-reply-element]'));
+  const cards = Array.from(panel.querySelectorAll('.reply-card'));
+  const count = panel.querySelector('.reply-count');
+  const empty = panel.querySelector('.reply-empty');
+  const normalize = value => value.normalize('NFKC').toLowerCase().replace(/\s+/g, '');
+  let element = '전체';
+
+  function filter() {
+    const query = normalize(search.value);
+    let shown = 0;
+    for (const card of cards) {
+      card.hidden = (element !== '전체' && element !== card.dataset.element)
+        || !normalize(card.dataset.search).includes(query);
+      if (!card.hidden) shown++;
+    }
+    for (const button of buttons) {
+      button.setAttribute('aria-pressed', String(element === button.dataset.replyElement));
+    }
+    count.textContent = '상대 선픽 ' + shown + '마리' + (shown < cards.length ? ' / 전체 ' + cards.length + '마리' : '');
+    empty.hidden = shown > 0;
+  }
+
+  function reset() {
+    search.value = '';
+    element = '전체';
+    filter();
+  }
+
+  search.addEventListener('input', filter);
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      element = button.dataset.replyElement;
+      filter();
+    });
+  }
+  empty.querySelector('button').addEventListener('click', () => {
+    reset();
+    search.focus();
+  });
+  panel.addEventListener('rta-pick-reveal', event => {
+    const card = event.target.closest('.reply-card');
+    if (card) {
+      if (card.hidden) reset();
+      card.open = true;
+    }
+  });
+  filter();
+  tools.hidden = false;
+})();
+</script></body></html>

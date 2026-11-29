@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html data-rta-page="first-picks" lang="ko"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/><title>빨별 상대 선픽 대응표 · 시즌 39 TOP 15</title><style>:root{color-scheme:light;--ink:#182d28;--muted:#536a61;--green:#135844;--line:#d5dfd9;--paper:#fafbf7;--teal:#dcefe4;--warm:#fff2d5}
+<html data-rta-page="first-picks" data-rta-strategy="existing" lang="ko"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/><title>빨별 상대 선픽 대응표 · 시즌 39 TOP 15</title><style>:root{color-scheme:light;--ink:#182d28;--muted:#536a61;--green:#135844;--line:#d5dfd9;--paper:#fafbf7;--teal:#dcefe4;--warm:#fff2d5}
 *{box-sizing:border-box}
 html{font:16px/1.55 system-ui,-apple-system,sans-serif;background:var(--paper);color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
 body{margin:0}main{max-width:1120px;margin:auto;padding:0 clamp(15px,3.5vw,44px) 60px}
@@ -248,6 +248,25 @@ html.rta-shell-ready .app-opinion-tip[hidden] {display:none}
 #opinion-dialog .opinion-entry-actions a {display:inline-flex;align-items:center;min-height:44px;color:var(--app-green);font-size:14px}
 #opinion-dialog .opinion-empty button {display:block;margin:10px 0 0}
 @media(min-width:860px){#opinion-dialog .opinion-entry-actions {grid-column:2;grid-row:3}}
+
+.rta-strategy {display:flex;align-items:center;gap:8px;color:var(--app-muted);font-size:13px;font-weight:650}
+.rta-strategy select {min-height:44px;padding:6px 32px 6px 12px;border:1px solid var(--app-line);border-radius:9px;background:var(--app-paper);color:var(--app-ink);font:650 16px var(--app-font)}
+#rta-app-head > [hidden] {display:none!important}
+@media(max-width:859px){
+  :root[data-rta-page] {--app-bar:104px}
+  #rta-app-head {display:grid;grid-template-columns:1fr auto;padding-bottom:6px;gap:0 6px}
+  #rta-app-head .rta-strategy {grid-column:1/-1;grid-row:2}
+  #rta-app-head .rta-strategy select {flex:1}
+}
+.yosa-empty {padding:clamp(26px,5vw,60px);border:1px solid var(--app-line);border-radius:14px;background:var(--app-paper);margin-top:16px}
+#elemental-research [data-yosa-view][hidden] {display:none!important}
+.yosa-roster {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:16px}
+.yosa-unit {padding:16px;border:1px solid var(--app-line);border-radius:12px;background:var(--app-paper)}
+.yosa-unit img {float:left;width:48px;height:48px;border-radius:9px;margin:0 12px 8px 0}
+.yosa-unit h3 {margin:0}
+.yosa-unit p {clear:both;padding-top:8px}
+#elemental-research [data-yosa-view] > h2 {margin-bottom:12px}
+#elemental-research .draft-menu a[aria-current=page] {background:var(--app-ink);color:var(--app-paper)}
 </style><style>/* Shared reference panels. Existing game portraits supply the element colors. */
 html:is([data-rta-page="first-picks"],[data-rta-page="roster"]) main {
   --cp-ink:#122c26; --cp-muted:#4b6056; --cp-green:#00684e; --cp-lime:#d6f279; --cp-card:#fffef9; --cp-stroke:#d7dbd1;
@@ -419,6 +438,9 @@ html:is([data-rta-page="first-picks"],[data-rta-page="roster"]) main {
 }
 </style></head><body><div id="rta-app-head">
 <a aria-label="실레나 노트 경기 복기" class="rta-brand" href="index.html#loss-feedback"><img alt="" height="32" src="app-icons/arena-192.png" width="32"/><b>실레나 노트</b></a>
+<label class="rta-strategy"><span>전략</span><select aria-label="전략 선택" id="strategy-select"><option selected="" value="existing">기존 전략</option><option value="yosa">요사 연구</option></select></label>
+<a hidden="" href="index.html#loss-feedback" id="strategy-existing-home">기존 전략</a>
+<noscript><a href="index.html#loss-feedback">기존 전략</a> · <a href="yosa.html#my-picks">요사 연구</a></noscript>
 <div class="rta-actions"><span id="app-mode-slot"></span><button aria-controls="app-library" aria-haspopup="dialog" id="app-library-open" type="button"><i aria-hidden="true" class="rta-icon icon-library"></i><span>자료실</span></button></div>
 </div><nav aria-label="앱 메뉴" id="rta-app-nav"><a data-app-view="main" href="index.html#loss-feedback"><i aria-hidden="true" class="rta-icon icon-review"></i><span>경기 복기</span></a><a aria-current="page" data-app-view="first-picks" href="first-picks.html"><i aria-hidden="true" class="rta-icon icon-draft"></i><span>선픽 대응</span></a><a data-app-view="roster" href="roster.html"><i aria-hidden="true" class="rta-icon icon-roster"></i><span>내 몬스터</span></a><a data-app-view="my-picks" href="elemental-research.html#my-picks"><i aria-hidden="true" class="rta-icon icon-picks"></i><span>내 픽</span></a><a data-app-view="elemental-research" href="elemental-research.html#pick-situations"><i aria-hidden="true" class="rta-icon icon-research"></i><span>상황별 픽</span></a><span id="app-opinions-slot"></span>
 <div class="rta-archive-nav"><b>전략 자료</b><a href="spec-dictionary.html">몬스터 스펙 도감</a><a data-archive-topic="top" href="index.html#top">이전 전략</a><a data-archive-topic="counter-index" href="index.html#counter-index">이전 카운터</a><a data-archive-topic="rune-floors" href="index.html#rune-floors">룬·공속</a><a data-archive-topic="account-fit" href="index.html#account-fit">내 기록</a><a data-archive-topic="pool" href="index.html#pool">이전 몬스터 자료</a></div></nav><dialog aria-labelledby="app-library-title" id="app-library">
@@ -559,6 +581,7 @@ html:is([data-rta-page="first-picks"],[data-rta-page="roster"]) main {
       const k = localStorage.key(i);
       if (!k || !k.startsWith(prefix)) continue;
       const key = k.slice(prefix.length);
+      if (key.startsWith('yosa-') !== (document.documentElement.dataset.rtaStrategy === 'yosa')) continue;
       const n = readNote(localStorage.getItem(k), key);
       if (n) notes.set(key, n);
     }
@@ -680,7 +703,7 @@ html:is([data-rta-page="first-picks"],[data-rta-page="roster"]) main {
     copy.querySelectorAll('.opinion-inline, input, select, textarea, script, style, [hidden]').forEach(node => node.remove());
     copy.querySelectorAll('div, p, li, br').forEach(node => node.after(' '));
     const quote = target.dataset.opinionQuote || copy.textContent.replace(/\s+/g, ' ').trim();
-    const page = ['first-picks.html', 'first-picks-2026-11-27.html', 'roster.html', 'elemental-research.html'].find(path => location.pathname.endsWith('/' + path)) || '';
+    const page = ['yosa.html', 'first-picks.html', 'first-picks-2026-11-27.html', 'roster.html', 'elemental-research.html'].find(path => location.pathname.endsWith('/' + path)) || '';
     const anchor = target.dataset.opinionAnchor || '';
     const source = 'https://andykimhunnyleo.github.io/rta-review/' + page + (/^[?#]/.test(anchor) ? anchor : '');
     return {key, context: target.dataset.opinionContext, quote, source, text: '', created: Date.now()};
@@ -781,6 +804,7 @@ html:is([data-rta-page="first-picks"],[data-rta-page="roster"]) main {
     }
     else {
       const key = event.key.slice(prefix.length);
+      if (key.startsWith('yosa-') !== (document.documentElement.dataset.rtaStrategy === 'yosa')) return;
       const n = readNote(event.newValue, key);
       if (n) notes.set(key, n);
       else notes.delete(key);
@@ -925,6 +949,15 @@ html:is([data-rta-page="first-picks"],[data-rta-page="roster"]) main {
   const opener = byId('app-library-open');
   const mode = byId('opinion-mode');
   const notes = byId('opinion-list-open');
+  const strategy = document.documentElement.dataset.rtaStrategy || 'existing';
+  byId('strategy-select')?.addEventListener('change', event => {
+    const view = nav.querySelector('a[aria-current=page]')?.dataset.appView || 'main';
+    const oldPages = {main: byId('strategy-existing-home').href, 'first-picks': 'first-picks.html',
+      roster: 'roster.html', 'my-picks': 'elemental-research.html#my-picks', 'elemental-research': 'elemental-research.html#pick-situations'};
+    const newAnchors = {main: 'loss-feedback', 'first-picks': 'yosa-first-picks', roster: 'yosa-roster',
+      'my-picks': 'my-picks', 'elemental-research': 'pick-situations'};
+    location.href = event.target.value === 'yosa' ? 'yosa.html#' + newAnchors[view] : oldPages[view];
+  });
   if (!mode || !notes) return;
   byId('app-mode-slot').append(mode);
   byId('app-opinions-slot').append(notes);
@@ -938,6 +971,7 @@ html:is([data-rta-page="first-picks"],[data-rta-page="roster"]) main {
   // Direct links, the library and the browser's back button keep their own destination.
   const currentView = document.documentElement.dataset.rtaPage;
   function rememberDraft() {
+    if (strategy === 'yosa') return;
     let suffix;
     if (currentView === 'first-picks') {
       suffix = '#' + document.getElementById('opener-select').value;
@@ -959,6 +993,7 @@ html:is([data-rta-page="first-picks"],[data-rta-page="roster"]) main {
     }
   }
   function restoreTabLinks() {
+    if (strategy === 'yosa') return;
     try {
       for (const link of nav.querySelectorAll('a[data-app-view]')) {
         const view = link.dataset.appView;
@@ -974,6 +1009,16 @@ html:is([data-rta-page="first-picks"],[data-rta-page="roster"]) main {
   window.addEventListener('pagehide',rememberDraft);
   window.addEventListener('pageshow',restoreTabLinks);
   function reflectLocation() {
+    if (strategy === 'yosa') {
+      const target = byId(location.hash.slice(1));
+      const panel = target?.closest('[data-yosa-view]');
+      const active = panel?.dataset.yosaView || 'my-picks';
+      for (const link of nav.querySelectorAll('[data-app-view]')) {
+        if (link.dataset.appView === active) link.setAttribute('aria-current','page');
+        else link.removeAttribute('aria-current');
+      }
+      return;
+    }
     if (currentView === 'elemental-research') {
       const target = byId(location.hash.slice(1));
       const active = !target || target.closest('#my-picks, #my-replies') ? 'my-picks' : 'elemental-research';
