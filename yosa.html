@@ -183,6 +183,27 @@
 #yosa-roster .pool-library {margin-top:24px}
 #yosa-roster .pool-library > summary {font-weight:750;font-size:1.05rem}
 @media(min-width:1000px){#yosa-roster .rune-slots {grid-template-columns:repeat(2,minmax(0,1fr))}}
+#yosa-roster .rune-view-nav {display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+#yosa-roster .rune-view-nav a {display:flex;align-items:center;min-height:44px;padding:8px 12px;background:var(--app-paper);border:1px solid var(--app-line);border-radius:8px;font-size:14px;font-weight:700}
+#yosa-roster .set-order-grid {display:grid;gap:14px;margin:18px 0}
+#yosa-roster .set-order-card {min-width:0;border:1px solid var(--app-line);border-radius:12px;padding:14px}
+#yosa-roster .set-order-card h4 {font-size:1.1rem;margin-bottom:10px}
+#yosa-roster .set-order-card p {font-size:14px;margin-top:12px}
+#yosa-roster .set-order-table {width:100%;table-layout:fixed;border-collapse:collapse;font-size:14px}
+#yosa-roster .set-order-table caption {text-align:left;color:var(--app-muted);font-size:12px;margin:0 0 8px}
+#yosa-roster .set-order-table th,#yosa-roster .set-order-table td {text-align:left;vertical-align:top;padding:10px 5px;border-bottom:1px solid var(--app-line);overflow-wrap:anywhere}
+#yosa-roster .set-order-table th:first-child {width:26%}
+#yosa-roster .set-order-table th:nth-child(2) {width:36%}
+#yosa-roster .set-order-table .unit-tag {white-space:normal;display:flex;align-items:flex-start;flex-direction:column;gap:5px}
+#yosa-roster .set-order-note {padding:14px;background:var(--app-canvas);border-radius:8px;font-size:14px}
+#yosa-roster .combo-panel {margin-top:26px;padding-top:22px;border-top:1px solid var(--app-line)}
+#yosa-roster .combo-steps {list-style:none;padding:0;margin:14px 0;display:grid;gap:10px}
+#yosa-roster .combo-steps li {display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--app-line);min-width:0}
+#yosa-roster .combo-step-number {display:flex;flex:0 0 28px;align-items:center;justify-content:center;height:28px;background:var(--app-ink);color:var(--app-paper);border-radius:50%;font-weight:800}
+#yosa-roster .combo-steps h4 {margin:8px 0 6px;font-size:1rem}
+#yosa-roster .combo-steps p,#yosa-roster .combo-panel p {font-size:14px;margin-top:8px}
+#yosa-roster .combo-summary {padding:14px;border-left:3px solid var(--app-green);background:var(--app-canvas)}
+@media(min-width:1000px){#yosa-roster .set-order-grid {grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style><style>#opinion-dock, #opinion-dialog {font: 400 15px/1.55 system-ui,-apple-system,sans-serif; color:#18382f; text-align:left; word-break:keep-all; overflow-wrap:anywhere}
 #opinion-dock {position:fixed; right:max(.65rem,env(safe-area-inset-right)); bottom:max(.65rem,env(safe-area-inset-bottom)); z-index:12; max-width:calc(100vw - 1.3rem)}
 #opinion-dock [role=group] {display:flex; justify-content:flex-end; gap:.3rem}
@@ -618,7 +639,48 @@ html.rta-shell-ready .app-opinion-tip[hidden] {display:none}
 </div>
 </div>
 <section data-yosa-view="main" id="loss-feedback"><h2>경기 복기</h2><div class="yosa-empty"><h3>아직 요사덱 경기 기록이 없어</h3><p>경기 데이터가 생기면 여기에 복기를 모을게.</p></div></section><section data-yosa-view="roster" id="yosa-roster"><h2>요사덱 · 룬 배치와 턴 순서</h2>
-<section class="rune-plan" id="yosa-rune-plan"><h3>물쌍천·요사 세트부터 준비하기</h3>
+<nav aria-label="룬 준비 보는 방식" class="rune-view-nav">
+<a href="#yosa-set-order">세트별 공속·콤보</a><a href="#yosa-rune-plan">역할별 준비</a><a href="#yosa-turn-order">상세 턴 순서</a></nav>
+<section class="rune-plan" id="yosa-set-order"><h3>빠른 룬부터 누구에게 줄까?</h3>
+<div class="decision-pair"><span class="unit-tag"><img alt="" data-research-monster="29111" height="36" src="assets/portraits/f3a4b4a0b8f9c101a6462696e9f201a52b15584d0479ff2f6fc90c51d1b68adf.png" width="36"/>물쌍천사</span><span class="unit-tag"><img alt="" data-research-monster="21113" height="36" src="assets/portraits/2f2552647d32c117c88f7b3c4e551e1ddee2743b0dab2170bab1ab93bc2e8e5d.png" width="36"/>풍요정왕</span><span class="unit-tag"><img alt="" data-research-monster="20513" height="36" src="assets/portraits/ff7d5566669e487d3320070ad4f64525c9f9b6ba4e5a2b75921a08e9518dd3df.png" width="36"/>풍사막여왕</span></div>
+<p>물쌍천·풍요정·풍사막 세트 + 상대별 두 자리가 기본이야. 아래는 선턴 제어형의 <b>세트별 공속 배정안</b>이야.</p>
+<div class="set-order-grid">
+<article class="set-order-card"><h4>신속 공속 순서</h4>
+<table class="set-order-table"><caption>광역 해제를 채용할 때</caption>
+<thead><tr><th scope="col">세트</th><th scope="col">줄 몹</th><th scope="col">맞출 순서</th></tr></thead><tbody>
+<tr><th scope="row">1순위<br/>가장 빠른 신속</th><td><span data-plan-opener="32811"><span class="unit-tag"><img alt="" data-research-monster="32811" height="36" src="assets/portraits/10d768724b982437de82f4304a8e1a78932ebe9d740459df4b867e7d9fb8d95d.png" width="36"/>물백호무사</span></span><span data-plan-opener="18612" hidden=""><span class="unit-tag"><img alt="" data-research-monster="18612" height="36" src="assets/portraits/3b6f66cb69100a726aee333137520d80b31871fcc0989fa33c447971695a644a.png" width="36"/>불선인</span></span></td><td>폭주 1번 물쌍천보다 먼저</td></tr>
+</tbody></table>
+<p>물백호·불선인 중 경기 전에 고른 한 마리에게 줘. 이 둘에 최속 신속을 동시에 줄 필요는 없어. <a href="#yosa-opener-owner">해제 담당 바꾸기</a></p>
+<p>두 번째 신속 세트의 기본 주인은 정하지 않았어. 광역 해제가 필요 없는 판에는 신속 담당을 억지로 픽하지 않아도 돼.</p></article>
+<article class="set-order-card"><h4>폭주 공속 순서</h4>
+<table class="set-order-table"><caption>핵심 셋에 각각 한 벌씩</caption>
+<thead><tr><th scope="col">세트</th><th scope="col">줄 몹</th><th scope="col">먼저 할 일</th></tr></thead><tbody>
+<tr><th scope="row">1순위<br/>가장 빠른 폭주</th><td><span class="unit-tag"><img alt="" data-research-monster="29111" height="36" src="assets/portraits/f3a4b4a0b8f9c101a6462696e9f201a52b15584d0479ff2f6fc90c51d1b68adf.png" width="36"/>물쌍천사</span></td><td>단일 해제·아군 턴 연결</td></tr>
+<tr><th scope="row">2순위<br/>다음 폭주</th><td><span class="unit-tag"><img alt="" data-research-monster="21113" height="36" src="assets/portraits/2f2552647d32c117c88f7b3c4e551e1ddee2743b0dab2170bab1ab93bc2e8e5d.png" width="36"/>풍요정왕</span></td><td>정화기 쿨밀·적 전체 게이지 밀기</td></tr>
+<tr><th scope="row">3순위<br/>그다음 폭주</th><td><span class="unit-tag"><img alt="" data-research-monster="20513" height="36" src="assets/portraits/ff7d5566669e487d3320070ad4f64525c9f9b6ba4e5a2b75921a08e9518dd3df.png" width="36"/>풍사막여왕</span></td><td>광역 수면으로 마무리</td></tr>
+</tbody></table>
+<p>별도 광역 해제보다 뒤에서 <b>물쌍천 → 풍요정 → 풍사막</b>으로 이어지게 맞춰. 폭주 3번도 적이 끼어들 만큼 느려도 된다는 뜻은 아니야.</p></article>
+</div>
+<p class="set-order-note"><b>세트 배정 순위와 실제 행동 순서를 함께 확인해.</b> 기본 공속이 물쌍천 102, 풍요정 116이라 초록 +공속이 더 높다는 이유만으로 물쌍천이 먼저 움직인다고 볼 수 없어. 리더·세트를 적용한 전투 공속으로 위 순서를 맞춰. 실제 수치·필요한 간격·상대 턴 끼어들기는 아직 미검증이야.</p>
+<h4>마지막 두 자리에 다른 몹을 넣으면</h4>
+<ul class="rune-exceptions">
+<li><span class="unit-tag"><img alt="" data-research-monster="28611" height="36" src="assets/portraits/f7e50ba2e69d7e8ea5b27ebe9e257ab245b73593ac6776b39db6a9140d5f037e.png" width="36"/>물데빌 메이든</span> 정화기를 격리할 때는 해제 뒤, 풍요정·풍사막 앞에 끼워 넣어. 핵심 셋 외 별도의 빠른 세트가 필요해.</li>
+<li><span class="unit-tag"><img alt="" data-research-monster="17012" height="36" src="assets/portraits/1171c3281bc10a76a78b8d37f787e164792eb30f7d5e6de5c375fdb957483dac.png" width="36"/>불아크</span> 후턴 정화를 맡기면 아군 공격진보다 먼저 제어를 풀어야 해. 이 전개는 위 선턴 제어형과 구분해서 룬을 맞춰.</li>
+<li><span class="unit-tag"><img alt="" data-research-monster="24511" height="36" src="assets/portraits/885a1dc2499a9132c52c84700fb88bb84c883bb1ec5001f0d92eb6682b2fca81.png" width="36"/>물류</span> 기존 격노로 해제를 맡길 때도 물쌍천보다 먼저. 격노는 위 신속·폭주 순위에 포함하지 않았어.</li>
+</ul>
+<section class="combo-panel" id="yosa-basic-combo"><h3>기본 콤보 · 누가 무슨 스킬을 쓸까?</h3>
+<p>아래는 <b>해제몹·물쌍천·풍요정·풍사막 네 마리가 밴을 통과했을 때</b>의 첫 순환이야. 상대 개입·저항·면역이 남으면 그대로 이어지지 않을 수 있어.</p>
+<ol class="combo-steps">
+<li><span class="combo-step-number">1</span><div><span data-plan-opener="32811"><span class="unit-tag"><img alt="" data-research-monster="32811" height="36" src="assets/portraits/10d768724b982437de82f4304a8e1a78932ebe9d740459df4b867e7d9fb8d95d.png" width="36"/>물백호무사</span></span><span data-plan-opener="18612" hidden=""><span class="unit-tag"><img alt="" data-research-monster="18612" height="36" src="assets/portraits/3b6f66cb69100a726aee333137520d80b31871fcc0989fa33c447971695a644a.png" width="36"/>불선인</span></span><h4>광역 해제 · 3스</h4><p>적 면역을 먼저 벗겨. 불선인이면 게이지도 낮추고, 물백호면 자기 추가 턴의 단일 행동까지 마친 뒤 물쌍천으로 이어.</p></div></li>
+<li><span class="combo-step-number">2</span><div><span class="unit-tag"><img alt="" data-research-monster="29111" height="36" src="assets/portraits/f3a4b4a0b8f9c101a6462696e9f201a52b15584d0479ff2f6fc90c51d1b68adf.png" width="36"/>물쌍천사</span><h4>아군 게이지 보조 · 수면 전 공격</h4><p>지원 행동은 풍요정에게 게이지를 연결하는 선택을 봐. 단일 해제가 더 필요하면 집중 사격을 쓰고, 광역 기절 공격을 쓸 거라면 풍사막 수면 전에 여기서 끝내.</p></div></li>
+<li><span class="combo-step-number">3</span><div><span class="unit-tag"><img alt="" data-research-monster="21113" height="36" src="assets/portraits/2f2552647d32c117c88f7b3c4e551e1ddee2743b0dab2170bab1ab93bc2e8e5d.png" width="36"/>풍요정왕</span><h4>3스 · 정화기 쿨밀 + 전체 게이지 0</h4><p>면역이 벗겨진 적 정화기를 겨냥해 스킬 쿨을 최대로 밀고, 적 전체 공격 게이지를 0으로 내려. 풍사막이 수면을 걸 차례를 만들어.</p></div></li>
+<li><span class="combo-step-number">4</span><div><span class="unit-tag"><img alt="" data-research-monster="20513" height="36" src="assets/portraits/ff7d5566669e487d3320070ad4f64525c9f9b6ba4e5a2b75921a08e9518dd3df.png" width="36"/>풍사막여왕</span><h4>3스 · 광역 수면</h4><p>정화기 통제 뒤 적 전체를 재워. 선택한 대상은 게이지 초기화·망각도 노려. 수면 뒤에는 광역 공격을 멈추고 공격할 한 표적만 정해.</p></div></li>
+</ol>
+<p class="combo-summary"><b>해제몹 3스 → 물쌍천 턴 연결 → 풍요정 3스 게이지 밀기 → 풍사막 3스 수면.</b></p>
+<details><summary>광역 해제몹 없이 핵심 셋만 연결할 때</summary><p>적 전체 면역이 없고 통제할 한 명의 강화효과만 벗기면 되는 조건에서는 물쌍천 집중 사격 → 풍요정 3스 → 풍사막 3스로 이어. 단일 해제 성공을 확인하고 진행해. 적 여럿의 면역이 남으면 이 콤보로 전체 제어가 되지 않아.</p></details>
+<details><summary>다음 순환 · 수면을 다시 준비하기</summary><p>풍요정 2스 환기로 이미 쓴 풍사막 3스를 다시 준비해. 물쌍천 쿨감은 사용한 스킬의 대기시간을 1턴 줄이는 보조야. 두 행동이 돌아왔을 때 골라 쓰며 자동 무한 수면으로 계산하지 않아. 풍요정의 환기 자체는 물쌍천 쿨감 대상이 아니야.</p></details>
+<p class="research-meta">룬 배정과 콤보는 스킬로 구성한 제안이야. 빨별의 실제 세트별 공속 순위·룬 채용률을 집계한 결과는 아니야. 다섯 번째 픽과 밴이 달라지면 <a href="#yosa-turn-order">상세 턴 순서의 예외</a>를 확인해.</p>
+<p class="research-links"><a href="https://swarfarm.com/bestiary/29101-water-twin-angels-ramael-and-judiah/">물쌍천 스킬</a> · <a href="https://swarfarm.com/bestiary/21103-wind-fairy-king-ganymede/">풍요정 3스·환기</a> · <a href="https://swarfarm.com/bestiary/20503-wind-desert-queen-hathor/">풍사막 3스</a></p></section></section><section class="rune-plan" id="yosa-rune-plan"><h3>물쌍천·요사 세트부터 준비하기</h3>
 <div class="decision-pair"><span class="unit-tag"><img alt="" data-research-monster="29111" height="36" src="assets/portraits/f3a4b4a0b8f9c101a6462696e9f201a52b15584d0479ff2f6fc90c51d1b68adf.png" width="36"/>물쌍천사</span><span class="unit-tag"><img alt="" data-research-monster="21113" height="36" src="assets/portraits/2f2552647d32c117c88f7b3c4e551e1ddee2743b0dab2170bab1ab93bc2e8e5d.png" width="36"/>풍요정왕</span><span class="unit-tag"><img alt="" data-research-monster="20513" height="36" src="assets/portraits/ff7d5566669e487d3320070ad4f64525c9f9b6ba4e5a2b75921a08e9518dd3df.png" width="36"/>풍사막여왕</span></div>
 <p><b>이번 연구의 기본 드래프트는 물쌍천사·풍요정왕·풍사막여왕 + 상대별 두 자리야.</b> 핵심 셋에 각각 룬을 먼저 배정해. 남은 두 자리에 해제·정화·격리·딜러를 골라 넣으며, 아래 역할을 모두 동시에 넣는 조합이 아니야.</p>
 <p>보유·실제 룬 수치를 확인하기 전의 배치 제안이야. 같은 자리에 적힌 후보는 경기 전에 한 마리를 골라 준비해. 교체 후보의 룬까지 동시에 완성됐다고 계산할 수 없어.</p>
