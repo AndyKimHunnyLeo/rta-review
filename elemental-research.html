@@ -6,20 +6,24 @@
   --research-ink: var(--app-ink, #122c26);
   --research-line: var(--app-line, #d5dbd2);
   --research-muted: var(--app-muted, #52665b);
-  width: 100%; max-width: 1500px; margin: 0 auto; padding: clamp(16px, 3vw, 46px);
+  width: 100%; max-width: 1640px; margin: 0 auto; padding: clamp(18px, 3vw, 48px) clamp(14px, 2.25vw, 40px) 40px;
   color: var(--research-ink); font-family: var(--app-font, sans-serif); line-height: 1.65;
   word-break: keep-all; overflow-wrap: anywhere; font-variant-numeric: tabular-nums;
 }
 #elemental-research, #elemental-research * { box-sizing: border-box }
 #elemental-research :is(h1,h2,h3,p,figure,dl,dd) { margin: 0 }
-#elemental-research h1 { font-size: clamp(2rem, 4.3vw, 3.8rem); line-height: 1.15; letter-spacing: -.065em }
+#elemental-research h1 { font-size: clamp(1.85rem, 3.4vw, 3.05rem); line-height: 1.14; letter-spacing: -.065em }
 #elemental-research h2 { font-size: clamp(1.35rem, 2.3vw, 2rem); line-height: 1.32; letter-spacing: -.045em }
 #elemental-research h3 { font-size: 1.03rem; line-height: 1.45; letter-spacing: -.025em }
 #elemental-research p + p { margin-top: .65em }
 #elemental-research a { color: var(--app-green, #00684e); text-underline-offset: .2em }
 #elemental-research :focus-visible { outline: 2px solid #007157; outline-offset: 3px }
 #elemental-research .research-meta { color: var(--research-muted); font-size: .85rem }
-#elemental-research .research-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; margin-bottom: 1rem }
+#elemental-research .research-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 15px; margin-bottom: 16px; border-bottom: 1px solid var(--research-line) }
+#elemental-research .research-head .research-meta { font-size: .76rem; font-weight: 660; margin-bottom: .25em }
+#elemental-research .draft-faces { display: flex; flex: none }
+#elemental-research .draft-faces img { width: clamp(34px, 4vw, 40px); height: auto; border: 2px solid var(--app-canvas,#f5f4ef); border-radius: 9px }
+#elemental-research .draft-faces img + img { margin-left: -11px }
 #elemental-research .research-jumps { display: flex; flex-wrap: wrap; gap: 0 1.1rem; border-block: 1px solid var(--research-line); margin-bottom: 1rem }
 #elemental-research .research-jumps a { display: inline-flex; align-items: center; min-height: 44px; font-size: .88rem; font-weight: 700; text-decoration: none }
 #elemental-research .research-jumps a:hover { text-decoration: underline }
@@ -90,26 +94,38 @@
 #elemental-research .decision-continuation h3 { margin-bottom: .35em; }
 #elemental-research .opening-pick .pick-note { margin: 0; border-top: 1px solid var(--research-line); }
 #elemental-research .decision-source { margin: .9rem 0 1.4rem; }
-#elemental-research .research-library > summary { cursor: pointer; font-weight: 730; padding: .75rem 0; min-height: 44px; border-block: 1px solid var(--research-line); }
-#elemental-research .research-library[open] > summary { margin-bottom: 1rem; }
 #elemental-research .unit-tag { display: inline-flex; align-items: center; gap: .28em; vertical-align: middle; line-height: 1.35; white-space: nowrap; }
 #elemental-research .unit-tag img { flex: none; border-radius: 5px; object-fit: cover; }
-#elemental-research .draft-menu { display: flex; flex-wrap: wrap; gap: 5px 18px; border-block: 1px solid var(--research-line); margin-bottom: 1rem; }
-#elemental-research .draft-menu a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 750; }
-#elemental-research .my-opening, #elemental-research .my-replies, #elemental-research #pick-situations { scroll-margin-top: 80px; }
-#elemental-research .my-opening { padding: clamp(14px, 2.5vw, 32px); border: 1px solid #a9cbb9; border-top: 4px solid #147454; border-radius: 16px; background: #f0f6ee; }
-#elemental-research .my-lead { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 15px; margin: .35rem 0; }
-#elemental-research .my-lead .unit-tag { font-size: 1.35rem; font-weight: 750; }
-#elemental-research .my-lead img { border-radius: 9px; }
+#elemental-research .draft-menu { display: inline-grid; grid-template-columns: repeat(4, auto); gap: 3px; max-width: 100%; margin-bottom: 16px; padding: 3px; border-radius: 10px; background: #e5e8dd; }
+#elemental-research .draft-menu a { display: grid; place-items: center; min-height: 44px; padding: .4em clamp(8px,2vw,20px); border-radius: 7px; color: var(--research-muted); font-size: .87rem; line-height: 1.25; font-weight: 680; text-decoration: none; text-align: center; }
+#elemental-research .draft-menu a[aria-selected=true] { background: var(--research-ink); color: var(--app-paper,#fffef9); }
+#elemental-research .draft-menu a:focus-visible { outline-offset: -2px; outline-color: #a36700; }
+#elemental-research > [role=tabpanel][hidden] { display: none !important; }
+#elemental-research > [role=tabpanel] { scroll-margin-top: 9rem; }
+#elemental-research :is(#pick-situations,#research-library) > h2 { margin-bottom: .5rem; }
+#elemental-research .situation-choices { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 7px; margin-bottom: 14px; align-content: start; }
+#elemental-research .situation-choices a { display: flex; align-items: center; gap: 9px; min-height: 48px; padding: 7px 10px; font-size: .9rem; font-weight: 690; color: var(--research-ink); text-decoration: none; border: 1px solid var(--research-line); border-radius: 9px; background: var(--app-paper,#fffef9); }
+#elemental-research .situation-choices a[aria-current=true] { border-color: #3e755a; background: #e6efda; box-shadow: inset 3px 0 #39724d; }
+#elemental-research .situation-faces { display: inline-flex; align-items: center; flex: none; }
+#elemental-research .situation-faces img { width: 30px; height: 30px; border-radius: 7px; border: 1px solid var(--app-paper,#fffef9); }
+#elemental-research .situation-faces img + img { margin-left: -8px; }
+#elemental-research .situation-workspace[data-ready] .draft-decisions { display: block; }
+#elemental-research .situation-workspace .draft-decisions > [hidden] { display: none !important; }
+@media (min-width: 1000px) {
+  #elemental-research .situation-workspace[data-ready] { display: grid; grid-template-columns: minmax(185px,22%) minmax(0,1fr); gap: clamp(16px,2vw,32px); align-items: start; }
+  #elemental-research .situation-workspace[data-ready] .situation-choices { grid-template-columns: 1fr; position: sticky; top: 72px; }
+}
+@media (max-width: 550px) {
+  #elemental-research .research-head { margin-bottom: 12px; padding-bottom: 12px; }
+  #elemental-research .draft-menu { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); margin-bottom: 12px; }
+  #elemental-research .situation-choices { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #elemental-research .situation-choices a { gap: 6px; padding: 6px 8px; font-size: .84rem; }
+}
 #elemental-research .opening-lines { display: grid; gap: 12px; margin-top: 1rem; align-items: start; }
 #elemental-research .opening-line { border: 1px solid var(--research-line); background: var(--app-paper,#fffef9); border-radius: 12px; overflow: hidden; min-width: 0; }
 #elemental-research .opening-line summary { display: block; cursor: pointer; padding: 14px; }
 #elemental-research .opening-line summary > strong { display: block; font-size: 1rem; margin-bottom: .7rem; }
-#elemental-research .opening-line summary .pick-row + .pick-row .pick-role, #elemental-research .quick-replies .pick-row + .pick-row .pick-role { color: #146348; font-weight: 800; }
-#elemental-research .my-opening > .research-meta { margin-top: 1rem; }
-#elemental-research .chandra-option { border-top: 1px solid var(--research-line); padding-top: .4rem; margin-top: .85rem; }
-#elemental-research .chandra-option summary { cursor: pointer; padding-block: .4rem; font-weight: 700; min-height: 44px; }
-#elemental-research .chandra-option p { margin-block: .65rem; }
+#elemental-research .opening-line summary .pick-row + .pick-row .pick-role { color: #146348; font-weight: 800; }
 #elemental-research .opening-line summary::-webkit-details-marker { display: none; }
 #elemental-research .opening-line summary .expand-label { display: block; color: #235d48; text-decoration: underline; font-size: .82rem; margin-top: .55rem; }
 #elemental-research .opening-line[open] summary .expand-label::after { content: ' ▴'; }
@@ -120,13 +136,9 @@
 #elemental-research .pick-units { display: flex; flex-wrap: wrap; gap: .35rem .75rem; font-weight: 680; }
 #elemental-research .pick-detail { border-top: 1px solid var(--research-line); padding: 14px; }
 #elemental-research .pick-detail p { margin: .55em 0; }
-#elemental-research .my-replies { margin: 1rem 0 1.55rem; }
-#elemental-research .quick-replies { display: grid; gap: .5rem; margin: .6rem 0; }
-#elemental-research .quick-replies a { display: block; padding: 12px; border: 1px solid var(--research-line); border-radius: 10px; background: var(--app-paper,#fffef9); text-decoration: none; }
-#elemental-research .quick-replies a:hover, #elemental-research .opening-line summary:hover { background: #f4f8f1; }
+#elemental-research .opening-line summary:hover { background: #f4f8f1; }
 @media (min-width: 1000px) {
   #elemental-research .opening-lines { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  #elemental-research .quick-replies { grid-template-columns: repeat(3,minmax(0,1fr)); }
 }
 @media(min-width: 1060px) {
   #elemental-research .draft-decisions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -303,6 +315,111 @@ html.rta-shell-ready .app-opinion-tip[hidden] {display:none}
 #opinion-dialog .opinion-entry-actions a {display:inline-flex;align-items:center;min-height:44px;color:var(--app-green);font-size:14px}
 #opinion-dialog .opinion-empty button {display:block;margin:10px 0 0}
 @media(min-width:860px){#opinion-dialog .opinion-entry-actions {grid-column:2;grid-row:3}}
+</style><style>#elemental-research #my-picks {
+  padding: 0;
+  background: transparent;
+  border: 0;
+}
+#elemental-research .opener-workspace {
+  display: grid;
+  gap: 1.1rem;
+  margin-top: .8rem;
+}
+#elemental-research .opener-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: 8px;
+}
+#elemental-research .opener-choice {
+  display: flex;
+  align-items: center;
+  gap: clamp(6px, 1vw, 12px);
+  min-height: 68px;
+  padding: clamp(7px, 1.2vw, 12px);
+  border: 1px solid var(--research-line);
+  border-radius: 12px;
+  background: var(--app-paper, #fffef9);
+  color: var(--research-ink);
+  text-decoration: none;
+  line-height: 1.35;
+}
+#elemental-research .opener-choice[aria-current="true"] {
+  background: #edf3e5;
+  border-color: #42765d;
+  box-shadow: inset 0 0 0 1px #42765d;
+}
+#elemental-research .opener-choice img {
+  width: clamp(36px, 9vw, 48px);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 8px;
+}
+#elemental-research .opener-choice strong,
+#elemental-research .opener-choice small { display: block; }
+#elemental-research .opener-choice strong { font-size: 1.02rem; }
+#elemental-research .opener-choice small { color: var(--research-muted); font-size: .78rem; }
+#elemental-research .opener-plan { scroll-margin-top: 5rem; }
+#elemental-research .opener-plan + .opener-plan:not([hidden]) { margin-top: 1.2rem; }
+#elemental-research .opener-plan[hidden] + .opener-plan { margin-top: 0; }
+#elemental-research .opener-plan > h3 { font-size: 1.25rem; margin-bottom: .32rem; }
+#elemental-research .opener-plan > .research-meta { margin-top: .8rem; }
+#elemental-research .opener-water-route {
+  grid-column: 1 / -1;
+  border: 1px solid var(--research-line);
+  border-radius: 12px;
+  padding: 14px;
+  background: var(--app-paper, #fffef9);
+}
+#elemental-research .opener-water-route h4 { margin: 0 0 .75rem; }
+#elemental-research .opener-water-route > p { margin-top: .85rem; }
+@media (min-width: 1100px) {
+  #elemental-research .opener-workspace { grid-template-columns: minmax(155px, 200px) minmax(0, 1fr); gap: 24px; }
+  #elemental-research .opener-choices { grid-template-columns: 1fr; position: sticky; top: 80px; align-self: start; }
+}
+</style><style>#my-replies .reply-intro { color:var(--research-muted); margin:.25rem 0 .9rem }
+#my-replies .reply-tools { display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px }
+#my-replies [hidden] { display:none!important }
+#my-replies .reply-search { display:flex; align-items:center; gap:11px; flex:1 1 220px; max-width:30rem; background:var(--app-paper,#fffef9); border:1px solid #aab7ab; border-radius:8px; padding:0 12px; height:44px }
+#my-replies .reply-search:focus-within { outline:2px solid #00684e; outline-offset:1px }
+#my-replies .reply-search > span { position:relative; width:13px; height:13px; border:1.7px solid var(--research-muted); border-radius:50%; flex:none }
+#my-replies .reply-search > span::after { content:""; position:absolute; width:6px; height:2px; background:var(--research-muted); transform:rotate(45deg); bottom:-2px; right:-4px }
+#my-replies .reply-search input { min-width:0; width:100%; height:100%; padding:0; background:transparent; font:inherit; font-size:16px; border:0; color:inherit; outline:none }
+#my-replies .reply-elements { display:flex; gap:4px; flex-wrap:wrap }
+#my-replies .reply-elements button, #my-replies .reply-empty button { min-height:44px; min-width:38px; font:inherit; font-size:.85rem; font-weight:660; color:var(--research-ink); background:var(--app-paper,#fffef9); border:1px solid var(--research-line); border-radius:7px; padding:4px 10px; cursor:pointer }
+#my-replies .reply-elements button[aria-pressed="true"] { background:#153e34; color:white; border-color:#153e34 }
+#my-replies .reply-count { margin:.7rem 0 .45rem; font-size:.84rem; color:var(--research-muted); font-weight:650 }
+#my-replies .reply-empty { padding:.7rem 0 }
+#my-replies .reply-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr)); align-items:start; gap:8px }
+#my-replies .reply-card { min-width:0; border:1px solid var(--research-line); background:var(--app-paper,#fffef9); border-radius:12px; overflow:hidden; scroll-margin-top:86px }
+#my-replies .reply-card > summary { display:grid; grid-template-columns:46px minmax(0,1fr) 8px; align-items:center; gap:10px; padding:11px; min-height:70px; cursor:pointer; list-style:none }
+#my-replies .reply-card > summary::-webkit-details-marker { display:none }
+#my-replies .reply-card > summary:hover { background:#f3f7ee }
+#my-replies .reply-card > summary:focus-visible { outline-offset:-3px }
+#my-replies .reply-card > summary::after { content:""; width:6px; height:6px; border:solid #567160; border-width:0 1.5px 1.5px 0; transform:rotate(45deg) }
+#my-replies .reply-card[open] { grid-column:1 / -1; border-color:#82a791 }
+#my-replies .reply-card[open] > summary { background:#edf5e9 }
+#my-replies .reply-card[open] > summary::after { transform:rotate(225deg) }
+#my-replies .reply-card > summary img { border-radius:8px; display:block; object-fit:cover; width:46px; height:46px }
+#my-replies .reply-card > summary :is(small,strong) { display:block; line-height:1.36 }
+#my-replies .reply-card > summary small { font-size:.73rem; color:var(--research-muted); font-weight:600 }
+#my-replies .reply-card > summary strong { font-size:.97rem; letter-spacing:-.035em }
+#my-replies .reply-plan { border-top:1px solid var(--research-line); padding:clamp(12px,2vw,24px); display:grid; gap:.8rem }
+#my-replies .reply-plan dl { display:grid; align-content:start; gap:.2rem }
+#my-replies .reply-plan dt { font-weight:720; color:#255d48 }
+#my-replies .reply-plan dd + dt { margin-top:.55rem }
+#my-replies .reply-plan a { display:inline-flex; align-items:center; min-height:44px; justify-self:start; font-size:.88rem; font-weight:650 }
+#my-replies > .research-meta { margin-top:1rem }
+@media (min-width:840px) {
+  #my-replies .reply-plan { grid-template-columns:1fr 1fr; column-gap:2rem; align-items:start }
+  #my-replies .reply-plan dl { grid-column:2; grid-row:1 / span 3; border-left:1px solid var(--research-line); padding-left:1.5rem }
+}
+@media (min-width:340px) and (max-width:590px) {
+  #my-replies .reply-grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  #my-replies .reply-card > summary { grid-template-columns:38px minmax(0,1fr) 6px; gap:6px; padding:8px; min-height:66px }
+  #my-replies .reply-card > summary img { width:38px; height:38px }
+  #my-replies .reply-card > summary strong { font-size:.87rem }
+}
 </style></head><body><div id="rta-app-head">
 <a aria-label="실레나 노트 경기 복기" class="rta-brand" href="index.html#loss-feedback"><img alt="" height="32" src="app-icons/arena-192.png" width="32"/><b>실레나 노트</b></a>
 <div class="rta-actions"><span id="app-mode-slot"></span><button aria-controls="app-library" aria-haspopup="dialog" id="app-library-open" type="button"><i aria-hidden="true" class="rta-icon icon-library"></i><span>자료실</span></button></div>
@@ -311,10 +428,19 @@ html.rta-shell-ready .app-opinion-tip[hidden] {display:none}
 <div class="rta-sheet-head"><h2 id="app-library-title">전략 자료실</h2><button aria-label="자료실 닫기" class="rta-close" type="button">닫기</button></div>
 <div class="rta-library-links"><a href="spec-dictionary.html"><span><strong>몬스터 스펙 도감</strong><small>대회·선수별 몬스터 세팅 비교</small></span><i aria-hidden="true" class="rta-chevron"></i></a><a href="index.html#top"><span><strong>이전 전략</strong><small>11월 27일 패치 전 선픽과 후픽</small></span><i aria-hidden="true" class="rta-chevron"></i></a><a href="index.html#counter-index"><span><strong>이전 카운터</strong><small>패치 전 상대 조합별 픽과 밴</small></span><i aria-hidden="true" class="rta-chevron"></i></a><a href="index.html#rune-floors"><span><strong>룬·공속</strong><small>패치 전 준비표와 속도 계산기</small></span><i aria-hidden="true" class="rta-chevron"></i></a><a href="index.html#account-fit"><span><strong>내 기록</strong><small>전적과 밴 통계</small></span><i aria-hidden="true" class="rta-chevron"></i></a><a href="index.html#pool"><span><strong>이전 몬스터 자료</strong><small>24마리의 역할과 투자 기록</small></span><i aria-hidden="true" class="rta-chevron"></i></a></div>
 </dialog><main id="elemental-research">
-<header class="research-head"><h1>상황별 픽 가이드</h1><p class="research-meta">시즌 39 · 밸패 후 G1–G3 · 2026년 11월 29일</p></header>
-<nav aria-label="내 픽 순서" class="draft-menu"><a href="#my-picks">내가 선픽</a><a href="#my-replies">내가 후픽</a><a href="#pick-situations">상황별 픽</a></nav>
+<header class="research-head">
+<div><p class="research-meta">시즌 39 · 밸패 후 G1–G3 · 2026년 11월 29일</p><h1>내 픽</h1></div>
+<div aria-hidden="true" class="draft-faces"><img alt="" data-research-monster="16813" height="40" src="assets/portraits/ba7cf6ea06751971644aab3e0492934cf614c23d9967f8aa4ee0c3cfb836fa50.png" width="40"/><img alt="" data-research-monster="17411" height="40" src="assets/portraits/84c2f83d9dba0b0f862703de6555f7ddeb323153ae78c0f17f566d97246b4f85.png" width="40"/><img alt="" data-research-monster="16811" height="40" src="assets/portraits/96299e32edec6c9d408f1969bd797f6eb08854e298955165c249e9e40159637d.png" width="40"/></div>
+</header>
+<nav aria-label="내 픽 보기" class="draft-menu"><a href="#my-picks">내 선픽</a><a href="#my-replies">내 후픽</a><a href="#pick-situations">상황별 픽</a><a href="#research-library">조합 연구</a></nav>
 <section class="my-opening" id="my-picks"><h2>내가 선픽일 때</h2>
-<div class="my-lead"><strong>내 1픽</strong><span class="unit-tag"><img alt="" data-research-monster="16813" height="56" src="assets/portraits/ba7cf6ea06751971644aab3e0492934cf614c23d9967f8aa4ee0c3cfb836fa50.png" width="56"/>풍오공</span></div>
+<div class="opener-workspace">
+<nav aria-label="내 선픽 몬스터" class="opener-choices">
+<a aria-controls="my-opening-wind" class="opener-choice" data-opening-choice="" href="#my-opening-wind"><img alt="" data-research-monster="16813" height="48" src="assets/portraits/ba7cf6ea06751971644aab3e0492934cf614c23d9967f8aa4ee0c3cfb836fa50.png" width="48"/><span><strong>풍오공</strong><small>준비된 선픽</small></span></a>
+<a aria-controls="my-opening-water" class="opener-choice" data-opening-choice="" href="#my-opening-water"><img alt="" data-research-monster="17411" height="48" src="assets/portraits/84c2f83d9dba0b0f862703de6555f7ddeb323153ae78c0f17f566d97246b4f85.png" width="48"/><span><strong>물신수</strong><small>새 룬 필요</small></span></a>
+</nav>
+<div class="opener-plans">
+<div aria-labelledby="my-opening-wind-title" class="opener-plan" id="my-opening-wind" role="region"><h3 id="my-opening-wind-title">풍오공 선픽</h3>
 <p data-opinion-anchor="#my-opener-call" data-opinion-context="새 조합 연구 · 내가 선픽일 때" data-opinion-key="elemental-research-8c4807c394ca7b11" data-research-advice="" id="my-opener-call">네 준비 몹으로는 풍오공부터 잡아. 24% 속리더를 열어 두고, 상대 두 장을 본 뒤 먼저 끊을지 방깎에 딜을 붙일지 정해.</p>
 <div class="opening-lines"><details class="opening-line" id="my-line-sleep">
 <summary><strong>수면 조합이 열릴 때</strong><span class="pick-row"><span class="pick-role">상대 2·3픽</span><span class="pick-units"><span class="unit-tag"><img alt="" data-research-monster="29111" height="32" src="assets/portraits/f3a4b4a0b8f9c101a6462696e9f201a52b15584d0479ff2f6fc90c51d1b68adf.png" width="32"/>물쌍천사</span><span class="unit-tag"><img alt="" data-research-monster="21113" height="32" src="assets/portraits/2f2552647d32c117c88f7b3c4e551e1ddee2743b0dab2170bab1ab93bc2e8e5d.png" width="32"/>풍요정왕</span></span></span><span class="pick-row"><span class="pick-role">내 4·5픽</span><span class="pick-units"><span class="unit-tag"><img alt="" data-research-monster="16812" height="32" src="assets/portraits/557b87ea921149e142848747e21b22cce232e4098ad8a9b4fb154af6a327ff53.png" width="32"/>불오공</span><span class="unit-tag"><img alt="" data-research-monster="34712" height="32" src="assets/portraits/2b6dcd2e14bfd95d636e827161c71511fdd488c1bf0c084ac2edbbf385598cd2.png" width="32"/>불레골라스</span></span></span><span class="expand-label">8·9픽과 밴 보기</span></summary>
@@ -345,16 +471,99 @@ html.rta-shell-ready .app-opinion-tip[hidden] {display:none}
 <span class="pick-row"><span class="pick-role">내 밴</span><span class="pick-units"><span class="unit-tag"><img alt="" data-research-monster="16613" height="32" src="assets/portraits/e82c0933eda90cb8953ec6b4652eb198ee55204723a9cc69ffb6a030b21a3dd7.png" width="32"/>풍드나</span></span></span><span class="pick-row"><span class="pick-role">상대 예상 밴</span><span class="pick-units"><span class="unit-tag"><img alt="" data-research-monster="19212" height="32" src="assets/portraits/efacd440e13369a8fce0a9f5e245089b94a3f77e77408317fa7f3cb2d641e1ad.png" width="32"/>불이프</span></span></span>
 <p data-opinion-anchor="#my-passive-ban" data-opinion-context="새 조합 연구 · 내가 선픽일 때" data-opinion-key="elemental-research-6b4270b577a57eec" data-research-advice="" id="my-passive-ban">내 불이프 밴을 예상하면 풍드나를 잘라 속도 제한을 풀어. 망각이 사라진 뒤에는 불테츠야의 동료를 여러 번 때려 게이지를 주기 전에 불테츠야부터 직접 노려.</p>
 <p class="research-meta">SWLens 양쪽 빨별 790판에서 풍오공 선픽에 실제로 나온 상대 2·3픽이야. 6픽 이후 상대 전개는 연습 예시야.</p></div></details></div>
-<p class="research-meta">카드의 내 픽과 밴은 준비 몹으로 짠 연습안이야. 양쪽 빨별 790판에서 풍오공 선픽팀은 20승/37판이었고 빛암 픽도 포함돼. 카드별 연습안 승률은 미집계야. <a href="https://www.swlens.io/webapp/rta-lens?page=battles">SWLens 전 서버 경기</a> · <a href="#research-method">표본 범위</a></p>
-<details class="chandra-option"><summary><span class="unit-tag"><img alt="" data-research-monster="17411" height="32" src="assets/portraits/84c2f83d9dba0b0f862703de6555f7ddeb323153ae78c0f17f566d97246b4f85.png" width="32"/>물신수</span> 선픽을 새로 준비한다면</summary>
-<p>물신수는 11월 26일 준비 목록 22마리 밖이야. 룬을 새로 준 뒤 상대가 물쌍천사·풍요정왕을 내면 다음처럼 골라.</p>
-<span class="pick-row"><span class="pick-role">내 4·5픽</span><span class="pick-units"><span class="unit-tag"><img alt="" data-research-monster="16812" height="32" src="assets/portraits/557b87ea921149e142848747e21b22cce232e4098ad8a9b4fb154af6a327ff53.png" width="32"/>불오공</span><span class="unit-tag"><img alt="" data-research-monster="34712" height="32" src="assets/portraits/2b6dcd2e14bfd95d636e827161c71511fdd488c1bf0c084ac2edbbf385598cd2.png" width="32"/>불레골라스</span></span></span><span class="pick-row"><span class="pick-role">상대 6·7픽 예</span><span class="pick-units"><span class="unit-tag"><img alt="" data-research-monster="20513" height="32" src="assets/portraits/ff7d5566669e487d3320070ad4f64525c9f9b6ba4e5a2b75921a08e9518dd3df.png" width="32"/>풍사막여왕</span><span class="unit-tag"><img alt="" data-research-monster="23711" height="32" src="assets/portraits/9e37feaa08d4c7fdbe9453ee1f8d1e08f97edbff0bbefbde299f21123aec2094.png" width="32"/>물화백</span></span></span><span class="pick-row"><span class="pick-role">내 8·9픽</span><span class="pick-units"><span class="unit-tag"><img alt="" data-research-monster="16813" height="32" src="assets/portraits/ba7cf6ea06751971644aab3e0492934cf614c23d9967f8aa4ee0c3cfb836fa50.png" width="32"/>풍오공</span><span class="unit-tag"><img alt="" data-research-monster="21811" height="32" src="assets/portraits/7fa2600f6ef9049bea4251815e71e27263d83577166af2f7dffbae81a6eed739.png" width="32"/>물팔라딘</span></span></span><span class="pick-row"><span class="pick-role">내 밴 후보</span><span class="pick-units"><span class="unit-tag"><img alt="" data-research-monster="20513" height="32" src="assets/portraits/ff7d5566669e487d3320070ad4f64525c9f9b6ba4e5a2b75921a08e9518dd3df.png" width="32"/>풍사막여왕</span></span></span>
-<p data-opinion-anchor="#my-chandra-call" data-opinion-context="새 조합 연구 · 내가 선픽일 때" data-opinion-key="elemental-research-0b1594b29995b470" data-research-advice="" id="my-chandra-call">물신수로 불레골라스를 호위하고 풍요정왕부터 쳐. 상대 10픽에 더 급한 위협이 없으면 풍사막여왕을 잘라. 상대가 물팔라딘을 잘라도 불오공은 수면을 버티지만 게이지 감소·쿨밀은 받으니 풍요정왕을 자유롭게 두면 안 돼.</p></details></section>
+<p class="research-meta">카드의 내 픽과 밴은 준비 몹으로 짠 연습안이야. 양쪽 빨별 790판에서 풍오공 선픽팀은 20승/37판이었고 빛암 픽도 포함돼. 카드별 연습안 승률은 미집계야. <a href="https://www.swlens.io/webapp/rta-lens?page=battles">SWLens 전 서버 경기</a> · <a href="#research-method">표본 범위</a></p></div>
+<div aria-labelledby="my-opening-water-title" class="opener-plan" id="my-opening-water" role="region"><h3 id="my-opening-water-title">물신수 선픽</h3>
+<p>물신수는 11월 26일 준비 목록 22마리에 없어. 새 룬을 맞춘 뒤 쓸 수 있는 수면 조합 대응 예시야.</p>
+<div class="opening-lines"><article class="opener-water-route"><h4>상대가 물쌍천사·풍요정왕을 뽑았을 때</h4>
+<span class="pick-row"><span class="pick-role">상대 2·3픽</span><span class="pick-units"><span class="unit-tag"><img alt="" data-research-monster="29111" height="32" src="assets/portraits/f3a4b4a0b8f9c101a6462696e9f201a52b15584d0479ff2f6fc90c51d1b68adf.png" width="32"/>물쌍천사</span><span class="unit-tag"><img alt="" data-research-monster="21113" height="32" src="assets/portraits/2f2552647d32c117c88f7b3c4e551e1ddee2743b0dab2170bab1ab93bc2e8e5d.png" width="32"/>풍요정왕</span></span></span><span class="pick-row"><span class="pick-role">내 4·5픽</span><span class="pick-units"><span class="unit-tag"><img alt="" data-research-monster="16812" height="32" src="assets/portraits/557b87ea921149e142848747e21b22cce232e4098ad8a9b4fb154af6a327ff53.png" width="32"/>불오공</span><span class="unit-tag"><img alt="" data-research-monster="34712" height="32" src="assets/portraits/2b6dcd2e14bfd95d636e827161c71511fdd488c1bf0c084ac2edbbf385598cd2.png" width="32"/>불레골라스</span></span></span><span class="pick-row"><span class="pick-role">상대 6·7픽 예</span><span class="pick-units"><span class="unit-tag"><img alt="" data-research-monster="20513" height="32" src="assets/portraits/ff7d5566669e487d3320070ad4f64525c9f9b6ba4e5a2b75921a08e9518dd3df.png" width="32"/>풍사막여왕</span><span class="unit-tag"><img alt="" data-research-monster="23711" height="32" src="assets/portraits/9e37feaa08d4c7fdbe9453ee1f8d1e08f97edbff0bbefbde299f21123aec2094.png" width="32"/>물화백</span></span></span><span class="pick-row"><span class="pick-role">내 8·9픽</span><span class="pick-units"><span class="unit-tag"><img alt="" data-research-monster="16813" height="32" src="assets/portraits/ba7cf6ea06751971644aab3e0492934cf614c23d9967f8aa4ee0c3cfb836fa50.png" width="32"/>풍오공</span><span class="unit-tag"><img alt="" data-research-monster="21811" height="32" src="assets/portraits/7fa2600f6ef9049bea4251815e71e27263d83577166af2f7dffbae81a6eed739.png" width="32"/>물팔라딘</span></span></span><span class="pick-row"><span class="pick-role">내 밴 후보</span><span class="pick-units"><span class="unit-tag"><img alt="" data-research-monster="20513" height="32" src="assets/portraits/ff7d5566669e487d3320070ad4f64525c9f9b6ba4e5a2b75921a08e9518dd3df.png" width="32"/>풍사막여왕</span></span></span>
+<p data-opinion-anchor="#my-chandra-call" data-opinion-context="새 조합 연구 · 내가 선픽일 때" data-opinion-key="elemental-research-0b1594b29995b470" data-research-advice="" id="my-chandra-call">물신수로 불레골라스를 호위하고 풍요정왕부터 쳐. 상대 10픽에 더 급한 위협이 없으면 풍사막여왕을 잘라. 상대가 물팔라딘을 잘라도 불오공은 수면을 버티지만 게이지 감소·쿨밀은 받으니 풍요정왕을 자유롭게 두면 안 돼.</p></article></div></div>
+</div></div></section>
 <section class="my-replies" id="my-replies"><h2>내가 후픽일 때</h2>
-<div class="quick-replies"><a href="first-picks.html#guardian-pick-25313"><span class="pick-row"><span class="pick-role">상대 1픽</span><span class="pick-units"><span class="unit-tag"><img alt="" data-research-monster="25313" height="32" src="assets/portraits/323631ef8ebb95206bed6e61ac2d6aee86b85cde327e243e06828facba741f87.png" width="32"/>풍스카이서퍼</span></span></span><span class="pick-row"><span class="pick-role">내 2·3픽</span><span class="pick-units"><span class="unit-tag"><img alt="" data-research-monster="16811" height="32" src="assets/portraits/96299e32edec6c9d408f1969bd797f6eb08854e298955165c249e9e40159637d.png" width="32"/>물오공</span><span class="unit-tag"><img alt="" data-research-monster="16813" height="32" src="assets/portraits/ba7cf6ea06751971644aab3e0492934cf614c23d9967f8aa4ee0c3cfb836fa50.png" width="32"/>풍오공</span></span></span></a><a href="first-picks.html#guardian-pick-16813"><span class="pick-row"><span class="pick-role">상대 1픽</span><span class="pick-units"><span class="unit-tag"><img alt="" data-research-monster="16813" height="32" src="assets/portraits/ba7cf6ea06751971644aab3e0492934cf614c23d9967f8aa4ee0c3cfb836fa50.png" width="32"/>풍오공</span></span></span><span class="pick-row"><span class="pick-role">내 2·3픽</span><span class="pick-units"><span class="unit-tag"><img alt="" data-research-monster="19212" height="32" src="assets/portraits/efacd440e13369a8fce0a9f5e245089b94a3f77e77408317fa7f3cb2d641e1ad.png" width="32"/>불이프</span><span class="unit-tag"><img alt="" data-research-monster="16811" height="32" src="assets/portraits/96299e32edec6c9d408f1969bd797f6eb08854e298955165c249e9e40159637d.png" width="32"/>물오공</span></span></span></a><a href="first-picks.html#guardian-pick-17411"><span class="pick-row"><span class="pick-role">상대 1픽</span><span class="pick-units"><span class="unit-tag"><img alt="" data-research-monster="17411" height="32" src="assets/portraits/84c2f83d9dba0b0f862703de6555f7ddeb323153ae78c0f17f566d97246b4f85.png" width="32"/>물신수</span></span></span><span class="pick-row"><span class="pick-role">내 2·3픽</span><span class="pick-units"><span class="unit-tag"><img alt="" data-research-monster="16813" height="32" src="assets/portraits/ba7cf6ea06751971644aab3e0492934cf614c23d9967f8aa4ee0c3cfb836fa50.png" width="32"/>풍오공</span><span class="unit-tag"><img alt="" data-research-monster="19712" height="32" src="assets/portraits/75b46aea37ce23d3b54e731bbe7d1f6500287aba09fa4ca66fc6cc1d5763546f.png" width="32"/>불해왕</span></span></span></a></div>
-<a href="first-picks.html">다른 상대 선픽과 내 2·3픽 보기 · 빨별 TOP 15</a></section>
-<h2 id="pick-situations">상황별로 고르기</h2>
-<nav aria-label="상황 선택" class="research-jumps"><a href="#pick-speed">선턴 필수</a><a href="#pick-second">후턴 대응</a><a href="#pick-damage">딜 보강</a><a href="#pick-protect">선면역</a><a href="#pick-passive">패시브 차단</a><a href="#pick-sleep">수면 조합</a></nav>
+<p class="reply-intro">상대가 먼저 고른 몹을 눌러 내 2·3픽을 확인해.</p>
+<div class="reply-tools" hidden=""><label class="reply-search"><span aria-hidden="true"></span><input aria-label="상대 선픽 이름 또는 별칭" autocomplete="off" placeholder="상대 선픽 이름 또는 별칭" type="search"/></label>
+<div aria-label="상대 선픽 속성" class="reply-elements" role="group"><button aria-pressed="true" data-reply-element="전체" type="button">전체</button><button aria-pressed="false" data-reply-element="물" type="button">물</button><button aria-pressed="false" data-reply-element="불" type="button">불</button><button aria-pressed="false" data-reply-element="풍" type="button">풍</button><button aria-pressed="false" data-reply-element="빛" type="button">빛</button><button aria-pressed="false" data-reply-element="암" type="button">암</button></div></div>
+<p class="reply-count" role="status">상대 선픽 15마리</p>
+<p class="reply-empty" hidden="">조건에 맞는 상대 선픽이 없어. <button type="button">전체 보기</button></p>
+<div class="reply-grid"><details class="reply-card" data-element="풍" data-search="풍오라클 풍오라클 세아라 Seara Seara" id="my-reply-15713" name="my-reply-opener">
+<summary><img alt="" data-research-monster="15713" height="46" src="assets/portraits/5a131ef6a13eae42eb3fc60c5e0b56bd1c44c5b3ceac1287d25a69302e070672.png" width="46"/><span><small>풍 · 선픽 1위</small><strong>풍오라클</strong></span></summary>
+<div class="reply-plan"><span class="pick-row"><span class="pick-role">내 2·3픽</span><span class="pick-units"><span class="unit-tag"><img alt="" data-research-monster="23711" height="38" src="assets/portraits/9e37feaa08d4c7fdbe9453ee1f8d1e08f97edbff0bbefbde299f21123aec2094.png" width="38"/>물화백</span><span class="unit-tag"><img alt="" data-research-monster="34712" height="38" src="assets/portraits/2b6dcd2e14bfd95d636e827161c71511fdd488c1bf0c084ac2edbbf385598cd2.png" width="38"/>불레골라스</span></span></span>
+<p data-opinion-anchor="#my-reply-15713-why" data-opinion-context="새 조합 연구 · 내가 후픽일 때" data-opinion-key="elemental-research-74886bbe88ec7774" data-research-advice="" id="my-reply-15713-why">물화백을 먼저 가져가 암오라클의 해제·기절에 대응할 자리를 만들고, 불레골라스로 풍오라클을 직접 노린다. 물화백은 아군 강화효과가 실제로 해제돼야 반응한다.</p>
+<dl><dt>상대 4·5픽을 보면</dt><dd data-opinion-anchor="#my-reply-15713-next" data-opinion-context="새 조합 연구 · 내가 후픽일 때" data-opinion-key="elemental-research-2fd03ddc6d655dd2" data-research-advice="" id="my-reply-15713-next">암오라클이 붙으면 내 핵심 딜러의 의지 여부부터 본다. 불해왕이 붙어 물화백을 쿨밀할 수 있으면 불오공을 다음 딜러로 열어 둔다.</dd><dt>준비할 점</dt><dd>물화백이 폭탄 자체를 지워 주지는 않는다. 보호할 강화효과도 없고 상대보다 느리면 폭탄 즉폭 경로를 밴으로 끊어야 한다.</dd></dl>
+<a href="first-picks.html#guardian-pick-15713">빨별의 실제 후속 픽과 밴 기준 보기</a></div></details><details class="reply-card" data-element="불" data-search="불발키리 불발키리 바네사 Vanessa Vanessa" id="my-reply-13812" name="my-reply-opener">
+<summary><img alt="" data-research-monster="13812" height="46" src="assets/portraits/c14b54e3506110f4b957f5b0cbfe476a1038812e728fdc10564030e055cf9acd.png" width="46"/><span><small>불 · 선픽 2위</small><strong>불발키리</strong></span></summary>
+<div class="reply-plan"><span class="pick-row"><span class="pick-role">내 2·3픽</span><span class="pick-units"><span class="unit-tag"><img alt="" data-research-monster="16811" height="38" src="assets/portraits/96299e32edec6c9d408f1969bd797f6eb08854e298955165c249e9e40159637d.png" width="38"/>물오공</span><span class="unit-tag"><img alt="" data-research-monster="19712" height="38" src="assets/portraits/75b46aea37ce23d3b54e731bbe7d1f6500287aba09fa4ca66fc6cc1d5763546f.png" width="38"/>불해왕</span></span></span>
+<p data-opinion-anchor="#my-reply-13812-why" data-opinion-context="새 조합 연구 · 내가 후픽일 때" data-opinion-key="elemental-research-bbf8ef91e01508b3" data-research-advice="" id="my-reply-13812-why">물오공으로 불발키리의 강화효과를 걷고, 불해왕의 2스로 부활 쿨을 밀어 첫 처치가 남도록 노린다.</p>
+<dl><dt>상대 4·5픽을 보면</dt><dd data-opinion-anchor="#my-reply-13812-next" data-opinion-context="새 조합 연구 · 내가 후픽일 때" data-opinion-key="elemental-research-6070821bcbb668dd" data-research-advice="" id="my-reply-13812-next">빛무희처럼 빠른 턴 공급이 붙으면 불해왕이 먼저 움직일 수 있는지 본다. 선턴이 불확실하면 다음 두 자리에 풍오공의 속리더와 두 번째 딜러를 남긴다.</dd><dt>준비할 점</dt><dd>불해왕은 별도 룬 후보라 선턴 속도가 부족하면 부활 쿨밀부터 하는 순서는 성립하기 어렵다.</dd></dl>
+<a href="first-picks.html#guardian-pick-13812">빨별의 실제 후속 픽과 밴 기준 보기</a></div></details><details class="reply-card" data-element="풍" data-search="풍드라칸 전사 풍드라칸 전사 에레시온 Ereshion Ereshion" id="my-reply-30713" name="my-reply-opener">
+<summary><img alt="" data-research-monster="30713" height="46" src="assets/portraits/1212f95ec5f607abc9ec67dbfc1608ca4fbfcbcb39e061bc5ddb434bb341bd30.png" width="46"/><span><small>풍 · 선픽 3위</small><strong>풍드라칸 전사</strong></span></summary>
+<div class="reply-plan"><span class="pick-row"><span class="pick-role">내 2·3픽</span><span class="pick-units"><span class="unit-tag"><img alt="" data-research-monster="23711" height="38" src="assets/portraits/9e37feaa08d4c7fdbe9453ee1f8d1e08f97edbff0bbefbde299f21123aec2094.png" width="38"/>물화백</span><span class="unit-tag"><img alt="" data-research-monster="34712" height="38" src="assets/portraits/2b6dcd2e14bfd95d636e827161c71511fdd488c1bf0c084ac2edbbf385598cd2.png" width="38"/>불레골라스</span></span></span>
+<p data-opinion-anchor="#my-reply-30713-why" data-opinion-context="새 조합 연구 · 내가 후픽일 때" data-opinion-key="elemental-research-2c4e8094d21e7656" data-research-advice="" id="my-reply-30713-why">풍드라칸 전사의 광역 해제에는 물화백을 두고, 단일 공격을 이어갈 불레골라스로 풍드라칸을 압박한다. 강화효과가 없는 아군에게는 물화백의 해제 반응이 뜨지 않는다.</p>
+<dl><dt>상대 4·5픽을 보면</dt><dd data-opinion-anchor="#my-reply-30713-next" data-opinion-context="새 조합 연구 · 내가 후픽일 때" data-opinion-key="elemental-research-3ce9363badad7e63" data-research-advice="" id="my-reply-30713-next">불해왕이나 암오공이 붙으면 광역 기절을 받아칠 물팔라딘을 본다. 빛슬레이어까지 붙어 첫 공격에 죽을 각이면 다음 픽은 속리더나 첫 턴 생존을 맡는다.</dd></dl>
+<a href="first-picks.html#guardian-pick-30713">빨별의 실제 후속 픽과 밴 기준 보기</a></div></details><details class="reply-card" data-element="풍" data-search="풍스카이서퍼 풍스카이서퍼 올리버 Oliver Oliver" id="my-reply-25313" name="my-reply-opener">
+<summary><img alt="" data-research-monster="25313" height="46" src="assets/portraits/323631ef8ebb95206bed6e61ac2d6aee86b85cde327e243e06828facba741f87.png" width="46"/><span><small>풍 · 선픽 4위</small><strong>풍스카이서퍼</strong></span></summary>
+<div class="reply-plan"><span class="pick-row"><span class="pick-role">내 2·3픽</span><span class="pick-units"><span class="unit-tag"><img alt="" data-research-monster="16811" height="38" src="assets/portraits/96299e32edec6c9d408f1969bd797f6eb08854e298955165c249e9e40159637d.png" width="38"/>물오공</span><span class="unit-tag"><img alt="" data-research-monster="16813" height="38" src="assets/portraits/ba7cf6ea06751971644aab3e0492934cf614c23d9967f8aa4ee0c3cfb836fa50.png" width="38"/>풍오공</span></span></span>
+<p data-opinion-anchor="#my-reply-25313-why" data-opinion-context="새 조합 연구 · 내가 후픽일 때" data-opinion-key="elemental-research-a3ed4dbeafc72d42" data-research-advice="" id="my-reply-25313-why">풍오공으로 24% 속리더와 방깎을 가져가고, 물오공은 풍스카이서퍼 옆 딜러를 노린다. 한 장이 쿨밀돼도 다른 쪽의 공격이 남는다.</p>
+<dl><dt>상대 4·5픽을 보면</dt><dd data-opinion-anchor="#my-reply-25313-next" data-opinion-context="새 조합 연구 · 내가 후픽일 때" data-opinion-key="elemental-research-ba9ea360a8f274e1" data-research-advice="" id="my-reply-25313-next">암오라클이 붙으면 물화백, 빛무희가 붙으면 게이지를 받은 딜러를 막을 밴을 본다. 풍스카이서퍼 단독에는 물팔라딘의 행동불가 반응이 발동하지 않는다.</dd></dl>
+<a href="first-picks.html#guardian-pick-25313">빨별의 실제 후속 픽과 밴 기준 보기</a></div></details><details class="reply-card" data-element="암" data-search="암하프술사 암하프술사  Vivachel Vivachel" id="my-reply-21415" name="my-reply-opener">
+<summary><img alt="" data-research-monster="21415" height="46" src="assets/portraits/6f66e777cee5fff390b6148a2b2423f935a2fcd4ca34b4d065d65ad6e172b3d8.png" width="46"/><span><small>암 · 선픽 5위</small><strong>암하프술사</strong></span></summary>
+<div class="reply-plan"><span class="pick-row"><span class="pick-role">내 2·3픽</span><span class="pick-units"><span class="unit-tag"><img alt="" data-research-monster="16813" height="38" src="assets/portraits/ba7cf6ea06751971644aab3e0492934cf614c23d9967f8aa4ee0c3cfb836fa50.png" width="38"/>풍오공</span><span class="unit-tag"><img alt="" data-research-monster="16811" height="38" src="assets/portraits/96299e32edec6c9d408f1969bd797f6eb08854e298955165c249e9e40159637d.png" width="38"/>물오공</span></span></span>
+<p data-opinion-anchor="#my-reply-21415-why" data-opinion-context="새 조합 연구 · 내가 후픽일 때" data-opinion-key="elemental-research-d078fd8729601bee" data-research-advice="" id="my-reply-21415-why">풍오공의 속리더를 남기면서 물오공의 단일 해제·기절로 암하프술사의 체력 교환 타이밍을 끊어 본다. 암하프술사 3스는 면역을 무시한다.</p>
+<dl><dt>상대 4·5픽을 보면</dt><dd data-opinion-anchor="#my-reply-21415-next" data-opinion-context="새 조합 연구 · 내가 후픽일 때" data-opinion-key="elemental-research-bf2bf5cd9cf1e989" data-research-advice="" id="my-reply-21415-next">암닌자가 붙으면 체력 교환 뒤 마무리할 암닌자와 암하프 중 어느 쪽을 자를지 정한다. 암오라클까지 나오면 물화백을 후속으로 검토한다.</dd><dt>준비할 점</dt><dd>상대 체력 교환부터 마무리까지 끊을 몹의 속도가 부족하면 면역 한 장을 더 올리는 것으로 버티기 어렵다.</dd></dl>
+<a href="first-picks.html#guardian-pick-21415">빨별의 실제 후속 픽과 밴 기준 보기</a></div></details><details class="reply-card" data-element="풍" data-search="풍오공 풍오공 손행자 풍원숭이왕 Xing Zhe Xing Zhe" id="my-reply-16813" name="my-reply-opener">
+<summary><img alt="" data-research-monster="16813" height="46" src="assets/portraits/ba7cf6ea06751971644aab3e0492934cf614c23d9967f8aa4ee0c3cfb836fa50.png" width="46"/><span><small>풍 · 선픽 6위</small><strong>풍오공</strong></span></summary>
+<div class="reply-plan"><span class="pick-row"><span class="pick-role">내 2·3픽</span><span class="pick-units"><span class="unit-tag"><img alt="" data-research-monster="19212" height="38" src="assets/portraits/efacd440e13369a8fce0a9f5e245089b94a3f77e77408317fa7f3cb2d641e1ad.png" width="38"/>불이프</span><span class="unit-tag"><img alt="" data-research-monster="16811" height="38" src="assets/portraits/96299e32edec6c9d408f1969bd797f6eb08854e298955165c249e9e40159637d.png" width="38"/>물오공</span></span></span>
+<p data-opinion-anchor="#my-reply-16813-why" data-opinion-context="새 조합 연구 · 내가 후픽일 때" data-opinion-key="elemental-research-2c444dc5c88b4169" data-research-advice="" id="my-reply-16813-why">불이프의 망각으로 풍오공의 피해 감소·반격을 끄고, 물오공은 풍오공 곁에 붙는 불 딜러나 강화를 두른 표적을 맡는다.</p>
+<dl><dt>상대 4·5픽을 보면</dt><dd data-opinion-anchor="#my-reply-16813-next" data-opinion-context="새 조합 연구 · 내가 후픽일 때" data-opinion-key="elemental-research-8768987f03beeb39" data-research-advice="" id="my-reply-16813-next">물선인이 붙어 면역이 올라가면 먼저 해제할 몹을 남긴다. 불사막여왕이 불이프를 쿨밀해도 망각은 패시브라 기본 공격으로 시도할 수 있다.</dd><dt>준비할 점</dt><dd>불이프가 밴되면 풍오공 옆을 여러 번 건드릴수록 반격 기회를 준다. 다음 딜러를 정할 때 풍오공 자체를 직접 때려 잡는 길도 남긴다.</dd></dl>
+<a href="first-picks.html#guardian-pick-16813">빨별의 실제 후속 픽과 밴 기준 보기</a></div></details><details class="reply-card" data-element="물" data-search="물화백 물화백 해강 Haegang Haegang" id="my-reply-23711" name="my-reply-opener">
+<summary><img alt="" data-research-monster="23711" height="46" src="assets/portraits/9e37feaa08d4c7fdbe9453ee1f8d1e08f97edbff0bbefbde299f21123aec2094.png" width="46"/><span><small>물 · 선픽 7위</small><strong>물화백</strong></span></summary>
+<div class="reply-plan"><span class="pick-row"><span class="pick-role">내 2·3픽</span><span class="pick-units"><span class="unit-tag"><img alt="" data-research-monster="16813" height="38" src="assets/portraits/ba7cf6ea06751971644aab3e0492934cf614c23d9967f8aa4ee0c3cfb836fa50.png" width="38"/>풍오공</span><span class="unit-tag"><img alt="" data-research-monster="16611" height="38" src="assets/portraits/9128e7fbff6a452cd50ec783996096abe2c02ea9203af8ce61b00ee65de3e5fa.png" width="38"/>물드나</span></span></span>
+<p data-opinion-anchor="#my-reply-23711-why" data-opinion-context="새 조합 연구 · 내가 후픽일 때" data-opinion-key="elemental-research-4c9d2ec239225fc6" data-research-advice="" id="my-reply-23711-why">풍오공의 방깎과 물드나의 단일 화력으로 시작한다. 물화백이 지켜보는 앞에서 광역 해제부터 써서 상대에게 턴을 주는 일을 줄인다.</p>
+<dl><dt>상대 4·5픽을 보면</dt><dd data-opinion-anchor="#my-reply-23711-next" data-opinion-context="새 조합 연구 · 내가 후픽일 때" data-opinion-key="elemental-research-8c19e086fdff2113" data-research-advice="" id="my-reply-23711-next">불해커나 암후시구로 메구미가 붙으면 누가 다음 턴을 빼앗는지 보고 그쪽부터 견제한다. 물드나가 자기 턴에 약화를 해제하면 상대 물화백도 게이지를 받을 수 있다.</dd><dt>준비할 점</dt><dd>상대 치유와 보호가 늘면 둘의 단일 압박만으로 부족하다. 다음 픽에 화력 또는 위협적인 스킬 하나를 끊을 몹을 더 둔다.</dd></dl>
+<a href="first-picks.html#guardian-pick-23711">빨별의 실제 후속 픽과 밴 기준 보기</a></div></details><details class="reply-card" data-element="암" data-search="암사령 공주 암사령 공주  Velaska Velaska" id="my-reply-31315" name="my-reply-opener">
+<summary><img alt="" data-research-monster="31315" height="46" src="assets/portraits/3c21486af9b17c5b4fe716c9435240d0fe39d6c9e46387d4592c1b759cc7bb59.png" width="46"/><span><small>암 · 선픽 8위</small><strong>암사령 공주</strong></span></summary>
+<div class="reply-plan"><span class="pick-row"><span class="pick-role">내 2·3픽</span><span class="pick-units"><span class="unit-tag"><img alt="" data-research-monster="19212" height="38" src="assets/portraits/efacd440e13369a8fce0a9f5e245089b94a3f77e77408317fa7f3cb2d641e1ad.png" width="38"/>불이프</span><span class="unit-tag"><img alt="" data-research-monster="16813" height="38" src="assets/portraits/ba7cf6ea06751971644aab3e0492934cf614c23d9967f8aa4ee0c3cfb836fa50.png" width="38"/>풍오공</span></span></span>
+<p data-opinion-anchor="#my-reply-31315-why" data-opinion-context="새 조합 연구 · 내가 후픽일 때" data-opinion-key="elemental-research-c6987a4637284f39" data-research-advice="" id="my-reply-31315-why">불이프로 암사령 공주에게 망각을 걸어 사망 때 게이지가 차는 패시브를 막고, 풍오공의 방깎으로 한 표적에 화력을 모은다.</p>
+<dl><dt>상대 4·5픽을 보면</dt><dd data-opinion-anchor="#my-reply-31315-next" data-opinion-context="새 조합 연구 · 내가 후픽일 때" data-opinion-key="elemental-research-0a24e85ef1f2528e" data-research-advice="" id="my-reply-31315-next">암사령 공주에게 망각이 남아 있는지 보고 첫 처치 표적을 고른다. 상대가 면역을 붙였으면 물오공으로 해제 수단을 추가한다.</dd><dt>준비할 점</dt><dd>불이프가 밴되거나 망각이 저항되면 첫 처치 직후 암사령 공주가 끼어들 수 있다. 그 상황을 못 버티면 암사령 공주 밴을 남겨 둔다.</dd></dl>
+<a href="first-picks.html#guardian-pick-31315">빨별의 실제 후속 픽과 밴 기준 보기</a></div></details><details class="reply-card" data-element="물" data-search="물신수 물신수승 찬드라 Chandra Chandra" id="my-reply-17411" name="my-reply-opener">
+<summary><img alt="" data-research-monster="17411" height="46" src="assets/portraits/84c2f83d9dba0b0f862703de6555f7ddeb323153ae78c0f17f566d97246b4f85.png" width="46"/><span><small>물 · 선픽 9위</small><strong>물신수</strong></span></summary>
+<div class="reply-plan"><span class="pick-row"><span class="pick-role">내 2·3픽</span><span class="pick-units"><span class="unit-tag"><img alt="" data-research-monster="16813" height="38" src="assets/portraits/ba7cf6ea06751971644aab3e0492934cf614c23d9967f8aa4ee0c3cfb836fa50.png" width="38"/>풍오공</span><span class="unit-tag"><img alt="" data-research-monster="19712" height="38" src="assets/portraits/75b46aea37ce23d3b54e731bbe7d1f6500287aba09fa4ca66fc6cc1d5763546f.png" width="38"/>불해왕</span></span></span>
+<p data-opinion-anchor="#my-reply-17411-why" data-opinion-context="새 조합 연구 · 내가 후픽일 때" data-opinion-key="elemental-research-8278139224d05517" data-research-advice="" id="my-reply-17411-why">풍오공은 물신수승을 직접 압박하고, 불해왕은 호위받는 딜러나 제어기의 핵심 스킬을 쿨밀한다. 호위 대상만 계속 때리는 구도를 피한다.</p>
+<dl><dt>상대 4·5픽을 보면</dt><dd data-opinion-anchor="#my-reply-17411-next" data-opinion-context="새 조합 연구 · 내가 후픽일 때" data-opinion-key="elemental-research-36b1960e2de8b44a" data-research-advice="" id="my-reply-17411-next">풍슬레이어가 붙으면 제어기를 두 장째 준비하고, 풍인드라가 붙으면 따로 움직여도 딜을 남기는 불 딜러를 고려한다. 풍슬레이어와 빛팬더는 같은 밴 계획으로 묶기 어렵다.</dd><dt>준비할 점</dt><dd>불해왕이 상대 제어기보다 느리고 풍오공까지 밴되면 공격을 시작하기 어렵다. 불해왕의 속도와 적중을 먼저 확인한다.</dd></dl>
+<a href="first-picks.html#guardian-pick-17411">빨별의 실제 후속 픽과 밴 기준 보기</a></div></details><details class="reply-card" data-element="물" data-search="물쌍천사 물쌍둥이 천사 라마엘과 주디아 Ramael and Judiah Ramael and Judiah" id="my-reply-29111" name="my-reply-opener">
+<summary><img alt="" data-research-monster="29111" height="46" src="assets/portraits/f3a4b4a0b8f9c101a6462696e9f201a52b15584d0479ff2f6fc90c51d1b68adf.png" width="46"/><span><small>물 · 선픽 10위</small><strong>물쌍천사</strong></span></summary>
+<div class="reply-plan"><span class="pick-row"><span class="pick-role">내 2·3픽</span><span class="pick-units"><span class="unit-tag"><img alt="" data-research-monster="16813" height="38" src="assets/portraits/ba7cf6ea06751971644aab3e0492934cf614c23d9967f8aa4ee0c3cfb836fa50.png" width="38"/>풍오공</span><span class="unit-tag"><img alt="" data-research-monster="16812" height="38" src="assets/portraits/557b87ea921149e142848747e21b22cce232e4098ad8a9b4fb154af6a327ff53.png" width="38"/>불오공</span></span></span>
+<p data-opinion-anchor="#my-reply-29111-why" data-opinion-context="새 조합 연구 · 내가 후픽일 때" data-opinion-key="elemental-research-943fa88e6f5befc1" data-research-advice="" id="my-reply-29111-why">풍오공은 물쌍천사를 직접 누르고, 불오공은 수면·기절에 면역인 딜러로 남긴다. 불오공도 게이지 감소와 쿨밀에는 턴을 잃을 수 있다.</p>
+<dl><dt>상대 4·5픽을 보면</dt><dd data-opinion-anchor="#my-reply-29111-next" data-opinion-context="새 조합 연구 · 내가 후픽일 때" data-opinion-key="elemental-research-3bcad011bc59324b" data-research-advice="" id="my-reply-29111-next">풍요정왕·풍사막여왕이 같이 나오면 수면 뒤 턴을 잇는 쪽을 밴 후보로 잡는다. 불오공이 잘릴 경우까지 생각해 불오라클이나 물팔라딘을 후속으로 본다.</dd><dt>준비할 점</dt><dd>불오공 하나만으로 수면 연계를 전부 막을 수 없다. 쿨밀 뒤에도 두 번째 딜러가 실제로 움직일 각을 남겨야 한다.</dd></dl>
+<a href="first-picks.html#guardian-pick-29111">빨별의 실제 후속 픽과 밴 기준 보기</a></div></details><details class="reply-card" data-element="물" data-search="물선인 물선인 우사 Woosa Woosa" id="my-reply-18611" name="my-reply-opener">
+<summary><img alt="" data-research-monster="18611" height="46" src="assets/portraits/04d7c1cdc411349dfd0a54c0053380bef9ff3a9f5c4db38308c319cb8f82c25c.png" width="46"/><span><small>물 · 선픽 11위</small><strong>물선인</strong></span></summary>
+<div class="reply-plan"><span class="pick-row"><span class="pick-role">내 2·3픽</span><span class="pick-units"><span class="unit-tag"><img alt="" data-research-monster="22611" height="38" src="assets/portraits/2dcde2ffde63c9224967c9d936117a66a23fc72ceeb21192fa8fe188f27da04a.png" width="38"/>물뇌제</span><span class="unit-tag"><img alt="" data-research-monster="16813" height="38" src="assets/portraits/ba7cf6ea06751971644aab3e0492934cf614c23d9967f8aa4ee0c3cfb836fa50.png" width="38"/>풍오공</span></span></span>
+<p data-opinion-anchor="#my-reply-18611-why" data-opinion-context="새 조합 연구 · 내가 후픽일 때" data-opinion-key="elemental-research-7acd45b71ff69fcd" data-research-advice="" id="my-reply-18611-why">물선인의 면역·실드로 물뇌제 지식이 쌓일 때 체력을 깎고, 풍오공이 방깎과 단일 공격으로 마무리한다. 두 장 모두 준비 목록에 있는 대응안이다.</p>
+<dl><dt>상대 4·5픽을 보면</dt><dd data-opinion-anchor="#my-reply-18611-next" data-opinion-context="새 조합 연구 · 내가 후픽일 때" data-opinion-key="elemental-research-ac8c63ad20909fdc" data-research-advice="" id="my-reply-18611-next">상대가 강화를 미루면 물뇌제도 늦어진다. 물오공처럼 다른 경로로 강화효과를 없애거나 혼자 위협을 주는 딜러를 남긴다.</dd><dt>준비할 점</dt><dd>물뇌제는 별도 룬 후보다. 첫 사이클을 버틸 체력과 후속 딜러가 함께 남는지 확인한다.</dd></dl>
+<a href="first-picks.html#guardian-pick-18611">빨별의 실제 후속 픽과 밴 기준 보기</a></div></details><details class="reply-card" data-element="빛" data-search="빛오라클 빛오라클 라이마 Laima Laima" id="my-reply-15714" name="my-reply-opener">
+<summary><img alt="" data-research-monster="15714" height="46" src="assets/portraits/9867f5f8a8ea6958a28b37ef1b2f0a912edcba6f804af80648d595da322dbe6f.png" width="46"/><span><small>빛 · 선픽 12위</small><strong>빛오라클</strong></span></summary>
+<div class="reply-plan"><span class="pick-row"><span class="pick-role">내 2·3픽</span><span class="pick-units"><span class="unit-tag"><img alt="" data-research-monster="22611" height="38" src="assets/portraits/2dcde2ffde63c9224967c9d936117a66a23fc72ceeb21192fa8fe188f27da04a.png" width="38"/>물뇌제</span><span class="unit-tag"><img alt="" data-research-monster="16811" height="38" src="assets/portraits/96299e32edec6c9d408f1969bd797f6eb08854e298955165c249e9e40159637d.png" width="38"/>물오공</span></span></span>
+<p data-opinion-anchor="#my-reply-15714-why" data-opinion-context="새 조합 연구 · 내가 후픽일 때" data-opinion-key="elemental-research-6d41077a1626fe46" data-research-advice="" id="my-reply-15714-why">빛오라클의 무적·면역에 물뇌제는 지식을 얻고 물오공은 단일 해제를 노린다. 물뇌제로 체력을 깎은 표적을 물오공이 정리하는 순서를 잡는다.</p>
+<dl><dt>상대 4·5픽을 보면</dt><dd data-opinion-anchor="#my-reply-15714-next" data-opinion-context="새 조합 연구 · 내가 후픽일 때" data-opinion-key="elemental-research-a050c819a7953984" data-research-advice="" id="my-reply-15714-next">상대가 물화백을 붙이면 무적 해제 후 상대가 끼어들 수 있다. 풍오공처럼 다른 표적을 때릴 딜러를 추가해 물오공의 해제에만 기대지 않는다.</dd><dt>준비할 점</dt><dd>물뇌제는 별도 룬 후보다. 속도 차이로 빛오라클의 제어에 묶이는 구도라면 게이지나 속리더를 뒤에서 보강한다.</dd></dl>
+<a href="first-picks.html#guardian-pick-15714">빨별의 실제 후속 픽과 밴 기준 보기</a></div></details><details class="reply-card" data-element="암" data-search="암요정왕 암요정왕 닉스 Nyx Nyx" id="my-reply-21115" name="my-reply-opener">
+<summary><img alt="" data-research-monster="21115" height="46" src="assets/portraits/3aec324bb4cba7294b43732047a421bbd102f0c02768953d1be6cb22cbf138c2.png" width="46"/><span><small>암 · 선픽 13위</small><strong>암요정왕</strong></span></summary>
+<div class="reply-plan"><span class="pick-row"><span class="pick-role">내 2·3픽</span><span class="pick-units"><span class="unit-tag"><img alt="" data-research-monster="15712" height="38" src="assets/portraits/f5557a02a522dc2b7b3b9d87d8c688bd3d76fd4731c6564e8db7b8f5c648d373.png" width="38"/>불오라클</span><span class="unit-tag"><img alt="" data-research-monster="16611" height="38" src="assets/portraits/9128e7fbff6a452cd50ec783996096abe2c02ea9203af8ce61b00ee65de3e5fa.png" width="38"/>물드나</span></span></span>
+<p data-opinion-anchor="#my-reply-21115-why" data-opinion-context="새 조합 연구 · 내가 후픽일 때" data-opinion-key="elemental-research-2fe6b889cc62b3ca" data-research-advice="" id="my-reply-21115-why">불오라클과 물드나는 자기 턴을 받으면 약화를 정리하면서 딜을 낸다. 암요정왕의 약화 부여 차단이 있어도 단일 공격을 계속할 수 있다.</p>
+<dl><dt>상대 4·5픽을 보면</dt><dd data-opinion-anchor="#my-reply-21115-next" data-opinion-context="새 조합 연구 · 내가 후픽일 때" data-opinion-key="elemental-research-1019419c44d66e12" data-research-advice="" id="my-reply-21115-next">빛해커나 불예니퍼처럼 연계할 딜러가 보이면 상대의 턴 흐름을 보고 하나를 밴한다. 먼저 움직여야만 이기는 판이면 다음에 풍오공 속리더를 추가한다.</dd><dt>준비할 점</dt><dd>둘 다 자기 턴까지 살아야 한다. 상대가 게이지 감소를 겹치면 자동 정화만 믿고 후턴을 넘겨선 안 된다.</dd></dl>
+<a href="first-picks.html#guardian-pick-21115">빨별의 실제 후속 픽과 밴 기준 보기</a></div></details><details class="reply-card" data-element="빛" data-search="빛슬레이어 빛바이슨 빛슬레 크레이그 M. BISON Craig" id="my-reply-24214" name="my-reply-opener">
+<summary><img alt="" data-research-monster="24714" height="46" src="assets/portraits/9d4762a213c4d551e8ee687444b4ec66deb10dfa2dc6d56e01d7f2ff9bfc9236.png" width="46"/><span><small>빛 · 선픽 14위</small><strong>빛슬레이어 · 빛바이슨</strong></span></summary>
+<div class="reply-plan"><span class="pick-row"><span class="pick-role">내 2·3픽</span><span class="pick-units"><span class="unit-tag"><img alt="" data-research-monster="16813" height="38" src="assets/portraits/ba7cf6ea06751971644aab3e0492934cf614c23d9967f8aa4ee0c3cfb836fa50.png" width="38"/>풍오공</span><span class="unit-tag"><img alt="" data-research-monster="16612" height="38" src="assets/portraits/1b45d30b72ad2ab884209e04a0b5e5fafa8d44142df58e7f71a417ea8c264722.png" width="38"/>불드나</span></span></span>
+<p data-opinion-anchor="#my-reply-24214-why" data-opinion-context="새 조합 연구 · 내가 후픽일 때" data-opinion-key="elemental-research-57a54b7bf31b40ec" data-research-advice="" id="my-reply-24214-why">풍오공의 공속 리더와 불드나의 단일 공격으로 시작한다. 불드나의 피격당 피해 상한은 단타 마무리 딜러를 상대로 의미가 있다.</p>
+<dl><dt>상대 4·5픽을 보면</dt><dd data-opinion-anchor="#my-reply-24214-next" data-opinion-context="새 조합 연구 · 내가 후픽일 때" data-opinion-key="elemental-research-7f4a75bc43f7ee1b" data-research-advice="" id="my-reply-24214-next">빛슬레이어 3스 뒤에 움직일 딜러부터 본다. 다단 딜이 붙으면 불드나의 피해 상한만으로는 버티기 어렵다. 상대 전체를 앞설 수 없으면 게이지를 올리는 빛슬레이어나 마무리 딜러 중 하나를 자른다.</dd><dt>준비할 점</dt><dd>불드나는 별도 룬 후보다. 상대가 다단 딜과 속리더를 같이 갖추면 현재 두 장으로 첫 공격을 버틴다고 장담하기 어렵다.</dd></dl>
+<a href="first-picks.html#guardian-pick-24214">빨별의 실제 후속 픽과 밴 기준 보기</a></div></details><details class="reply-card" data-element="빛" data-search="빛인형술사 빛인형술사  Kovarci Kovarci" id="my-reply-27214" name="my-reply-opener">
+<summary><img alt="" data-research-monster="27214" height="46" src="assets/portraits/0ddc875b44d9ee39955e7c7c429392b7c3616ca6165a56057cd08ab71ecde0a0.png" width="46"/><span><small>빛 · 선픽 15위</small><strong>빛인형술사</strong></span></summary>
+<div class="reply-plan"><span class="pick-row"><span class="pick-role">내 2·3픽</span><span class="pick-units"><span class="unit-tag"><img alt="" data-research-monster="16811" height="38" src="assets/portraits/96299e32edec6c9d408f1969bd797f6eb08854e298955165c249e9e40159637d.png" width="38"/>물오공</span><span class="unit-tag"><img alt="" data-research-monster="16813" height="38" src="assets/portraits/ba7cf6ea06751971644aab3e0492934cf614c23d9967f8aa4ee0c3cfb836fa50.png" width="38"/>풍오공</span></span></span>
+<p data-opinion-anchor="#my-reply-27214-why" data-opinion-context="새 조합 연구 · 내가 후픽일 때" data-opinion-key="elemental-research-3178f572329c48f0" data-research-advice="" id="my-reply-27214-why">빛인형술사의 공증·면역을 물오공이 한 표적에서 벗기고, 풍오공의 속리더와 방깎으로 그 표적을 마무리할 길을 남긴다.</p>
+<dl><dt>상대 4·5픽을 보면</dt><dd data-opinion-anchor="#my-reply-27214-next" data-opinion-context="새 조합 연구 · 내가 후픽일 때" data-opinion-key="elemental-research-897d13d4d1a37461" data-research-advice="" id="my-reply-27214-next">빛인형술사의 2스가 누구에게 다음 턴을 줄지 보고 단일 딜러를 밴할지 정한다. 면역이 여러 몹에게 남으면 불오라클 광역 해제를 후속으로 본다.</dd><dt>준비할 점</dt><dd>물오공은 한 표적만 벗긴다. 두 장 이상의 딜러를 동시에 막아야 하고 선턴까지 밀리면 별도 광역 대응이 필요하다.</dd></dl>
+<a href="first-picks.html#guardian-pick-27214">빨별의 실제 후속 픽과 밴 기준 보기</a></div></details></div>
+<p class="research-meta">11월 29일 조회한 v9.4.1 이후 G1~G3 선픽 횟수 순이야. 내 2·3픽은 11월 26일 준비 목록으로 짠 대응안이야. <a href="https://api.lucksack.gg/meta-dashboard/draft-position?season=39&amp;rank=102&amp;min_games=1&amp;patch=14">Lucksack 선픽 원표</a></p></section>
+<div id="pick-situations"><h2>상황별로 고르기</h2>
+<div class="situation-workspace">
+<nav aria-label="상황 선택" class="situation-choices"><a href="#pick-speed">선턴 필수</a><a href="#pick-second">후턴 대응</a><a href="#pick-damage">딜 보강</a><a href="#pick-protect">선면역</a><a href="#pick-passive">패시브 차단</a><a href="#pick-sleep">수면 조합</a></nav>
 <div class="draft-decisions">
 <section class="research-panel opening-pick" id="pick-speed">
 <div><h2>상대 한 명보다 꼭 먼저 움직여야 할 때</h2>
@@ -398,8 +607,11 @@ html.rta-shell-ready .app-opinion-tip[hidden] {display:none}
 <p><b>밴 기준</b> 풍사막여왕이 잘려도 한 명을 잡을 공격수가 남아야 해. 물류·불해왕의 광역 공격을 쓸 때는 수면 전에 움직이도록 순서를 맞춰. <a href="#research-partners">같이 쓴 몹과 조합별 성적</a></p>
 </section>
 </div>
+</div>
 <p class="research-meta decision-source">11월 26일 준비 목록과 패치 후 양쪽 빨별 790경기를 기준으로 구성했어. 추천은 상대 스킬과 내 룬에 따른 선택이야. <a href="roster.html">내 준비 몹</a> · <a href="first-picks.html">상대 선픽 TOP 15</a></p>
-<details class="research-library" id="research-library"><summary>빨별 조합별 승률 · 수면 코어 동료 · 실제 밴픽</summary>
+</div>
+<div class="research-library" id="research-library"><h2>빨별 조합 연구</h2>
+<nav aria-label="조합 연구 바로가기" class="research-jumps"><a href="#research-comparison">물신수·풍오공 비교</a><a href="#research-partners">수면 조합 동료</a><a href="#light-dark">3속성 승률</a><a href="#research-match">실제 밴픽</a></nav>
 <div class="research-layout">
 <section class="research-panel" id="research-core">
 <h2>물쌍천사 · 풍요정왕 · 풍사막여왕</h2>
@@ -475,24 +687,93 @@ html.rta-shell-ready .app-opinion-tip[hidden] {display:none}
 <p class="research-links"><a href="https://rta.taild40694.ts.net/replays?monster_id=29111&amp;monster_id=21113&amp;monster_id=20513&amp;season=39&amp;rank=4001&amp;rank=4002&amp;rank=4003&amp;start_date=2026-11-28&amp;end_date=2026-11-28">RTA Analytics 수면 코어 리플레이</a> · <a href="https://www.swlens.io/webapp/rta-lens?page=battles">SWLens 전 서버 리플레이</a> · <a href="https://lucksack.gg/ko/meta-dashboard?season=39&amp;rank=102&amp;patch=14">Lucksack 빨별 대시보드</a></p>
 </section>
 </div>
-</details>
+</div>
 <script>
     (() => {
       const guide = document.getElementById('elemental-research');
-      function reveal(hash) {
-        const target = document.getElementById(hash.slice(1));
-        if (!target || !guide.contains(target) || !target.closest('details')) return;
-        for (let item = target; item && item !== guide; item = item.parentElement) {
+      const menu = guide.querySelector('.draft-menu');
+      const tabs = [...menu.querySelectorAll('a')];
+      const panels = tabs.map(tab => document.getElementById(tab.hash.slice(1)));
+      menu.setAttribute('role', 'tablist');
+      tabs.forEach((tab, index) => {
+        const panel = panels[index];
+        tab.id = panel.id + '-tab';
+        tab.setAttribute('role', 'tab');
+        tab.setAttribute('aria-controls', panel.id);
+        panel.setAttribute('role', 'tabpanel');
+        panel.setAttribute('aria-labelledby', tab.id);
+      });
+      const situations = guide.querySelector('.situation-workspace');
+      const choices = [...situations.querySelectorAll('.situation-choices a')];
+      const decisions = choices.map(link => document.getElementById(link.hash.slice(1)));
+      choices.forEach((choice, index) => {
+        const faces = document.createElement('span');
+        faces.className = 'situation-faces';
+        faces.setAttribute('aria-hidden', 'true');
+        decisions[index].querySelectorAll('.decision-pair img').forEach(image => faces.append(image.cloneNode(false)));
+        choice.prepend(faces);
+        choice.setAttribute('aria-controls', decisions[index].id);
+      });
+      situations.dataset.ready = '';
+
+      function showView() {
+        const target = document.getElementById(location.hash.slice(1));
+        const active = panels.find(panel => panel.contains(target)) || panels[0];
+        tabs.forEach((tab, index) => {
+          const selected = panels[index] === active;
+          panels[index].hidden = !selected;
+          tab.setAttribute('aria-selected', String(selected));
+          tab.tabIndex = selected ? 0 : -1;
+        });
+        if (active.contains(situations)) {
+          const decision = decisions.find(item => item.contains(target)) || decisions[0];
+          choices.forEach((choice, index) => {
+            const selected = decisions[index] === decision;
+            decisions[index].hidden = !selected;
+            if (selected) choice.setAttribute('aria-current', 'true');
+            else choice.removeAttribute('aria-current');
+          });
+        }
+        if (!target || !active.contains(target)) return;
+        if (active === target || decisions.includes(target)) {
+          guide.scrollIntoView({block: 'start'});
+          return;
+        }
+        target.dispatchEvent(new Event('rta-pick-reveal', {bubbles: true}));
+        for (let item = target; item && item !== active; item = item.parentElement) {
           if (item.tagName === 'DETAILS') item.open = true;
         }
-        target.scrollIntoView();
+        target.scrollIntoView({block: 'start'});
       }
-      guide.addEventListener('click', event => {
-        const link = event.target.closest('a[href^="#"]');
-        if (link) reveal(link.hash);
+
+      menu.addEventListener('click', event => {
+        const tab = event.target.closest('[role=tab]');
+        if (!tab || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        if (location.hash === tab.hash) showView();
+        else {
+          if (tab === document.activeElement) {
+            window.addEventListener('hashchange', () => tab.focus({preventScroll: true}), {once: true});
+          }
+          location.hash = tab.hash;
+        }
       });
-      window.addEventListener('hashchange', () => reveal(location.hash));
-      reveal(location.hash);
+      menu.addEventListener('keydown', event => {
+        const current = tabs.indexOf(event.target);
+        if (current < 0) return;
+        const destinations = {ArrowRight: (current + 1) % tabs.length, ArrowLeft: (current + tabs.length - 1) % tabs.length, Home: 0, End: tabs.length - 1};
+        if (event.key === ' ') {
+          event.preventDefault();
+          tabs[current].click();
+        } else if (Object.hasOwn(destinations, event.key)) {
+          event.preventDefault();
+          const tab = tabs[destinations[event.key]];
+          tab.focus();
+          tab.click();
+        }
+      });
+      window.addEventListener('hashchange', showView);
+      showView();
     })();
   </script>
 </main><script>(() => {
@@ -893,5 +1174,96 @@ html.rta-shell-ready .app-opinion-tip[hidden] {display:none}
     viewport.addEventListener('scroll',fitSheet);
     fitSheet();
   }
+})();
+</script><script>(() => {
+  const firstPicks = document.getElementById('my-picks');
+  if (!firstPicks) return;
+  const choices = [...firstPicks.querySelectorAll('[data-opening-choice]')];
+  const plans = choices.map(choice => document.getElementById(choice.getAttribute('aria-controls')));
+
+  function select(plan) {
+    for (const [index, item] of plans.entries()) {
+      item.hidden = item !== plan;
+      if (item === plan) choices[index].setAttribute('aria-current', 'true');
+      else choices[index].removeAttribute('aria-current');
+    }
+  }
+
+  function reveal(target) {
+    if (target === firstPicks) select(plans[0]);
+    const plan = target?.closest('.opener-plan');
+    if (plan) select(plan);
+  }
+
+  function revealLocation() {
+    reveal(location.hash ? document.getElementById(location.hash.slice(1)) : firstPicks);
+  }
+
+  select(plans[0]);
+  revealLocation();
+  firstPicks.addEventListener('rta-pick-reveal', event => reveal(event.target));
+  window.addEventListener('hashchange', revealLocation);
+  firstPicks.querySelector('.opener-choices').addEventListener('click', event => {
+    const choice = event.target.closest('[data-opening-choice]');
+    if (!choice || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    select(document.getElementById(choice.getAttribute('aria-controls')));
+    // Keep both portraits in reach while switching on a phone.
+    if (location.hash !== choice.hash) history.pushState(history.state, '', choice.hash);
+  });
+})();
+</script><script>(() => {
+  const panel = document.getElementById('my-replies');
+  if (!panel) return;
+  const tools = panel.querySelector('.reply-tools');
+  const search = tools.querySelector('input');
+  const buttons = Array.from(tools.querySelectorAll('[data-reply-element]'));
+  const cards = Array.from(panel.querySelectorAll('.reply-card'));
+  const count = panel.querySelector('.reply-count');
+  const empty = panel.querySelector('.reply-empty');
+  const normalize = value => value.normalize('NFKC').toLowerCase().replace(/\s+/g, '');
+  let element = '전체';
+
+  function filter() {
+    const query = normalize(search.value);
+    let shown = 0;
+    for (const card of cards) {
+      card.hidden = (element !== '전체' && element !== card.dataset.element)
+        || !normalize(card.dataset.search).includes(query);
+      if (!card.hidden) shown++;
+    }
+    for (const button of buttons) {
+      button.setAttribute('aria-pressed', String(element === button.dataset.replyElement));
+    }
+    count.textContent = '상대 선픽 ' + shown + '마리' + (shown < cards.length ? ' / 전체 ' + cards.length + '마리' : '');
+    empty.hidden = shown > 0;
+  }
+
+  function reset() {
+    search.value = '';
+    element = '전체';
+    filter();
+  }
+
+  search.addEventListener('input', filter);
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      element = button.dataset.replyElement;
+      filter();
+    });
+  }
+  empty.querySelector('button').addEventListener('click', () => {
+    reset();
+    search.focus();
+  });
+  panel.addEventListener('rta-pick-reveal', event => {
+    const card = event.target.closest('.reply-card');
+    if (card) {
+      if (card.hidden) reset();
+      card.open = true;
+    }
+  });
+  filter();
+  tools.hidden = false;
 })();
 </script></body></html>
